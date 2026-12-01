@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="v" cx="50%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#850E14"/>
+      <stop offset="100%" stop-color="#340205"/>
+    </radialGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="50%" stop-color="#F7CE68"/>
+      <stop offset="100%" stop-color="#D49424"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#v)"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#F4C453" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M32 9 L37.6 22.4 L52 23.6 L41 33 L44.4 47 L32 39.6 L19.6 47 L23 33 L12 23.6 L26.4 22.4 Z" fill="url(#g)"/>
+  <text x="32" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="9" font-weight="700" fill="#FDE68A" letter-spacing="1">ANNAKÁ</text>
+</svg>

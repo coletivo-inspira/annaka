@@ -1,0 +1,151 @@
+name: Deploy Automático — GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  # Pull Requests rodam só a validação (o deploy acontece após o merge na main).
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}"
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validar JSONs e Estrutura
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verificar arquivos obrigatórios
+        run: |
+          for f in index.html .nojekyll data/evento.json data/categorias.json data/expositores.json js/main.js; do
+            test -f "$f" || { echo "::error file=$f::Arquivo obrigatório ausente: $f"; exit 1; }
+            echo "OK: $f"
+          done
+
+      - name: Validar arquivos de dados (JSON)
+        run: |
+          node -e '
+            const fs = require("fs");
+            let failed = false;
+            const fail = (file, msg) => { failed = true; console.log(`::error file=${file}::${msg}`); };
+            const warn = (file, msg) => console.log(`::warning file=${file}::${msg}`);
+
+            const data = {};
+            for (const file of fs.readdirSync("data").filter((f) => f.endsWith(".json")).map((f) => `data/${f}`)) {
+              try {
+                data[file] = JSON.parse(fs.readFileSync(file, "utf8"));
+                console.log("JSON OK:", file);
+              } catch (err) {
+                fail(file, `JSON inválido: ${err.message}`);
+              }
+            }
+            if (failed) process.exit(1);
+
+            const cats = data["data/categorias.json"].categorias || [];
+            const catIds = new Set(cats.map((c) => c.id));
+            if (!cats.length) fail("data/categorias.json", "Nenhuma categoria definida.");
+            for (const c of cats) {
+              if (!/^#[0-9a-f]{6}$/i.test(c.cor)) fail("data/categorias.json", `Cor inválida na categoria ${c.id}`);
+              if (c.icone && !fs.existsSync(c.icone)) fail("data/categorias.json", `Ícone não encontrado: ${c.icone}`);
+            }
+
+            const file = "data/expositores.json";
+            const list = data[file].expositores;
+            if (!Array.isArray(list) || !list.length) fail(file, "\"expositores\" precisa ser uma lista não vazia.");
+            const ids = new Set(), codes = new Set();
+            let items = 0;
+            for (const e of list || []) {
+              const tag = `Barraca ${e.code} (${e.id})`;
+              if (!e.id) fail(file, `${tag}: id ausente.`);
+              if (ids.has(e.id)) fail(file, `${tag}: id repetido.`);
+              if (codes.has(e.code)) fail(file, `${tag}: número de barraca repetido.`);
+              ids.add(e.id); codes.add(e.code);
+              if (!e.name) fail(file, `${tag}: nome ausente.`);
+              if (!catIds.has(e.category)) fail(file, `${tag}: categoria desconhecida "${e.category}".`);
+              for (const k of ["x", "y", "w", "h"]) if (typeof e[k] !== "number") fail(file, `${tag}: "${k}" precisa ser número.`);
+              for (const i of e.items || []) {
+                items++;
+                if (!i.name) fail(file, `${tag}: item sem nome.`);
+                if (typeof i.price !== "number" || i.price < 0) fail(file, `${tag}: preço inválido em "${i.name}".`);
+              }
+            }
+            // Sobreposição de barracas: aviso (não bloqueia o deploy de um ajuste feito em campo).
+            const box = (e) => { const r = e.angle ? Math.hypot(e.w, e.h) / 2 : null; return r ? { x0: e.x - r, x1: e.x + r, y0: e.y - r, y1: e.y + r } : { x0: e.x - e.w / 2, x1: e.x + e.w / 2, y0: e.y - e.h / 2, y1: e.y + e.h / 2 }; };
+            for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) {
+              const A = box(list[a]), B = box(list[b]);
+              if (A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1) warn(file, `Barracas ${list[a].code} e ${list[b].code} se sobrepõem no mapa.`);
+            }
+            console.log(`Expositores: ${list.length} barracas, ${items} itens de cardápio.`);
+            if (failed) process.exit(1);
+          '
+
+      - name: Validar sintaxe dos módulos JavaScript
+        run: |
+          mkdir -p /tmp/js-check
+          for f in $(find js -name '*.js'); do
+            cp "$f" "/tmp/js-check/$(echo "$f" | tr '/' '_').mjs"
+            node --check "/tmp/js-check/$(echo "$f" | tr '/' '_').mjs" || { echo "::error file=$f::Erro de sintaxe"; exit 1; }
+            echo "JS OK: $f"
+          done
+
+      - name: Verificar caminhos relativos do index.html
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const refs = [...html.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g)].map((m) => m[1]);
+            let missing = refs.filter((r) => !fs.existsSync(r));
+            missing.forEach((r) => console.log(`::error file=index.html::Arquivo referenciado não existe: ${r}`));
+            const absolute = [...html.matchAll(/(?:src|href)="(\/[^/][^"]*)"/g)].map((m) => m[1]);
+            absolute.forEach((r) => console.log(`::error file=index.html::Use caminho relativo (./) em vez de ${r}`));
+            console.log(`${refs.length} referências locais verificadas.`);
+            if (missing.length || absolute.length) process.exit(1);
+          '
+
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Montar pacote estático de publicação
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r css js data assets _site/
+          ls -R _site | head -50
+
+      - name: Enviar artefato para o GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+      - name: Deploy para GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

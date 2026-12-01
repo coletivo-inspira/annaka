@@ -1,0 +1,59 @@
+{
+  "nome": "Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha",
+  "nomeCurto": "Espaço ANNAKÁ",
+  "descricao": "Em frente a um dos maiores cartões-postais de Belo Horizonte, a Praça da Igrejinha da Pampulha se transforma em uma vila natalina encantadora! São 38 dias de festa com entrada gratuita, gastronomia variada, chopp artesanal, drinks autorais, música ao vivo nos fins de semana e estrutura completa com áreas cobertas, mesas, cadeiras, banheiros e segurança.",
+  "local": {
+    "nome": "Praça São Francisco de Assis",
+    "referencia": "Em frente à Igrejinha da Pampulha",
+    "endereco": "Av. Otacílio Negrão de Lima, 3000 — Pampulha, Belo Horizonte - MG",
+    "rotaUrl": "https://www.google.com/maps/dir/?api=1&destination=Igrejinha+da+Pampulha,+Av.+Otac%C3%ADlio+Negr%C3%A3o+de+Lima,+3000,+Belo+Horizonte+-+MG"
+  },
+  "periodo": {
+    "inicio": "2026-11-30",
+    "fim": "2027-01-06",
+    "dias": 38,
+    "rotulo": "30/11/2026 a 06/01/2027",
+    "rotuloCurto": "30/11 a 06/01"
+  },
+  "horarios": [
+    { "dias": "Segunda a Sexta", "horario": "17h às 23h" },
+    { "dias": "Sábados, Domingos e Feriados", "horario": "10h às 23h" },
+    { "dias": "Luzes e visitas do Papai Noel", "horario": "A partir das 19h (até 23/12)" }
+  ],
+  "entrada": "Entrada Gratuita",
+  "atracoes": [
+    { "icone": "🌟", "titulo": "Árvore de Natal de 16 metros", "descricao": "iluminando a Praça da Igrejinha." },
+    { "icone": "🎅", "titulo": "Casa do Papai Noel", "descricao": "luzes e chegada/visitas do Papai Noel a partir das 19h (até 23/12)." },
+    { "icone": "🎶", "titulo": "Música ao vivo", "descricao": "nos fins de semana. Confira a agenda no @espacoannaka!" },
+    { "icone": "🎠", "titulo": "Espaço Kids", "descricao": "recreação para as crianças." },
+    { "icone": "⛱️", "titulo": "Estrutura completa", "descricao": "área coberta com mesas e cadeiras, banheiros químicos e segurança." }
+  ],
+  "pagamento": {
+    "sistema": "SpotPass",
+    "formas": ["PIX", "Débito", "Crédito", "Dinheiro"],
+    "descricao": "Pagamento facilitado pelo SpotPass: PIX, Cartão de Débito, Crédito e Dinheiro diretamente nas barracas e nos totens de autoatendimento."
+  },
+  "instagram": {
+    "usuario": "@espacoannaka",
+    "url": "https://www.instagram.com/espacoannaka/"
+  },
+  "creditos": {
+    "realizacao": [
+      { "nome": "ANNAKÁ", "complemento": "Eventos" }
+    ],
+    "apoioCultural": [
+      { "nome": "Belotur" },
+      { "nome": "Belo Horizonte", "complemento": "Prefeitura" }
+    ],
+    "parceiros": [
+      { "nome": "Leonart", "complemento": "Eventos" },
+      { "nome": "M", "complemento": "Produções" },
+      { "nome": "Krug Bier" },
+      { "nome": "SpotPass" },
+      { "nome": "Ampla", "complemento": "Digital" }
+    ]
+  },
+  "editor": {
+    "somenteComQueryString": false
+  }
+}

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha</title>
+  <meta name="description" content="Mapa interativo, cardápio completo com preços e programação do Espaço ANNAKÁ — Gastronomia no Natal, em frente à Igrejinha da Pampulha (BH). 30/11 a 06/01, entrada gratuita." />
+  <meta name="theme-color" content="#4E060B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha" />
+  <meta property="og:description" content="Mapa das 28 barracas, cardápio com preços e horários. Em frente à Igrejinha da Pampulha • Entrada gratuita." />
+  <meta property="og:url" content="https://coletivo-inspira.github.io/annaka/" />
+  <meta property="og:image" content="https://coletivo-inspira.github.io/annaka/assets/img/og-annaka.png" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/map.css" />
+
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================================================================
+       CABEÇALHO FIXO — selo ESPAÇO ANNAKÁ, navegação e ações
+       =================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="#mapa" data-action="tab" data-tab="mapa" aria-label="Espaço ANNAKÁ — Gastronomia no Natal, Circuito Pampulha. Ir para o mapa">
+        <span class="annaka-badge" aria-hidden="true">
+          <span class="annaka-badge__top">Espaço</span>
+          <span class="annaka-badge__main">ANNAKÁ</span>
+        </span>
+        <span class="brand__text" aria-hidden="true">
+          <span class="brand__title">
+            <span class="font-serif text-gold-gradient brand__gastro">Gastronomia</span>
+            <span class="font-script brand__natal">no Natal</span>
+          </span>
+          <span class="brand__sub">Circuito Pampulha</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Seções">
+        <a class="main-nav__link" href="#mapa" data-action="tab" data-tab="mapa">🗺️ Mapa Interativo</a>
+        <a class="main-nav__link" href="#cardapio" data-action="tab" data-tab="cardapio">🍽️ Cardápio Geral</a>
+        <a class="main-nav__link" href="#expositores" data-action="tab" data-tab="expositores">🏪 Expositores (<span data-bind="total-expositores">28</span>)</a>
+        <a class="main-nav__link" href="#evento" data-action="tab" data-tab="evento">✨ Evento &amp; Horários</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--pill btn--ghost-light header-actions__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">
+          <svg class="cat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+          <span>@espacoannaka</span>
+        </a>
+
+        <button type="button" class="btn btn--pill roteiro-btn" data-action="open-roteiro" aria-haspopup="dialog" aria-controls="roteiro-modal">
+          <span aria-hidden="true">❤️</span>
+          <span class="roteiro-btn__label">Roteiro</span>
+          <span class="roteiro-btn__count" id="roteiro-count" aria-label="itens no roteiro">0</span>
+        </button>
+
+        <button type="button" class="btn btn--pill btn--ghost-light editor-toggle" id="btn-toggle-editor" data-action="toggle-editor" aria-pressed="false" title="Ativar o Modo Editor para reposicionar barracas e atualizar cardápios">
+          <span aria-hidden="true">✏️</span>
+          <span class="editor-toggle__label">Editar Mapa</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav no-scrollbar" aria-label="Seções (celular)">
+      <a class="mobile-nav__link" href="#mapa" data-action="tab" data-tab="mapa">🗺️ Mapa</a>
+      <a class="mobile-nav__link" href="#cardapio" data-action="tab" data-tab="cardapio">🍽️ Cardápio</a>
+      <a class="mobile-nav__link" href="#expositores" data-action="tab" data-tab="expositores">🏪 Expositores</a>
+      <a class="mobile-nav__link" href="#evento" data-action="tab" data-tab="evento">✨ Evento</a>
+    </nav>
+  </header>
+
+  <!-- ===================================================================
+       HERO BANNER RECOLHÍVEL
+       =================================================================== -->
+  <section class="hero sparkle-bg" id="hero-banner" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="hero__kicker"><span aria-hidden="true">✨</span> Entrada Gratuita • 30 de Novembro a 06 de Janeiro</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="font-serif text-gold-gradient hero__title-main">Ho, ho, ho!</span>
+          <span class="font-serif hero__title-sub">O Natal chegou na Pampulha</span>
+        </h1>
+        <p class="hero__text">
+          Explore o <strong>mapa interativo das barracas</strong> em frente à Igrejinha da Pampulha, confira o
+          <strong>cardápio completo com preços</strong> de todos os expositores e aproveite a Árvore de 16m, a Casa do Papai Noel e música ao vivo!
+        </p>
+        <div class="hero__pills">
+          <span class="gold-pill"><span aria-hidden="true">📍</span> Em frente à Igrejinha da Pampulha</span>
+          <a class="btn btn--pill btn--ghost-light" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">
+            <span aria-hidden="true">📸</span> Seguir @espacoannaka
+          </a>
+        </div>
+      </div>
+
+      <ul class="hero__cards" aria-label="Destaques">
+        <li class="hero-card">
+          <span class="hero-card__icon" aria-hidden="true">📅</span>
+          <span class="hero-card__label">Temporada</span>
+          <span class="hero-card__value font-serif">30/11 a 06/01</span>
+        </li>
+        <li class="hero-card">
+          <span class="hero-card__icon" aria-hidden="true">⏰</span>
+          <span class="hero-card__label">Horários</span>
+          <span class="hero-card__value hero-card__value--small">Seg–Sex 17h–23h<br />Sáb, Dom e Fer. 10h–23h</span>
+        </li>
+        <li class="hero-card">
+          <span class="hero-card__icon" aria-hidden="true">🎅</span>
+          <span class="hero-card__label">Luzes &amp; Noel</span>
+          <span class="hero-card__value font-serif">A partir das 19h</span>
+        </li>
+      </ul>
+
+      <button type="button" class="hero__collapse" data-action="toggle-hero" aria-controls="hero-banner" aria-expanded="true">
+        ▲ Recolher banner
+      </button>
+    </div>
+  </section>
+
+  <div class="hero-mini" id="hero-collapsed-bar" hidden>
+    <div class="container hero-mini__inner">
+      <p class="hero-mini__text">
+        <span class="hero-mini__star" aria-hidden="true">★</span>
+        <strong>Entrada Gratuita</strong>
+        <span class="hero-mini__more">• 30/11 a 06/01 • Seg–Sex 17h–23h | Sáb, Dom e Fer. 10h–23h • Igrejinha da Pampulha</span>
+      </p>
+      <button type="button" class="hero-mini__btn" data-action="toggle-hero" aria-controls="hero-banner" aria-expanded="false">▼ Mostrar destaque</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       BARRA DO MODO EDITOR (visível apenas com o editor ativo)
+       =================================================================== -->
+  <div class="editor-bar" id="editor-toolbar" hidden>
+    <div class="container editor-bar__inner">
+      <p class="editor-bar__text">
+        <span class="editor-bar__tag">Modo Editor</span>
+        Arraste as barracas no mapa (ou use as setas do teclado) e clique numa barraca para editar <strong>nome, categoria, tamanho, rotação, troca de lugar e cardápio</strong>.
+        <span class="editor-bar__draft" id="editor-draft-status" hidden>• Rascunho local salvo neste navegador</span>
+      </p>
+      <div class="editor-bar__actions">
+        <button type="button" class="btn btn--gold btn--sm" data-action="editor-download">⬇️ Baixar expositores.json</button>
+        <button type="button" class="btn btn--wine btn--sm" data-action="editor-copy">📋 Copiar JSON</button>
+        <button type="button" class="btn btn--soft btn--sm" data-action="editor-import" aria-haspopup="dialog">📂 Importar JSON</button>
+        <button type="button" class="btn btn--danger btn--sm" data-action="editor-reset" aria-haspopup="dialog">↺ Restaurar Padrão</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       BUSCA GLOBAL + FILTRO DE CATEGORIAS
+       =================================================================== -->
+  <div class="filter-bar" id="filter-bar">
+    <div class="container filter-bar__inner">
+      <div class="search" role="search">
+        <label class="sr-only" for="global-search">Buscar prato, bebida, categoria, expositor ou número da barraca</label>
+        <span class="search__icon" aria-hidden="true">🔍</span>
+        <input id="global-search" class="search__input" type="search" autocomplete="off" enterkeyhint="search"
+          placeholder="Buscar prato, chopp, tropeiro, açaí, expositor ou nº da barraca..." />
+        <button type="button" class="search__clear" id="btn-clear-search" data-action="clear-search" aria-label="Limpar busca" hidden>✕</button>
+      </div>
+      <div class="chips no-scrollbar" id="category-chips" role="group" aria-label="Filtrar por categoria"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       CONTEÚDO PRINCIPAL (abas)
+       =================================================================== -->
+  <main class="container main" id="conteudo" tabindex="-1">
+    <div class="app-status" id="app-status" role="status">Carregando mapa e cardápios…</div>
+
+    <!-- ABA 1: MAPA INTERATIVO -->
+    <section class="view" id="view-mapa" data-view="mapa" aria-labelledby="map-title" hidden>
+      <div class="view__head">
+        <div>
+          <h2 class="view__title" id="map-title">🗺️ Planta Interativa — Praça São Francisco de Assis</h2>
+          <p class="view__subtitle">Faixa única de expositores (<strong>Barraca 01 a Barraca 28</strong>). Toque numa barraca para abrir o cardápio.</p>
+        </div>
+        <p class="counter-pill" id="map-match-counter" aria-live="polite">28 barracas no mapa</p>
+      </div>
+
+      <div class="map-frame">
+        <div class="map-tooltip" id="map-tooltip" hidden>
+          <span class="map-tooltip__code" id="tooltip-code">Barraca 01</span>
+          <span class="map-tooltip__sep" aria-hidden="true">•</span>
+          <span class="map-tooltip__name" id="tooltip-name">Expositor</span>
+        </div>
+
+        <div class="map-controls" role="group" aria-label="Controles do mapa">
+          <button type="button" class="map-controls__btn" data-action="zoom-in" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
+          <button type="button" class="map-controls__btn" data-action="zoom-out" aria-label="Diminuir zoom" title="Diminuir zoom">−</button>
+          <button type="button" class="map-controls__btn map-controls__btn--reset" data-action="zoom-reset" aria-label="Centralizar mapa" title="Centralizar mapa">⌖</button>
+        </div>
+
+        <div class="map-legend" id="map-legend" aria-label="Legenda de categorias"></div>
+
+        <div class="map-viewport" id="map-viewport" tabindex="0"
+          aria-label="Mapa interativo da Praça São Francisco de Assis. Arraste para mover, use a roda do mouse ou pinça para zoom. Com o mapa focado: setas movem, + e − aproximam. Use Tab para percorrer as barracas.">
+          <svg id="event-map-svg" class="map-svg" viewBox="0 0 1200 780" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="map-svg-title">
+            <title id="map-svg-title">Planta do evento na Praça São Francisco de Assis, em frente à Igrejinha da Pampulha</title>
+            <defs>
+              <filter id="stallShadow" x="-25%" y="-25%" width="150%" height="160%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0F172A" flood-opacity="0.22" />
+              </filter>
+              <filter id="pinShadow" x="-25%" y="-25%" width="150%" height="160%">
+                <feDropShadow dx="0" dy="2.5" stdDeviation="3" flood-color="#1E293B" flood-opacity="0.24" />
+              </filter>
+              <linearGradient id="lagoaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#B3E2F7" />
+                <stop offset="50%" stop-color="#A1D8F3" />
+                <stop offset="100%" stop-color="#8FCEEE" />
+              </linearGradient>
+              <linearGradient id="plazaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#DCF4DE" />
+                <stop offset="100%" stop-color="#CBEBC9" />
+              </linearGradient>
+            </defs>
+
+            <g id="map-camera">
+              <!-- Lagoa da Pampulha -->
+              <rect x="-800" y="-600" width="2800" height="2000" fill="url(#lagoaGrad)" />
+              <text x="275" y="135" class="map-label map-label--water" font-size="13" letter-spacing="3.5">LAGOA DA PAMPULHA</text>
+              <text x="955" y="175" class="map-label map-label--water" font-size="11" letter-spacing="2" opacity="0.8">ORLA DA PAMPULHA</text>
+
+              <!-- Margens: esquerda (Rotatória Cremona) e direita (Orla) -->
+              <path d="M -800 -600 L 145 -600 L 105 90 Q 65 240 25 380 Q -10 510 55 595 Q 115 655 185 635 L 185 1400 L -800 1400 Z" fill="#F1F3F5" stroke="#85C4E3" stroke-width="2.5" />
+              <path d="M 1035 -600 L 2000 -600 L 2000 1400 L 1265 1400 L 1265 950 Q 1165 735 1075 510 Q 980 285 985 90 Q 990 -60 1035 -200 Z" fill="#F1F3F5" stroke="#85C4E3" stroke-width="2.5" />
+              <g fill="#E3E7EC" opacity="0.75" aria-hidden="true">
+                <rect x="1040" y="210" width="46" height="28" rx="3" transform="rotate(-14 1040 210)" />
+                <rect x="1085" y="295" width="54" height="30" rx="3" transform="rotate(-18 1085 295)" />
+                <rect x="1125" y="385" width="48" height="32" rx="3" transform="rotate(-22 1125 385)" />
+                <rect x="12" y="260" width="38" height="26" rx="3" transform="rotate(18 12 260)" />
+                <rect x="0" y="340" width="42" height="28" rx="3" transform="rotate(14 0 340)" />
+              </g>
+
+              <!-- Península da Igrejinha -->
+              <path d="M -800 1400 L -120 900 L 85 710 Q 165 635 235 545 Q 325 415 415 268 Q 500 120 600 92 Q 705 78 775 188 Q 845 305 935 485 Q 1005 610 1185 820 L 1280 940 L 1280 1400 Z" fill="#F4F5F7" stroke="#85C4E3" stroke-width="3" />
+
+              <!-- Praça São Francisco de Assis (área verde) -->
+              <path d="M 192 622 L 436 276 Q 485 248 565 266 L 788 345 Q 845 368 872 425 L 950 618 Z" fill="url(#plazaGrad)" stroke="#B5E0B9" stroke-width="1.5" />
+              <g fill="none" stroke="#E8F5E9" stroke-width="4" stroke-linecap="round" aria-hidden="true">
+                <path d="M 325 612 L 485 388" />
+                <path d="M 485 388 L 620 612" />
+                <path d="M 485 388 L 685 398" />
+              </g>
+
+              <!-- Calçadão da faixa única de expositores -->
+              <path d="M 284 540 L 464 292 Q 482 282 500 292 L 820 412" fill="none" stroke="#EFE6D5" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 744 412 L 640 592" fill="none" stroke="#EFE6D5" stroke-width="36" stroke-linecap="round" />
+              <text x="342" y="405" transform="rotate(-54 342 405)" class="map-label map-label--walk" font-size="8.5" letter-spacing="1.4">FAIXA OESTE • B01–B10</text>
+              <text x="665" y="330" transform="rotate(20.5 665 330)" class="map-label map-label--walk" font-size="8.5" letter-spacing="1.4">ALAMEDA IGREJINHA • B11–B21</text>
+              <text x="720" y="518" transform="rotate(-60 720 518)" class="map-label map-label--walk" font-size="8.5" letter-spacing="1.2">CENTRAL • B22–B28</text>
+
+              <!-- Alça viária da Igrejinha (estilo Google Maps) -->
+              <path d="M 988 632 L 885 432 Q 832 335 768 312 Q 775 205 715 148 Q 625 88 532 152 L 462 235 Q 450 256 485 256 Q 608 264 768 312" fill="none" stroke="#CBD5E1" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 988 632 L 885 432 Q 832 335 768 312 Q 775 205 715 148 Q 625 88 532 152 L 462 235 Q 450 256 485 256 Q 608 264 768 312" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Santuário Arquidiocesano São Francisco de Assis -->
+              <g transform="translate(612 195) rotate(22)" aria-hidden="true">
+                <rect x="-38" y="-12" width="76" height="26" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                <rect x="-18" y="-28" width="36" height="54" rx="7" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5" />
+                <line x1="-10" y1="-26" x2="-10" y2="24" stroke="#94A3B8" stroke-width="1" opacity="0.6" />
+                <line x1="10" y1="-26" x2="10" y2="24" stroke="#94A3B8" stroke-width="1" opacity="0.6" />
+              </g>
+              <g transform="translate(632 168)" filter="url(#pinShadow)">
+                <circle r="12" fill="#475569" />
+                <path d="M0 -6 V6 M-4 -1.5 H4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+              <text x="612" y="134" text-anchor="middle" class="map-label map-label--poi" font-size="12">Santuário São Francisco de Assis</text>
+              <text x="612" y="148" text-anchor="middle" class="map-label map-label--poi-sub" font-size="9.5">Igrejinha da Pampulha</text>
+
+              <!-- Ruas secundárias -->
+              <g stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" fill="none">
+                <path d="M 488 656 L 465 900" />
+                <path d="M 192 678 L 100 900" />
+                <path d="M 482 708 L 820 900" />
+              </g>
+              <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none">
+                <path d="M 488 656 L 465 900" />
+                <path d="M 192 678 L 100 900" />
+                <path d="M 482 708 L 820 900" />
+              </g>
+
+              <!-- Av. Otacílio Negrão de Lima (pista dupla) -->
+              <path d="M -60 600 Q 85 695 215 655 Q 355 628 600 628 Q 845 628 965 642 L 1185 845" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="round" />
+              <path d="M -60 622 Q 95 718 225 676 Q 360 650 600 650 Q 838 650 950 662 L 1155 855" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="round" />
+              <path d="M -60 600 Q 85 695 215 655 Q 355 628 600 628 Q 845 628 965 642 L 1185 845" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+              <path d="M -60 622 Q 95 718 225 676 Q 360 650 600 650 Q 838 650 950 662 L 1155 855" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+              <text x="585" y="643" text-anchor="middle" class="map-label map-label--road" font-size="9.5" letter-spacing="0.6">Av. Otacílio Negrão de Lima</text>
+
+              <g fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" aria-hidden="true">
+                <rect x="295" y="688" width="118" height="44" rx="6" fill="#FEF9E7" stroke="#FDE68A" />
+                <rect x="530" y="676" width="52" height="36" rx="4" />
+                <rect x="604" y="676" width="66" height="44" rx="4" />
+                <rect x="752" y="684" width="112" height="48" rx="6" fill="#FEF9C3" stroke="#FDE047" />
+              </g>
+
+              <!-- Referências externas -->
+              <g transform="translate(155 425)">
+                <circle r="9" fill="#9333EA" filter="url(#pinShadow)" />
+                <circle r="3.2" fill="#FFFFFF" />
+                <text x="14" y="3.5" class="map-label" fill="#4C1D95" font-size="10.5">The Pamp's</text>
+              </g>
+              <g transform="translate(46 568)">
+                <circle r="9" fill="#16A34A" filter="url(#pinShadow)" />
+                <path d="M0 -4.5 L3.5 3.5 H-3.5 Z" fill="#FFFFFF" />
+                <text x="14" y="3.5" class="map-label" fill="#166534" font-size="10">Rotatória Cremona</text>
+              </g>
+              <g transform="translate(354 710)">
+                <circle cx="-46" r="8" fill="#7C3AED" />
+                <circle cx="-46" r="2.8" fill="#FFFFFF" />
+                <text x="6" y="3.5" text-anchor="middle" class="map-label" fill="#475569" font-size="10">Casa Lagoa</text>
+              </g>
+              <g transform="translate(808 708)">
+                <circle cx="-48" r="8.5" fill="#9333EA" />
+                <circle cx="-48" r="3" fill="#FFFFFF" />
+                <text x="8" y="3.5" text-anchor="middle" class="map-label" fill="#6B21A8" font-size="10.5">Parque Guanabara</text>
+              </g>
+
+              <!-- Marcos internos da praça -->
+              <text x="530" y="440" text-anchor="middle" class="map-label" fill="#4D7C55" font-size="10" letter-spacing="1.5" opacity="0.75">PRAÇA SÃO FRANCISCO DE ASSIS</text>
+
+              <g transform="translate(468 488)" filter="url(#pinShadow)">
+                <circle r="24" fill="#FEE2E2" fill-opacity="0.7" />
+                <circle r="15" fill="#991B1B" />
+                <path d="M-6 1 L0 -5.5 L6 1 V6 H-6 Z" fill="#FEF3C7" />
+                <rect x="-2" y="2" width="4" height="4" rx="0.5" fill="#991B1B" />
+                <text y="34" text-anchor="middle" class="map-label" fill="#7F1D1D" font-size="8.5">CASA DO PAPAI NOEL</text>
+              </g>
+
+              <g transform="translate(550 542)" filter="url(#pinShadow)">
+                <circle r="28" fill="#FEF3C7" fill-opacity="0.82" stroke="#D97706" stroke-width="1.2" stroke-dasharray="3 3" />
+                <circle r="19" fill="#15803D" />
+                <path d="M0 -11 L7 0 H3.5 L8.5 7.5 H-8.5 L-3.5 0 H-7 Z" fill="#FDE68A" />
+                <rect x="-2" y="7.5" width="4" height="3.5" rx="0.8" fill="#FEF3C7" />
+                <circle cy="-11.5" r="2.2" fill="#FACC15" />
+                <text y="40" text-anchor="middle" class="map-label" fill="#7F1D1D" font-size="8.5">ÁRVORE DE NATAL (16m)</text>
+              </g>
+
+              <g transform="translate(194 570)">
+                <rect width="118" height="44" rx="10" fill="#E2E8F0" fill-opacity="0.92" stroke="#94A3B8" stroke-width="1.2" />
+                <rect x="8" y="10" width="24" height="24" rx="7" fill="#334155" />
+                <text x="20" y="25.5" text-anchor="middle" class="map-label" fill="#FFFFFF" font-size="9">WC</text>
+                <text x="72" y="20" text-anchor="middle" class="map-label" fill="#1E293B" font-size="8.5">BANHEIROS</text>
+                <text x="72" y="31" text-anchor="middle" class="map-label" fill="#475569" font-size="7.5">QUÍMICOS</text>
+              </g>
+
+              <g transform="translate(476 596)" filter="url(#pinShadow)">
+                <rect width="144" height="24" rx="12" fill="#63080E" stroke="#F4C453" stroke-width="1.5" />
+                <text x="72" y="15.5" text-anchor="middle" class="map-label" fill="#FEF3C7" font-size="9" letter-spacing="0.4">★ ENTRADA PRINCIPAL</text>
+              </g>
+
+              <g transform="translate(750 596)" filter="url(#pinShadow)">
+                <rect width="122" height="24" rx="12" fill="#0F766E" />
+                <text x="61" y="15.5" text-anchor="middle" class="map-label" fill="#FFFFFF" font-size="9">CAIXAS / TOTENS</text>
+              </g>
+
+              <!-- 28 barracas (renderizadas a partir de data/expositores.json) -->
+              <g id="map-booths-layer"></g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="map-legend map-legend--mobile" id="map-legend-mobile" aria-hidden="true"></div>
+    </section>
+
+    <!-- ABA 2: CARDÁPIO GERAL -->
+    <section class="view" id="view-cardapio" data-view="cardapio" aria-labelledby="menu-title" hidden>
+      <div class="view__head">
+        <div>
+          <h2 class="view__title view__title--lg" id="menu-title">🍽️ Cardápio Geral do Festival</h2>
+          <p class="view__subtitle" id="menu-stats" aria-live="polite">Todos os pratos, porções, doces e bebidas cadastrados no evento.</p>
+        </div>
+        <div class="sort">
+          <label class="sort__label" for="menu-sort">Ordenar:</label>
+          <select id="menu-sort" class="select sort__select">
+            <option value="price-asc">Menor Preço</option>
+            <option value="price-desc">Maior Preço</option>
+            <option value="name-asc">Nome (A–Z)</option>
+            <option value="exhibitor-asc">Expositor (A–Z)</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- ABA 3: EXPOSITORES -->
+    <section class="view" id="view-expositores" data-view="expositores" aria-labelledby="exhibitors-title" hidden>
+      <div class="view__head">
+        <div>
+          <h2 class="view__title view__title--lg" id="exhibitors-title">🏪 Expositores do Circuito Pampulha</h2>
+          <p class="view__subtitle" id="exhibitors-stats" aria-live="polite">Abra o cardápio completo de cada expositor ou localize a barraca no mapa.</p>
+        </div>
+      </div>
+      <div class="card-grid" id="exhibitors-grid"></div>
+    </section>
+
+    <!-- ABA 4: EVENTO & HORÁRIOS -->
+    <section class="view" id="view-evento" data-view="evento" aria-labelledby="info-title" hidden>
+      <div id="info-content"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       RODAPÉ OFICIAL — moldura dourada com estrela central
+       =================================================================== -->
+  <footer class="site-footer sparkle-bg">
+    <div class="container">
+      <div class="footer-frame">
+        <span class="footer-frame__star" aria-hidden="true">★</span>
+        <div class="footer-frame__grid" id="footer-credits"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha • Belo Horizonte, MG</p>
+        <a href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">Instagram Oficial: @espacoannaka ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       GAVETA DA BARRACA (cardápio + controles do editor)
+       =================================================================== -->
+  <div class="drawer" id="exhibitor-drawer" inert>
+    <div class="drawer__backdrop" data-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer__header">
+        <div class="drawer__heading">
+          <div class="drawer__badges">
+            <span class="drawer__booth" id="drawer-booth">BARRACA 01</span>
+            <span class="drawer__cat" id="drawer-cat">Categoria</span>
+          </div>
+          <h3 class="drawer__title font-serif text-gold-gradient" id="drawer-title">Expositor</h3>
+          <p class="drawer__subtitle" id="drawer-subtitle"></p>
+          <p class="drawer__zone" id="drawer-zone"></p>
+        </div>
+        <button type="button" class="icon-btn drawer__close" data-close aria-label="Fechar cardápio">✕</button>
+      </header>
+      <div class="drawer__body custom-scroll" id="drawer-body">
+        <div class="editor-panel" id="drawer-editor" hidden></div>
+        <p class="drawer__note" id="drawer-note" hidden></p>
+        <div class="drawer__menu" id="drawer-menu"></div>
+      </div>
+      <footer class="drawer__footer">
+        <button type="button" class="btn btn--wine btn--lg drawer__focus" id="drawer-focus-map">📍 Centralizar Barraca no Mapa</button>
+        <button type="button" class="btn btn--soft btn--lg" data-close>Fechar</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ===================================================================
+       MODAL — MEU ROTEIRO GASTRONÔMICO
+       =================================================================== -->
+  <div class="modal" id="roteiro-modal" inert>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--festive" role="dialog" aria-modal="true" aria-labelledby="roteiro-title">
+      <header class="modal__header modal__header--festive">
+        <div>
+          <h3 class="font-serif text-gold-gradient modal__title" id="roteiro-title">❤️ Meu Roteiro Gastronômico</h3>
+          <p class="modal__subtitle">Monte sua lista de delícias para provar na Pampulha</p>
+        </div>
+        <button type="button" class="icon-btn modal__close modal__close--light" data-close aria-label="Fechar roteiro">✕</button>
+      </header>
+      <ul class="roteiro-list custom-scroll" id="roteiro-list"></ul>
+      <footer class="roteiro-footer">
+        <p class="roteiro-total">
+          <span class="roteiro-total__label">Total estimado</span>
+          <span class="roteiro-total__value font-serif" id="roteiro-total">R$ 0,00</span>
+        </p>
+        <div class="roteiro-actions">
+          <button type="button" class="btn btn--gold btn--lg roteiro-actions__copy" data-action="roteiro-copy">📋 Copiar Roteiro (WhatsApp)</button>
+          <a class="btn btn--wine btn--lg" id="roteiro-share" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Enviar</a>
+          <button type="button" class="btn btn--danger btn--lg" data-action="roteiro-clear">Limpar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL — IMPORTAR JSON (Modo Editor)
+       =================================================================== -->
+  <div class="modal" id="import-modal" inert>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="import-title">
+      <header class="modal__header">
+        <h3 class="modal__title modal__title--plain" id="import-title">📂 Importar expositores.json</h3>
+        <button type="button" class="icon-btn modal__close modal__close--light" data-close aria-label="Fechar importação">✕</button>
+      </header>
+      <div class="modal__body">
+        <p class="muted">Selecione um arquivo <code>expositores.json</code> ou cole o conteúdo JSON exportado pelo editor:</p>
+        <label class="field">
+          <span class="field__label">Arquivo</span>
+          <input type="file" id="import-file" accept="application/json,.json" class="input" />
+        </label>
+        <label class="field">
+          <span class="field__label">Conteúdo JSON</span>
+          <textarea id="import-text" rows="8" class="textarea" placeholder='{ "expositores": [ { "id": "EXP-01", ... } ] }'></textarea>
+        </label>
+        <p class="form-error" id="import-error" role="alert" hidden></p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--neutral" data-close>Cancelar</button>
+          <button type="button" class="btn btn--wine" id="import-apply">Aplicar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL — CONFIRMAÇÃO GENÉRICA (substitui confirm() nativo)
+       =================================================================== -->
+  <div class="modal" id="confirm-modal" inert>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel modal__panel--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <div class="modal__body">
+        <h3 class="font-serif modal__confirm-title" id="confirm-title">Tem certeza?</h3>
+        <p class="muted" id="confirm-message"></p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--neutral" data-close>Cancelar</button>
+          <button type="button" class="btn btn--danger-solid" id="confirm-ok">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">Ative o JavaScript para ver o mapa interativo e os cardápios do Espaço ANNAKÁ.</div>
+  </noscript>
+</body>
+</html>

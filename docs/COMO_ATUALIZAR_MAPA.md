@@ -1,0 +1,92 @@
+# 🗺️ Como atualizar o mapa e os cardápios
+
+Guia rápido para a equipe de produção do **Espaço ANNAKÁ — Gastronomia no Natal**. Não precisa instalar nada: basta um navegador e acesso ao repositório no GitHub.
+
+---
+
+## Opção A — Pelo Modo Editor (recomendado)
+
+### 1. Abrir o editor
+
+Abra o site com `?editor=1` no final do endereço:
+
+```
+https://coletivo-inspira.github.io/annaka/?editor=1
+```
+
+Ou clique em **✏️ Editar Mapa** no topo da página. Uma barra amarela **MODO EDITOR** aparece.
+
+### 2. Ajustar as barracas
+
+| Quero… | Como |
+| --- | --- |
+| **Mover** uma barraca | Arraste no mapa. No teclado: selecione a barraca com `Tab` e use as setas (`Shift` + seta move 10 px). |
+| **Trocar duas barracas de lugar** | Clique na barraca → **🔁 Trocar de lugar com outra barraca** → escolha a outra. Posição, número e zona são trocados em 1 clique. |
+| **Mudar nome, subtítulo ou zona** | Clique na barraca e edite os campos no topo da gaveta. |
+| **Mudar a categoria** (cor e ícone) | Campo **Categoria**: o mapa atualiza na hora. |
+| **Mudar tamanho ou girar** | Campos **Largura**, **Altura** e **Rotação (°)**. O número e o ícone continuam retos. |
+| **Ajuste fino da posição** | Campos **Pos X** e **Pos Y**. |
+| **Adicionar item ao cardápio** | Na seção **🍽️ Cardápio**, última linha: subcategoria (ex.: *Bebidas*), nome e preço → **+** (ou `Enter`). |
+| **Editar item / preço** | Altere direto na lista. Salva ao sair do campo. |
+| **Remover item** | Botão **✕** ao lado do item. |
+| **Aviso na barraca** | Campo **Observação** (aparece em destaque no cardápio da barraca). |
+
+> As alterações ficam salvas **só no seu navegador** (rascunho) até você publicar. Os visitantes não as veem antes disso.
+
+### 3. Baixar o arquivo
+
+Clique em **⬇️ Baixar expositores.json** na barra amarela. O arquivo baixado já está no formato certo.
+
+### 4. Publicar no GitHub
+
+1. Abra o repositório no GitHub e entre na pasta `data/`.
+2. Clique em **Add file → Upload files** e arraste o `expositores.json` baixado (ele substitui o atual).
+3. Escreva uma mensagem (ex.: *"Troca Barraca 05 com 12 e atualiza preços"*).
+4. Escolha **Commit directly to the `main` branch** ou crie um Pull Request e clique em **Merge**.
+
+### 5. Conferir
+
+Abra a aba **Actions** do repositório. Em menos de 1 minuto o workflow **Deploy Automático — GitHub Pages** fica verde ✅ e o site é atualizado. Recarregue a página para ver.
+
+Se ficar vermelho ❌, o arquivo tem algum erro. Clique no workflow para ver a mensagem (ex.: *"número de barraca repetido"*). **O site antigo continua no ar** até a correção.
+
+### Outras ações da barra do editor
+
+- **📋 Copiar JSON**: copia o conteúdo para colar no editor do GitHub (lápis ✏️ em `data/expositores.json`).
+- **📂 Importar JSON**: carrega um `expositores.json` (arquivo ou texto colado) para continuar a edição em outro computador.
+- **↺ Restaurar Padrão**: descarta o rascunho do navegador e volta à versão publicada.
+
+---
+
+## Opção B — Editando o JSON direto no GitHub
+
+Para corrigir um preço rápido: abra `data/expositores.json` no GitHub, clique no lápis ✏️ e edite. Cada item do cardápio ocupa uma linha:
+
+```json
+{"cat":"Chopp","name":"Chopp Cristal 300ml","price":12},
+```
+
+- `price` é um número com **ponto** como separador decimal (`39.9`, nunca `39,90`) e sem `R$`.
+- Toda linha termina com vírgula, **menos a última** de cada lista.
+
+### Campos de cada barraca
+
+| Campo | Significado |
+| --- | --- |
+| `id` | Identificador fixo do expositor (não mude; é usado no roteiro dos visitantes). |
+| `code` | Número da barraca no mapa (`"01"` a `"28"`). Não pode repetir. |
+| `name` / `subtitle` | Nome do expositor e descrição curta. |
+| `category` | `carnes`, `lanches`, `tipica`, `bebidas`, `doces` ou `lazer` (definidas em `data/categorias.json`). |
+| `zone` | `Faixa Oeste (Orla)`, `Alameda Igrejinha` ou `Alameda Central`. |
+| `x`, `y` | Centro da barraca no mapa (viewBox 1200 × 780). |
+| `w`, `h`, `angle` | Largura, altura (padrão 26) e rotação em graus. |
+| `note` | Observação opcional mostrada na gaveta. |
+| `items` | Cardápio: lista de `{ "cat": subcategoria, "name": item, "price": preço }`. |
+
+---
+
+## Outros dados do evento
+
+- **Horários, atrações, endereço, pagamento, Instagram e créditos do rodapé:** `data/evento.json`.
+- Para deixar o botão **Editar Mapa** visível **só** com `?editor=1`, mude `"somenteComQueryString"` para `true` em `data/evento.json`.
+- **Cores e ícones das categorias:** `data/categorias.json` (ícones em `assets/icons/`).
