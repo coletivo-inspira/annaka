@@ -21,6 +21,7 @@ Feita com **HTML5, CSS3 e JavaScript puro (ES Modules)**: sem frameworks e sem e
 | **Expositores** | Diretório dos 28 expositores com preço "a partir de", **Ver no Mapa** e **Cardápio**. |
 | **Evento & Horários** | Datas, horários, atrações, endereço, pagamento SpotPass, rota no Google Maps e Instagram (@espacoannaka). |
 | **Meu Roteiro ❤️** | O visitante favorita pratos e bebidas. A lista fica salva no navegador (localStorage), com total estimado, atalho para o mapa e **Copiar Roteiro (WhatsApp)**. |
+| **Suporte ao Expositor** (`suporte.html`) | Página separada, só para expositores (link discreto no rodapé, `noindex`). O expositor escolhe a barraca e a solicitação (Problema na máquina, Cancelar venda, Bobina, Bateria, Alteração de cardápio, Solicitação de produto ou Outros com texto livre) e o botão abre o WhatsApp do suporte (`wa.me`) com a mensagem pronta. Número em `data/evento.json` → `suporte.whatsapp`; `?barraca=07` pré-seleciona a barraca. |
 | **Modo Editor** | Arrastar barracas; editar nome, subtítulo, categoria, zona, X/Y, largura, altura e rotação; **trocar de lugar** com outra barraca; adicionar, editar e remover itens; **Baixar `expositores.json`**, Copiar/Importar JSON e Restaurar Padrão. |
 
 Acessibilidade: HTML semântico, rótulos ARIA, navegação por teclado (inclusive nas barracas do mapa), foco preso em gaveta e modais (`Esc` fecha), `prefers-reduced-motion` e layout mobile-first (pensado para quem chega pelo QR Code). Não há `alert()`/`confirm()` nativos: o site usa modais próprios e toasts.
@@ -39,13 +40,16 @@ Acessibilidade: HTML semântico, rótulos ARIA, navegação por teclado (inclusi
 │   ├── tokens.css                 # Variáveis (:root): cores, fontes, sombras, espaçamentos
 │   ├── base.css                   # Reset, tipografia, utilitários, botões e formulários
 │   ├── layout.css                 # Header, Hero, navegação, cartões, rodapé, gaveta, modais, toast
-│   └── map.css                    # Mapa SVG, barracas, tooltip, controles e animações
+│   ├── map.css                    # Mapa SVG, barracas, tooltip, controles e animações
+│   └── suporte.css                # Tela de Suporte ao Expositor
 ├── data/
 │   ├── evento.json                # Metadados, horários, atrações, pagamento e créditos do rodapé
 │   ├── categorias.json            # 6 categorias: cores, ícone (arquivo) e glyph vetorial do mapa
 │   └── expositores.json           # 28 barracas: posição, zona, categoria e cardápio
 ├── js/
 │   ├── main.js                    # Entrada: carrega os JSONs e conecta tudo
+│   ├── suporte.js                 # Entrada da Tela de Suporte: formulário + mensagem wa.me
+│   ├── theme.js                   # Tema claro/escuro (compartilhado pelas duas páginas)
 │   ├── state.js                   # Estado global + localStorage (roteiro, rascunho do editor, hero)
 │   ├── utils.js                   # BRL, escape XSS, busca sem acentos, toast, diálogos, download
 │   ├── map/
@@ -60,6 +64,7 @@ Acessibilidade: HTML semântico, rótulos ARIA, navegação por teclado (inclusi
 │       └── roteiroView.js         # Meu Roteiro (❤️) + cópia para WhatsApp
 ├── docs/COMO_ATUALIZAR_MAPA.md    # Guia rápido para a produção
 ├── index.html
+├── suporte.html                   # Tela de Suporte ao Expositor (WhatsApp)
 ├── .nojekyll
 └── .gitignore
 ```
