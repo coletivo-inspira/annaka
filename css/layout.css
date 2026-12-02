@@ -1142,6 +1142,18 @@ body.has-overlay .toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 9.5rem
 .footer-copy span { color: #E11D48; font-style: normal; }
 .footer-legal { font-size: var(--fs-xs); line-height: 1.6; color: var(--on-dark-muted); }
 .footer-legal strong { color: var(--on-dark); }
+.footer-support {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding-inline: 0.75rem;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--on-dark-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-support:hover { color: var(--on-dark-gold); }
 
 /* ---------- Ajustes do tema claro ---------- */
 :root[data-theme="light"] .card,

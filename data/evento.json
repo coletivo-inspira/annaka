@@ -126,5 +126,10 @@
   },
   "editor": {
     "somenteComQueryString": false
+  },
+  "suporte": {
+    "titulo": "Suporte ao Expositor",
+    "whatsapp": "5531973603477",
+    "whatsappRotulo": "+55 31 97360-3477"
   }
 }

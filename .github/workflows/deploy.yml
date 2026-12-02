@@ -34,7 +34,7 @@ jobs:
 
       - name: Verificar arquivos obrigatórios
         run: |
-          for f in index.html .nojekyll data/evento.json data/categorias.json data/expositores.json js/main.js; do
+          for f in index.html suporte.html .nojekyll data/evento.json data/categorias.json data/expositores.json js/main.js js/suporte.js; do
             test -f "$f" || { echo "::error file=$f::Arquivo obrigatório ausente: $f"; exit 1; }
             echo "OK: $f"
           done
@@ -57,6 +57,9 @@ jobs:
               }
             }
             if (failed) process.exit(1);
+
+            const suporte = data["data/evento.json"].suporte || {};
+            if (!/^\d{12,13}$/.test(String(suporte.whatsapp || ""))) fail("data/evento.json", "\"suporte.whatsapp\" precisa ser o número com DDI e DDD, só dígitos (ex.: 5531973603477).");
 
             const cats = data["data/categorias.json"].categorias || [];
             const catIds = new Set(cats.map((c) => c.id));
@@ -105,18 +108,22 @@ jobs:
             echo "JS OK: $f"
           done
 
-      - name: Verificar caminhos relativos do index.html
+      - name: Verificar caminhos relativos das páginas HTML
         run: |
           node -e '
             const fs = require("fs");
-            const html = fs.readFileSync("index.html", "utf8");
-            const refs = [...html.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g)].map((m) => m[1]);
-            let missing = refs.filter((r) => !fs.existsSync(r));
-            missing.forEach((r) => console.log(`::error file=index.html::Arquivo referenciado não existe: ${r}`));
-            const absolute = [...html.matchAll(/(?:src|href)="(\/[^/][^"]*)"/g)].map((m) => m[1]);
-            absolute.forEach((r) => console.log(`::error file=index.html::Use caminho relativo (./) em vez de ${r}`));
-            console.log(`${refs.length} referências locais verificadas.`);
-            if (missing.length || absolute.length) process.exit(1);
+            let failed = false;
+            for (const page of ["index.html", "suporte.html"]) {
+              const html = fs.readFileSync(page, "utf8");
+              const refs = [...html.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g)].map((m) => m[1]);
+              const missing = refs.filter((r) => !fs.existsSync(r));
+              missing.forEach((r) => console.log(`::error file=${page}::Arquivo referenciado não existe: ${r}`));
+              const absolute = [...html.matchAll(/(?:src|href)="(\/[^/][^"]*)"/g)].map((m) => m[1]);
+              absolute.forEach((r) => console.log(`::error file=${page}::Use caminho relativo (./) em vez de ${r}`));
+              console.log(`${page}: ${refs.length} referências locais verificadas.`);
+              if (missing.length || absolute.length) failed = true;
+            }
+            if (failed) process.exit(1);
           '
 
       # O pacote é montado e enviado aqui, após a validação; o deploy roda em outro job
@@ -128,7 +135,7 @@ jobs:
       - name: Montar pacote estático de publicação
         run: |
           mkdir -p _site
-          cp index.html .nojekyll _site/
+          cp index.html suporte.html .nojekyll _site/
           cp -r css js data assets _site/
           ls -R _site | head -50
 

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Suporte ao Expositor — Espaço ANNAKÁ</title>
+  <meta name="description" content="Área do expositor do Espaço ANNAKÁ: peça bobina, bateria, alteração de cardápio ou ajuda com a máquina direto pelo WhatsApp do suporte técnico." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3C0408" />
+  <meta name="color-scheme" content="dark light" />
+  <script>
+    /* Aplica o tema antes da pintura (evita piscar): escolha salva ou prefers-color-scheme. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('annaka.natal.tema.v1'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/suporte.css" />
+
+  <script type="module" src="./js/suporte.js"></script>
+</head>
+<body class="support-page">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header glass-dark" id="site-header">
+    <div class="container site-header__bar">
+      <a class="brand" href="./" aria-label="Espaço ANNAKÁ — Gastronomia no Natal. Voltar ao site do evento">
+        <span class="annaka-badge" aria-hidden="true">
+          <span class="annaka-badge__top">Espaço</span>
+          <span class="annaka-badge__main">ANNAKÁ</span>
+        </span>
+        <span class="brand__text" aria-hidden="true">
+          <span class="brand__title">
+            <span class="font-serif text-gold-gradient brand__gastro">Gastronomia</span>
+            <span class="font-script brand__natal">no Natal</span>
+          </span>
+          <span class="brand__sub">Área do Expositor</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--ghost-light theme-toggle" id="btn-toggle-theme" data-action="toggle-theme" aria-pressed="false" aria-label="Ativar tema claro" title="Alternar tema claro/escuro">
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn--ghost-light support-header__btn" href="./" aria-label="Ver mapa do evento"><span aria-hidden="true">🗺️</span> <span class="support-header__map" aria-hidden="true">Ver mapa</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main support" id="conteudo" tabindex="-1">
+    <section class="support-intro" aria-labelledby="support-title">
+      <p class="hero__kicker"><span aria-hidden="true">🛠️</span> Suporte técnico das maquininhas</p>
+      <h1 class="support-intro__title font-serif text-gold-gradient" id="support-title">Suporte ao Expositor</h1>
+      <p class="support-intro__text">
+        Escolha sua barraca e o que você precisa. Ao enviar, o WhatsApp abre com a mensagem pronta para o suporte. É só tocar em <strong>Enviar</strong> na conversa.
+      </p>
+    </section>
+
+    <div class="app-status" id="app-status" role="status">Carregando barracas…</div>
+
+    <form class="support-form" id="support-form" novalidate hidden>
+      <section class="support-step glass" aria-labelledby="support-step-stand">
+        <h2 class="support-step__title" id="support-step-stand"><span class="support-step__num" aria-hidden="true">1</span> Sua barraca</h2>
+        <label class="sr-only" for="support-stand">Selecione sua barraca</label>
+        <select class="select support-select" id="support-stand" name="barraca" required>
+          <option value="">Selecione a barraca…</option>
+        </select>
+      </section>
+
+      <fieldset class="support-step glass">
+        <legend class="support-step__title"><span class="support-step__num" aria-hidden="true">2</span> Do que você precisa?</legend>
+        <div class="support-types" id="support-types"></div>
+        <div class="support-help" id="support-menu-help" hidden>
+          <p class="support-help__title">📋 Depois que o suporte avisar que o cardápio foi atualizado:</p>
+          <ol class="support-help__steps">
+            <li>Abra o menu lateral da máquina.</li>
+            <li>Role até o fim e toque em <strong>Atualizar cardápio</strong>.</li>
+            <li>Aguarde cerca de 1 minuto para concluir.</li>
+          </ol>
+          <p class="support-help__note">O WhatsApp não anexa arquivos automaticamente: depois de enviar a mensagem, mande a foto do cardápio na mesma conversa.</p>
+        </div>
+      </fieldset>
+
+      <section class="support-step glass" aria-labelledby="support-step-details">
+        <h2 class="support-step__title" id="support-step-details">
+          <span class="support-step__num" aria-hidden="true">3</span>
+          <label for="support-details" id="support-details-label">Detalhes <span class="support-optional">(opcional)</span></label>
+        </h2>
+        <textarea class="textarea support-details" id="support-details" name="detalhes" rows="3" maxlength="500"
+          aria-describedby="support-details-hint" placeholder="Se possível, descreva brevemente o que aconteceu."></textarea>
+        <p class="support-hint" id="support-details-hint">Se possível, descreva brevemente o que aconteceu.</p>
+      </section>
+
+      <section class="support-step glass" aria-labelledby="support-preview-title">
+        <h2 class="support-step__title" id="support-preview-title"><span aria-hidden="true">💬</span> Prévia da mensagem</h2>
+        <pre class="support-preview" id="support-preview" aria-live="polite"></pre>
+      </section>
+
+      <p class="form-error support-error" id="support-error" role="alert" hidden></p>
+
+      <div class="support-send glass-dark">
+        <a class="btn btn--gold btn--lg btn--block support-send__btn" id="support-send" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+          <svg class="support-send__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.8 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></svg>
+          Enviar pelo WhatsApp
+        </a>
+        <p class="support-send__note">Vai para o suporte técnico: <strong id="support-phone">+55 31 97360-3477</strong></p>
+      </div>
+    </form>
+  </main>
+
+  <div class="toast glass-dark" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">Ative o JavaScript para usar a tela de suporte do Espaço ANNAKÁ.</div>
+  </noscript>
+</body>
+</html>

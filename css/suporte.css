@@ -1,0 +1,170 @@
+/* =============================================================================
+   Tela de Suporte ao Expositor (suporte.html) — formulário que monta a
+   mensagem e abre o WhatsApp. Sem barra de abas: o botão de envio fica fixo.
+   ============================================================================= */
+.support-page { padding-bottom: 0; }
+.support-page .toast { bottom: calc(env(safe-area-inset-bottom, 0px) + 7.5rem); }
+
+.support { max-width: 42rem; }
+
+.support-intro { text-align: center; margin-bottom: var(--sp-4); }
+.support-intro__title { font-weight: 800; font-size: var(--fs-2xl); line-height: 1.15; }
+.support-intro__text { margin-top: 0.5rem; font-size: var(--fs-sm); color: var(--on-dark-muted); }
+.support-intro__text strong { color: var(--on-dark); }
+
+.support-form { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+.support-step {
+  min-width: 0;
+  margin: 0;
+  padding: var(--sp-4);
+  border-radius: var(--r-lg);
+}
+.support-step__title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  float: left;
+  width: 100%;
+  margin-bottom: var(--sp-3);
+  padding: 0;
+  font-family: var(--font-serif);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--wine-800);
+}
+.support-step__title + * { clear: both; }
+.support-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sheen-dark), linear-gradient(180deg, #8A121B, #5E0810);
+  box-shadow: var(--edge-dark);
+  color: #FFF4DA;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  font-weight: 900;
+}
+.support-optional { font-family: var(--font-sans); font-size: var(--fs-xs); font-weight: 600; color: var(--stone-600); }
+
+.support-select { font-weight: 700; color: var(--wine-800); }
+
+/* ---------- Tipos de solicitação (rádios em cartões) ---------- */
+.support-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.support-type { position: relative; display: block; }
+.support-type--wide { grid-column: 1 / -1; }
+.support-type__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.support-type__body {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 64px;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--r-md);
+  background: var(--sheen), rgba(255, 255, 255, 0.82);
+  box-shadow: var(--edge-light), inset 0 0 0 1px var(--line-strong), 0 2px 8px rgba(20, 0, 2, 0.06);
+  color: var(--stone-900);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.support-type__body:active { transform: scale(0.98); }
+.support-type__icon { font-size: 1.45rem; line-height: 1; flex-shrink: 0; }
+.support-type__input:checked + .support-type__body {
+  background: var(--sheen), var(--glass-gold);
+  color: #3A0306;
+  box-shadow: var(--edge-light), inset 0 0 0 2px rgba(146, 64, 14, 0.55), var(--shadow-gold);
+  font-weight: 800;
+}
+.support-type__input:focus-visible + .support-type__body {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+/* ---------- Ajuda do cardápio ---------- */
+.support-help {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: rgba(254, 243, 199, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.6);
+  color: var(--amber-950);
+  font-size: var(--fs-xs);
+}
+.support-help__title { font-weight: 800; }
+.support-help__steps { margin-top: 0.4rem; padding-left: 1.25rem; list-style: decimal; display: flex; flex-direction: column; gap: 0.2rem; }
+.support-help__note { margin-top: 0.5rem; font-weight: 600; }
+
+/* ---------- Detalhes e prévia ---------- */
+.support-details { font-family: var(--font-sans); font-size: var(--fs-sm); min-height: 88px; }
+.support-hint { margin-top: 0.4rem; font-size: var(--fs-xs); color: var(--stone-600); }
+.support-details[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.16); }
+
+.support-preview {
+  margin: 0;
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: #DCF8C6;
+  box-shadow: inset 0 0 0 1px rgba(4, 120, 87, 0.25), 0 1px 1px rgba(0, 0, 0, 0.08);
+  color: #111B21;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.support-preview--empty { background: rgba(255, 255, 255, 0.7); color: var(--stone-600); font-style: italic; }
+
+.support-error {
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--glass-light-solid);
+  box-shadow: inset 0 0 0 1px rgba(185, 28, 28, 0.4);
+}
+
+/* ---------- Envio (fixo no rodapé da tela) ---------- */
+.support-send {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  z-index: var(--z-tabbar);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: var(--sp-2);
+  padding: var(--sp-3);
+  border-radius: var(--r-xl);
+  text-align: center;
+}
+.support-send__btn { gap: 0.55rem; font-size: var(--fs-md); }
+.support-send__btn[aria-disabled="true"] { filter: grayscale(0.55); opacity: 0.7; }
+.support-send__icon { width: 22px; height: 22px; fill: currentColor; }
+.support-send__note { font-size: var(--fs-2xs); color: var(--on-dark-muted); }
+.support-send__note strong { color: var(--on-dark); white-space: nowrap; }
+
+@media (max-width: 359px) {
+  .support-types { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 479px) {
+  .support-header__btn { width: var(--touch); padding: 0 !important; }
+  .support-header__map { display: none; }
+}
+
+@media (min-width: 640px) {
+  .support-intro__title { font-size: var(--fs-3xl); }
+  .support-step { padding: var(--sp-5); }
+}
