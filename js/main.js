@@ -75,10 +75,18 @@ async function boot() {
 /* ---------------------------------------------------------------------------
    Layout
    --------------------------------------------------------------------------- */
+/** Alturas reais do header e da barra de filtros (fixos) para dimensionar o mapa no celular. */
 function trackHeaderHeight() {
+  const root = document.documentElement.style;
   const header = document.getElementById('site-header');
-  const update = () => document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
-  new ResizeObserver(update).observe(header);
+  const filters = document.getElementById('filter-bar');
+  const update = () => {
+    root.setProperty('--header-h', `${header.offsetHeight}px`);
+    if (filters.offsetHeight) root.setProperty('--filter-h', `${filters.offsetHeight}px`);
+  };
+  const observer = new ResizeObserver(update);
+  observer.observe(header);
+  observer.observe(filters);
   update();
 }
 
@@ -180,6 +188,15 @@ function setupMap() {
     openDrawer(exp.id);
   });
 
+  // Toque próximo a uma barraca (até 24px) também a abre: alvo efetivo ≥ 44px no celular.
+  viewport.addEventListener('click', (event) => {
+    if (event.target.closest('.booth') || engine.didMove()) return;
+    const exp = nearestBooth(event.clientX, event.clientY, 24);
+    if (!exp) return;
+    tooltip.hide();
+    openDrawer(exp.id);
+  });
+
   layer.addEventListener('keydown', (event) => {
     if (event.key !== 'Enter' && event.key !== ' ') return;
     const exp = boothFrom(event.target);
@@ -203,6 +220,21 @@ function setupMap() {
     tooltip.show(exp, r.left + r.width / 2, r.top);
   });
   layer.addEventListener('focusout', () => tooltip.hide());
+}
+
+function nearestBooth(clientX, clientY, maxDistance) {
+  let best = null;
+  let bestDist = maxDistance;
+  state.exhibitors.forEach((exp) => {
+    if ((state.category !== 'all' || state.query) && !matchesFilters(exp)) return;
+    const p = engine.worldToClient(exp.x, exp.y);
+    const dist = Math.hypot(p.x - clientX, p.y - clientY);
+    if (dist < bestDist) {
+      best = exp;
+      bestDist = dist;
+    }
+  });
+  return best;
 }
 
 function focusBoothOnMap(id) {

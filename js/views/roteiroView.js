@@ -70,16 +70,17 @@ async function copyRoteiro() {
 }
 
 function renderBadge() {
-  const badge = document.getElementById('roteiro-count');
-  const btn = badge.closest('button');
   const count = state.roteiro.length;
-  if (badge.textContent !== String(count)) {
-    badge.textContent = count;
-    btn.classList.remove('is-bumped');
-    void btn.offsetWidth;
-    btn.classList.add('is-bumped');
-  }
-  badge.setAttribute('aria-label', `${count} ${count === 1 ? 'item' : 'itens'} no roteiro`);
+  document.querySelectorAll('[data-roteiro-count]').forEach((badge) => {
+    const btn = badge.closest('button');
+    if (badge.textContent !== String(count)) {
+      badge.textContent = count;
+      btn.classList.remove('is-bumped');
+      void btn.offsetWidth;
+      btn.classList.add('is-bumped');
+    }
+    badge.setAttribute('aria-label', `${count} ${count === 1 ? 'item' : 'itens'} no roteiro`);
+  });
 }
 
 function renderList() {

@@ -1,5 +1,7 @@
 /* =============================================================================
    Design tokens — Espaço ANNAKÁ (vinho natalino + dourado metálico + marfim)
+   Sistema "Liquid Glass": superfícies translúcidas desfocadas, bordas especulares,
+   profundidade em camadas e sombras suaves, com fallbacks sólidos.
    ============================================================================= */
 :root {
   /* Vinho natalino */
@@ -19,9 +21,10 @@
 
   /* Neutros */
   --ink: #2D0A0C;
+  --ink-soft: #4A2A2C;
   --white: #FFFFFF;
   --stone-400: #A8A29E;
-  --stone-500: #78716C;
+  --stone-500: #6B6560;
   --stone-600: #57534E;
   --stone-700: #44403C;
   --stone-900: #1C1917;
@@ -29,28 +32,33 @@
   --amber-100: #FEF3C7;
   --amber-800: #92400E;
   --amber-950: #451A03;
-  --line: #F1DDB0;
-  --line-strong: #E3BE6E;
+  --line: rgba(184, 129, 22, 0.22);
+  --line-strong: rgba(184, 129, 22, 0.45);
   --success: #047857;
   --danger: #B91C1C;
-  --danger-soft: #FEF2F2;
+  --danger-soft: rgba(254, 226, 226, 0.85);
+
+  /* Texto sobre fundo vinho (contraste AA) */
+  --on-dark: #FFF8EA;
+  --on-dark-muted: rgba(255, 244, 220, 0.86);
+  --on-dark-gold: #FDE68A;
 
   /* Mapa */
   --map-water: #A8DCF4;
 
-  /* Tipografia */
+  /* Tipografia — base 16px no celular */
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-script: 'Great Vibes', 'Brush Script MT', cursive;
 
-  --fs-2xs: 0.625rem;
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-md: 1rem;
-  --fs-lg: 1.125rem;
-  --fs-xl: 1.375rem;
-  --fs-2xl: 1.75rem;
-  --fs-3xl: 2.25rem;
+  --fs-2xs: 0.8125rem;   /* 13px — só selos/contadores */
+  --fs-xs: 0.875rem;     /* 14px — metadados */
+  --fs-sm: 1rem;         /* 16px — texto base */
+  --fs-md: 1.0625rem;    /* 17px — títulos de item */
+  --fs-lg: 1.25rem;      /* 20px */
+  --fs-xl: 1.5rem;       /* 24px */
+  --fs-2xl: 1.875rem;    /* 30px */
+  --fs-3xl: 2.375rem;    /* 38px */
 
   /* Espaçamentos */
   --sp-1: 0.25rem;
@@ -61,18 +69,45 @@
   --sp-6: 1.5rem;
   --sp-8: 2rem;
 
-  /* Raios */
-  --r-sm: 8px;
-  --r-md: 12px;
-  --r-lg: 16px;
-  --r-xl: 24px;
+  /* Raios concêntricos */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
   --r-pill: 999px;
 
+  /* Alvos de toque */
+  --touch: 44px;
+  --touch-lg: 48px;
+
   /* Sombras */
-  --shadow-sm: 0 1px 2px rgba(45, 2, 5, 0.08);
-  --shadow-md: 0 6px 16px rgba(45, 2, 5, 0.12);
-  --shadow-lg: 0 18px 40px rgba(45, 2, 5, 0.22);
-  --shadow-gold: 0 4px 14px rgba(244, 196, 83, 0.28);
+  --shadow-sm: 0 1px 2px rgba(20, 0, 2, 0.12);
+  --shadow-md: 0 8px 22px rgba(20, 0, 2, 0.22);
+  --shadow-lg: 0 22px 48px rgba(20, 0, 2, 0.38);
+  --shadow-gold: 0 6px 18px rgba(244, 196, 83, 0.35);
+
+  /* ---------- Liquid Glass ---------- */
+  --glass-blur: blur(22px) saturate(185%);
+  --glass-blur-sm: blur(12px) saturate(170%);
+
+  /* Vidro claro (cartões, controles, gavetas): texto escuro */
+  --glass-light: rgba(255, 249, 240, 0.74);
+  --glass-light-strong: rgba(255, 249, 240, 0.88);
+  --glass-light-solid: #FBF3E6;
+  /* Vidro escuro (header, barra de abas, tooltip): texto claro */
+  --glass-dark: rgba(46, 3, 8, 0.58);
+  --glass-dark-strong: rgba(46, 3, 8, 0.78);
+  --glass-dark-solid: #3A0408;
+  /* Vidro dourado (estado ativo, ações principais) */
+  --glass-gold: linear-gradient(180deg, rgba(255, 236, 170, 0.96) 0%, rgba(240, 190, 72, 0.94) 55%, rgba(206, 146, 34, 0.94) 100%);
+
+  /* Brilho especular: reflexo superior + borda interna */
+  --sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 32%, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.10) 100%);
+  --sheen-dark: linear-gradient(165deg, rgba(255, 240, 210, 0.20) 0%, rgba(255, 240, 210, 0.04) 36%, rgba(255, 240, 210, 0) 60%, rgba(255, 240, 210, 0.06) 100%);
+  --edge-light: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  --edge-dark: inset 0 1px 0 rgba(255, 236, 190, 0.32), inset 0 -1px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 236, 190, 0.14);
+  --glass-shadow: 0 1px 1px rgba(20, 0, 2, 0.10), 0 10px 28px rgba(20, 0, 2, 0.28), 0 28px 56px -18px rgba(20, 0, 2, 0.45);
+  --glass-shadow-sm: 0 1px 1px rgba(20, 0, 2, 0.10), 0 6px 16px rgba(20, 0, 2, 0.22);
 
   /* Gradientes da identidade */
   --grad-velvet: radial-gradient(circle at 50% 18%, #850E14 0%, #59060B 48%, #340205 100%);
@@ -83,9 +118,20 @@
 
   /* Layout */
   --container: 80rem;
-  --header-h: 108px;
+  --header-h: 64px;
+  --filter-h: 112px;
+  --tabbar-h: 68px;
+  --tabbar-gap: 10px;
+  --tabbar-space: calc(var(--tabbar-h) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom, 0px));
   --z-filter: 30;
   --z-header: 40;
+  --z-tabbar: 45;
   --z-overlay: 50;
   --z-toast: 60;
+}
+
+@media (min-width: 1240px) {
+  :root {
+    --tabbar-space: 0px;
+  }
 }

@@ -1,20 +1,31 @@
 /* =============================================================================
-   Mapa — moldura, viewport SVG, controles, legenda, tooltip e barracas
+   Mapa — moldura de vidro, viewport SVG, controles, legenda, tooltip e barracas
    ============================================================================= */
 .map-frame {
   position: relative;
-  height: clamp(440px, 64vh, 710px);
-  border-radius: var(--r-lg);
-  overflow: hidden;
-  border: 2px solid rgba(184, 129, 22, 0.45);
-  background: var(--map-water);
-  box-shadow: var(--shadow-lg);
+  /* Celular: ocupa a tela entre a barra de filtros fixa e a barra de abas. */
+  height: calc(100svh - var(--header-h) - var(--filter-h) - var(--tabbar-space) - 1.5rem);
+  min-height: 420px;
+  max-height: 760px;
+  padding: 5px;
+  border-radius: var(--r-xl);
+}
+.map-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: calc(var(--r-xl) - 5px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5), inset 0 8px 24px rgba(20, 40, 60, 0.12);
+  pointer-events: none;
 }
 
 .map-viewport {
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--r-xl) - 5px);
+  background: var(--map-water);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -22,7 +33,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 .map-viewport.is-panning { cursor: grabbing; }
-.map-viewport:focus-visible { outline-offset: -4px; border-radius: var(--r-lg); }
+.map-viewport:focus-visible { outline-offset: -4px; }
 .map-svg { width: 100%; height: 100%; max-width: none; }
 
 .map-label { font-family: var(--font-sans); font-weight: 800; pointer-events: none; }
@@ -32,85 +43,86 @@
 .map-label--poi-sub { fill: #64748B; font-weight: 700; }
 .map-label--road { fill: #64748B; }
 
-/* ---------- Controles ---------- */
+/* ---------- Controles (cápsula de vidro, 48px) ---------- */
 .map-controls {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: 14px;
+  right: 14px;
   z-index: 20;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 26px;
 }
 .map-controls__btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid #FCD34D;
+  width: var(--touch-lg);
+  height: var(--touch-lg);
+  border-radius: 22px;
   color: var(--wine-800);
-  font-size: 1.15rem;
-  font-weight: 900;
-  box-shadow: var(--shadow-md);
-  transition: background-color 0.15s ease;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
-.map-controls__btn:hover { background: var(--amber-50); }
-.map-controls__btn--reset { background: var(--wine-800); color: var(--gold-200); border-color: rgba(244, 196, 83, 0.6); font-size: var(--fs-md); }
-.map-controls__btn--reset:hover { background: var(--wine-700); }
+.map-controls__btn:hover { background: rgba(255, 255, 255, 0.55); }
+.map-controls__btn:active { transform: scale(0.92); }
+.map-controls__btn--reset {
+  background: var(--sheen-dark), linear-gradient(180deg, #7A0E16, #4E060B);
+  color: var(--gold-200);
+  font-size: 1.2rem;
+  box-shadow: var(--edge-dark);
+}
+.map-controls__btn--reset:hover { background: var(--sheen-dark), linear-gradient(180deg, #8A121B, #5E0810); }
 
 /* ---------- Legenda ---------- */
 .map-legend {
   position: absolute;
-  left: 0.75rem;
-  bottom: 0.75rem;
+  left: 14px;
+  bottom: 14px;
   z-index: 20;
   display: none;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  max-width: 36rem;
-  padding: 0.5rem 0.85rem;
-  border-radius: var(--r-md);
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid #E2E8F0;
-  box-shadow: var(--shadow-md);
+  gap: 0.4rem 0.75rem;
+  max-width: calc(100% - 100px);
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--r-lg);
   font-size: var(--fs-2xs);
   font-weight: 700;
-  color: #334155;
+  color: var(--ink);
 }
 .map-legend__title { font-weight: 800; color: var(--wine-800); letter-spacing: 0.08em; text-transform: uppercase; }
-.map-legend__item { display: inline-flex; align-items: center; gap: 0.3rem; }
-.map-legend__item .cat-icon { width: 14px; height: 14px; }
+.map-legend__item { display: inline-flex; align-items: center; gap: 0.35rem; }
+.map-legend__item .cat-icon { width: 16px; height: 16px; }
 .map-legend--mobile {
   position: static;
   display: flex;
   justify-content: center;
   max-width: none;
-  border-color: var(--line);
-  box-shadow: none;
+  gap: 0.5rem 0.9rem;
+  padding: 0.7rem 1rem;
+  font-size: var(--fs-xs);
 }
+.map-legend--mobile .cat-icon { width: 18px; height: 18px; }
 
-/* ---------- Tooltip ---------- */
+/* ---------- Tooltip (vidro escuro) ---------- */
 .map-tooltip {
   position: absolute;
   z-index: 30;
-  padding: 0.35rem 0.75rem;
+  padding: 0.45rem 0.85rem;
   border-radius: var(--r-md);
-  background: rgba(45, 2, 5, 0.95);
-  border: 1px solid rgba(244, 196, 83, 0.6);
-  color: var(--white);
   font-size: var(--fs-xs);
   white-space: nowrap;
-  box-shadow: var(--shadow-lg);
   pointer-events: none;
   transform: translate(-50%, calc(-100% - 12px));
 }
 .map-tooltip__code { font-weight: 900; color: var(--gold-500); }
-.map-tooltip__sep { margin-inline: 0.25rem; color: rgba(253, 230, 138, 0.5); }
-.map-tooltip__name { font-weight: 600; color: var(--amber-50); }
+.map-tooltip__sep { margin-inline: 0.3rem; color: rgba(253, 230, 138, 0.55); }
+.map-tooltip__name { font-weight: 700; color: var(--on-dark); }
 
 /* ---------- Barracas ---------- */
 .booth { cursor: pointer; outline: none; transition: opacity 0.2s ease; }
@@ -119,6 +131,7 @@
   transform-origin: center;
   transition: transform 0.16s ease, filter 0.16s ease;
 }
+.booth__sheen { pointer-events: none; }
 .booth:hover .booth__card,
 .booth:focus-visible .booth__card {
   transform: scale(1.14);
@@ -138,6 +151,7 @@
 .booth__pulse { animation: pulseRing 1.4s ease-in-out infinite; pointer-events: none; }
 
 @media (min-width: 640px) {
+  .map-frame { height: clamp(460px, 66vh, 760px); }
   .map-legend { display: flex; }
   .map-legend--mobile { display: none; }
 }

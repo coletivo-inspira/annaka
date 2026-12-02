@@ -133,6 +133,13 @@ git push -u origin feat/atualiza-cardapio
 - **Fontes (Google Fonts):** Playfair Display (títulos), Great Vibes ("no Natal"), Inter (interface).
 - Selo inclinado **ESPAÇO ANNAKÁ**, Hero recolhível e rodapé com moldura dourada e estrela central (Realização, Apoio Cultural e Parceiros, editáveis em `data/evento.json`).
 
+### Liquid Glass (interface)
+
+A interface usa o estilo **Liquid Glass**: superfícies translúcidas com `backdrop-filter` (desfoque e saturação), reflexo especular no topo, bordas de luz internas e sombras em camadas sobre um fundo vinho aveludado com brilhos dourados. Os tokens ficam em `css/tokens.css` (`--glass-*`, `--sheen`, `--edge-*`) e as classes base `.glass`, `.glass-dark` e `.glass-gold` em `css/base.css`.
+
+- **Celular primeiro:** texto base de 16px, alvos de toque de no mínimo 44px, barra de abas inferior flutuante (Mapa, Cardápio, Barracas, Evento, Roteiro), cardápio da barraca em *bottom sheet* de altura total (arraste para baixo para fechar) e mapa dimensionado para caber entre os filtros e a barra de abas. O toque até 24px de uma barraca também a abre.
+- **Fallbacks:** sem suporte a `backdrop-filter`, as superfícies ficam sólidas. `prefers-reduced-transparency` remove a transparência, `prefers-contrast: more` usa fundos opacos e `prefers-reduced-motion` desliga as animações.
+
 As logos oficiais (Annaká, Belotur, PBH e parceiros) ainda não estão no repositório; o rodapé mostra os nomes em texto. Para usar as artes, coloque os arquivos em `assets/img/` e substitua os nomes em `js/views/infoView.js` (`renderFooter`).
 
 ---

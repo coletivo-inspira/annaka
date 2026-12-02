@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha</title>
   <meta name="description" content="Mapa interativo, cardápio completo com preços e programação do Espaço ANNAKÁ — Gastronomia no Natal, em frente à Igrejinha da Pampulha (BH). 30/11 a 06/01, entrada gratuita." />
-  <meta name="theme-color" content="#4E060B" />
+  <meta name="theme-color" content="#3C0408" />
+  <meta name="color-scheme" content="dark light" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha" />
@@ -32,7 +33,7 @@
   <!-- ===================================================================
        CABEÇALHO FIXO — selo ESPAÇO ANNAKÁ, navegação e ações
        =================================================================== -->
-  <header class="site-header" id="site-header">
+  <header class="site-header glass-dark" id="site-header">
     <div class="container site-header__bar">
       <a class="brand" href="#mapa" data-action="tab" data-tab="mapa" aria-label="Espaço ANNAKÁ — Gastronomia no Natal, Circuito Pampulha. Ir para o mapa">
         <span class="annaka-badge" aria-hidden="true">
@@ -56,39 +57,34 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--pill btn--ghost-light header-actions__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">
+        <a class="btn btn--ghost-light header-actions__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">
           <svg class="cat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
           <span>@espacoannaka</span>
         </a>
 
-        <button type="button" class="btn btn--pill roteiro-btn" data-action="open-roteiro" aria-haspopup="dialog" aria-controls="roteiro-modal">
+        <button type="button" class="btn roteiro-btn" data-action="open-roteiro" aria-haspopup="dialog" aria-controls="roteiro-modal">
           <span aria-hidden="true">❤️</span>
           <span class="roteiro-btn__label">Roteiro</span>
-          <span class="roteiro-btn__count" id="roteiro-count" aria-label="itens no roteiro">0</span>
+          <span class="roteiro-btn__count" data-roteiro-count aria-label="itens no roteiro">0</span>
         </button>
 
-        <button type="button" class="btn btn--pill btn--ghost-light editor-toggle" id="btn-toggle-editor" data-action="toggle-editor" aria-pressed="false" title="Ativar o Modo Editor para reposicionar barracas e atualizar cardápios">
+        <button type="button" class="btn btn--ghost-light editor-toggle" id="btn-toggle-editor" data-action="toggle-editor" aria-pressed="false" title="Ativar o Modo Editor para reposicionar barracas e atualizar cardápios">
           <span aria-hidden="true">✏️</span>
           <span class="editor-toggle__label">Editar Mapa</span>
         </button>
       </div>
     </div>
 
-    <nav class="mobile-nav no-scrollbar" aria-label="Seções (celular)">
-      <a class="mobile-nav__link" href="#mapa" data-action="tab" data-tab="mapa">🗺️ Mapa</a>
-      <a class="mobile-nav__link" href="#cardapio" data-action="tab" data-tab="cardapio">🍽️ Cardápio</a>
-      <a class="mobile-nav__link" href="#expositores" data-action="tab" data-tab="expositores">🏪 Expositores</a>
-      <a class="mobile-nav__link" href="#evento" data-action="tab" data-tab="evento">✨ Evento</a>
-    </nav>
   </header>
 
   <!-- ===================================================================
        HERO BANNER RECOLHÍVEL
        =================================================================== -->
-  <section class="hero sparkle-bg" id="hero-banner" aria-labelledby="hero-title">
-    <div class="container hero__inner">
+  <section class="hero" id="hero-banner" aria-labelledby="hero-title">
+    <div class="container">
+     <div class="hero__inner glass-dark">
       <div class="hero__copy">
-        <p class="hero__kicker"><span aria-hidden="true">✨</span> Entrada Gratuita • 30 de Novembro a 06 de Janeiro</p>
+        <p class="hero__kicker"><span aria-hidden="true">✨</span> Entrada Gratuita<span class="hero__kicker-more"> • 30 de Novembro a 06 de Janeiro</span></p>
         <h1 class="hero__title" id="hero-title">
           <span class="font-serif text-gold-gradient hero__title-main">Ho, ho, ho!</span>
           <span class="font-serif hero__title-sub">O Natal chegou na Pampulha</span>
@@ -99,8 +95,8 @@
         </p>
         <div class="hero__pills">
           <span class="gold-pill"><span aria-hidden="true">📍</span> Em frente à Igrejinha da Pampulha</span>
-          <a class="btn btn--pill btn--ghost-light" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">
-            <span aria-hidden="true">📸</span> Seguir @espacoannaka
+          <a class="btn btn--ghost-light hero__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram" aria-label="Seguir @espacoannaka no Instagram">
+            <span aria-hidden="true">📸</span><span class="hero__insta-label">Seguir @espacoannaka</span>
           </a>
         </div>
       </div>
@@ -123,28 +119,29 @@
         </li>
       </ul>
 
-      <button type="button" class="hero__collapse" data-action="toggle-hero" aria-controls="hero-banner" aria-expanded="true">
-        ▲ Recolher banner
+      <button type="button" class="hero__collapse" data-action="toggle-hero" aria-controls="hero-banner" aria-expanded="true" aria-label="Recolher destaques">
+        <span aria-hidden="true">▲</span><span class="hero__collapse-label"> Recolher</span>
       </button>
+     </div>
     </div>
   </section>
 
   <div class="hero-mini" id="hero-collapsed-bar" hidden>
-    <div class="container hero-mini__inner">
+    <div class="container"><div class="hero-mini__inner glass-dark">
       <p class="hero-mini__text">
         <span class="hero-mini__star" aria-hidden="true">★</span>
         <strong>Entrada Gratuita</strong>
         <span class="hero-mini__more">• 30/11 a 06/01 • Seg–Sex 17h–23h | Sáb, Dom e Fer. 10h–23h • Igrejinha da Pampulha</span>
       </p>
-      <button type="button" class="hero-mini__btn" data-action="toggle-hero" aria-controls="hero-banner" aria-expanded="false">▼ Mostrar destaque</button>
-    </div>
+      <button type="button" class="hero-mini__btn" data-action="toggle-hero" aria-controls="hero-banner" aria-expanded="false">▼ Destaques</button>
+    </div></div>
   </div>
 
   <!-- ===================================================================
        BARRA DO MODO EDITOR (visível apenas com o editor ativo)
        =================================================================== -->
   <div class="editor-bar" id="editor-toolbar" hidden>
-    <div class="container editor-bar__inner">
+    <div class="container"><div class="editor-bar__inner glass">
       <p class="editor-bar__text">
         <span class="editor-bar__tag">Modo Editor</span>
         Arraste as barracas no mapa (ou use as setas do teclado) e clique numa barraca para editar <strong>nome, categoria, tamanho, rotação, troca de lugar e cardápio</strong>.
@@ -156,15 +153,15 @@
         <button type="button" class="btn btn--soft btn--sm" data-action="editor-import" aria-haspopup="dialog">📂 Importar JSON</button>
         <button type="button" class="btn btn--danger btn--sm" data-action="editor-reset" aria-haspopup="dialog">↺ Restaurar Padrão</button>
       </div>
-    </div>
+    </div></div>
   </div>
 
   <!-- ===================================================================
        BUSCA GLOBAL + FILTRO DE CATEGORIAS
        =================================================================== -->
-  <div class="filter-bar" id="filter-bar">
+  <div class="filter-bar glass-dark" id="filter-bar">
     <div class="container filter-bar__inner">
-      <div class="search" role="search">
+      <div class="search glass" role="search">
         <label class="sr-only" for="global-search">Buscar prato, bebida, categoria, expositor ou número da barraca</label>
         <span class="search__icon" aria-hidden="true">🔍</span>
         <input id="global-search" class="search__input" type="search" autocomplete="off" enterkeyhint="search"
@@ -185,26 +182,26 @@
     <section class="view" id="view-mapa" data-view="mapa" aria-labelledby="map-title" hidden>
       <div class="view__head">
         <div>
-          <h2 class="view__title" id="map-title">🗺️ Planta Interativa — Praça São Francisco de Assis</h2>
-          <p class="view__subtitle">Faixa única de expositores (<strong>Barraca 01 a Barraca 28</strong>). Toque numa barraca para abrir o cardápio.</p>
+          <h2 class="view__title" id="map-title">🗺️ Planta Interativa<span class="view__title-more"> — Praça São Francisco de Assis</span></h2>
+          <p class="view__subtitle view__subtitle--map">Faixa única de expositores (<strong>Barraca 01 a Barraca 28</strong>). Toque numa barraca para abrir o cardápio.</p>
         </div>
-        <p class="counter-pill" id="map-match-counter" aria-live="polite">28 barracas no mapa</p>
+        <p class="counter-pill glass" id="map-match-counter" aria-live="polite">28 barracas no mapa</p>
       </div>
 
-      <div class="map-frame">
-        <div class="map-tooltip" id="map-tooltip" hidden>
+      <div class="map-frame glass">
+        <div class="map-tooltip glass-dark" id="map-tooltip" hidden>
           <span class="map-tooltip__code" id="tooltip-code">Barraca 01</span>
           <span class="map-tooltip__sep" aria-hidden="true">•</span>
           <span class="map-tooltip__name" id="tooltip-name">Expositor</span>
         </div>
 
-        <div class="map-controls" role="group" aria-label="Controles do mapa">
+        <div class="map-controls glass" role="group" aria-label="Controles do mapa">
           <button type="button" class="map-controls__btn" data-action="zoom-in" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
           <button type="button" class="map-controls__btn" data-action="zoom-out" aria-label="Diminuir zoom" title="Diminuir zoom">−</button>
           <button type="button" class="map-controls__btn map-controls__btn--reset" data-action="zoom-reset" aria-label="Centralizar mapa" title="Centralizar mapa">⌖</button>
         </div>
 
-        <div class="map-legend" id="map-legend" aria-label="Legenda de categorias"></div>
+        <div class="map-legend glass" id="map-legend" aria-label="Legenda de categorias"></div>
 
         <div class="map-viewport" id="map-viewport" tabindex="0"
           aria-label="Mapa interativo da Praça São Francisco de Assis. Arraste para mover, use a roda do mouse ou pinça para zoom. Com o mapa focado: setas movem, + e − aproximam. Use Tab para percorrer as barracas.">
@@ -221,6 +218,11 @@
                 <stop offset="0%" stop-color="#B3E2F7" />
                 <stop offset="50%" stop-color="#A1D8F3" />
                 <stop offset="100%" stop-color="#8FCEEE" />
+              </linearGradient>
+              <linearGradient id="boothSheen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+                <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
               </linearGradient>
               <linearGradient id="plazaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#DCF4DE" />
@@ -374,7 +376,7 @@
         </div>
       </div>
 
-      <div class="map-legend map-legend--mobile" id="map-legend-mobile" aria-hidden="true"></div>
+      <div class="map-legend map-legend--mobile glass" id="map-legend-mobile" aria-hidden="true"></div>
     </section>
 
     <!-- ABA 2: CARDÁPIO GERAL -->
@@ -384,7 +386,7 @@
           <h2 class="view__title view__title--lg" id="menu-title">🍽️ Cardápio Geral do Festival</h2>
           <p class="view__subtitle" id="menu-stats" aria-live="polite">Todos os pratos, porções, doces e bebidas cadastrados no evento.</p>
         </div>
-        <div class="sort">
+        <div class="sort glass">
           <label class="sort__label" for="menu-sort">Ordenar:</label>
           <select id="menu-sort" class="select sort__select">
             <option value="price-asc">Menor Preço</option>
@@ -417,9 +419,9 @@
   <!-- ===================================================================
        RODAPÉ OFICIAL — moldura dourada com estrela central
        =================================================================== -->
-  <footer class="site-footer sparkle-bg">
+  <footer class="site-footer">
     <div class="container">
-      <div class="footer-frame">
+      <div class="footer-frame glass-dark">
         <span class="footer-frame__star" aria-hidden="true">★</span>
         <div class="footer-frame__grid" id="footer-credits"></div>
       </div>
@@ -430,13 +432,42 @@
     </div>
   </footer>
 
+
+  <!-- ===================================================================
+       BARRA DE ABAS INFERIOR (celular/tablet) — navegação ao alcance do polegar
+       =================================================================== -->
+  <nav class="tabbar glass-dark" aria-label="Navegação principal">
+    <a class="tabbar__item" href="#mapa" data-action="tab" data-tab="mapa">
+      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z"/><path d="M9 4v13M15 6.5v13"/></svg>
+      <span>Mapa</span>
+    </a>
+    <a class="tabbar__item" href="#cardapio" data-action="tab" data-tab="cardapio">
+      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.2-3.5 3.8-3.5 7v3H17"/></svg>
+      <span>Cardápio</span>
+    </a>
+    <a class="tabbar__item" href="#expositores" data-action="tab" data-tab="expositores">
+      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10 5 4h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M10 20v-5h4v5"/></svg>
+      <span>Barracas</span>
+    </a>
+    <a class="tabbar__item" href="#evento" data-action="tab" data-tab="evento">
+      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg>
+      <span>Evento</span>
+    </a>
+    <button type="button" class="tabbar__item" data-action="open-roteiro" aria-haspopup="dialog" aria-controls="roteiro-modal">
+      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.4C2 7.3 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.8 4.3 6.1-1.5 4.8-9 9.4-9 9.4Z"/></svg>
+      <span>Roteiro</span>
+      <span class="tabbar__badge" data-roteiro-count aria-label="itens no roteiro">0</span>
+    </button>
+  </nav>
+
   <!-- ===================================================================
        GAVETA DA BARRACA (cardápio + controles do editor)
        =================================================================== -->
   <div class="drawer" id="exhibitor-drawer" inert>
     <div class="drawer__backdrop" data-close></div>
-    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <header class="drawer__header">
+    <aside class="drawer__panel glass" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer__header glass-dark" id="drawer-header">
+        <span class="sheet-handle" aria-hidden="true"></span>
         <div class="drawer__heading">
           <div class="drawer__badges">
             <span class="drawer__booth" id="drawer-booth">BARRACA 01</span>
@@ -465,8 +496,9 @@
        =================================================================== -->
   <div class="modal" id="roteiro-modal" inert>
     <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel modal__panel--festive" role="dialog" aria-modal="true" aria-labelledby="roteiro-title">
-      <header class="modal__header modal__header--festive">
+    <div class="modal__panel modal__panel--festive glass" role="dialog" aria-modal="true" aria-labelledby="roteiro-title">
+      <header class="modal__header modal__header--festive glass-dark">
+        <span class="sheet-handle" aria-hidden="true"></span>
         <div>
           <h3 class="font-serif text-gold-gradient modal__title" id="roteiro-title">❤️ Meu Roteiro Gastronômico</h3>
           <p class="modal__subtitle">Monte sua lista de delícias para provar na Pampulha</p>
@@ -493,7 +525,7 @@
        =================================================================== -->
   <div class="modal" id="import-modal" inert>
     <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="import-title">
+    <div class="modal__panel glass" role="dialog" aria-modal="true" aria-labelledby="import-title">
       <header class="modal__header">
         <h3 class="modal__title modal__title--plain" id="import-title">📂 Importar expositores.json</h3>
         <button type="button" class="icon-btn modal__close modal__close--light" data-close aria-label="Fechar importação">✕</button>
@@ -522,7 +554,7 @@
        =================================================================== -->
   <div class="modal" id="confirm-modal" inert>
     <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel modal__panel--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="modal__panel modal__panel--sm glass" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
       <div class="modal__body">
         <h3 class="font-serif modal__confirm-title" id="confirm-title">Tem certeza?</h3>
         <p class="muted" id="confirm-message"></p>
@@ -534,7 +566,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast glass-dark" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <noscript>
     <div class="noscript">Ative o JavaScript para ver o mapa interativo e os cardápios do Espaço ANNAKÁ.</div>

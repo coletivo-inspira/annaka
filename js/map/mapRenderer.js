@@ -64,6 +64,7 @@ export function renderBooths(layer, ctx) {
           <rect class="booth__tile" x="${-hw}" y="${-hh}" width="${w}" height="${h}" rx="7.5" transform="rotate(${angle})"
                 fill="${escapeHtml(category.cor)}" stroke="${isSelected ? '#F4C453' : escapeHtml(category.corBorda)}"
                 stroke-width="${isSelected ? 1.8 : 0.9}" filter="url(#stallShadow)"/>
+          <rect class="booth__sheen" x="${-hw + 1}" y="${-hh + 1}" width="${w - 2}" height="${(h - 2) / 2}" rx="6.5" transform="rotate(${angle})" fill="url(#boothSheen)"/>
           <g transform="translate(0 ${(-hh * 0.27).toFixed(2)}) scale(${iconScale.toFixed(3)})">${glyphMarkup(category)}</g>
           <text class="booth__code" x="0" y="${(hh - 3).toFixed(2)}" text-anchor="middle" fill="#FFFFFF" font-size="${(7.2 * Math.min(w, h) / 26).toFixed(2)}">${escapeHtml(exp.code)}</text>
           ${count > 0 ? `

@@ -38,6 +38,8 @@ export function initDrawer({ onFocusMap }) {
     onFocusMap(id);
   });
 
+  enableSwipeToClose($('#drawer-header', root), $('.drawer__panel', root));
+
   bindEditorPanel(el.editor, {
     getCurrentId: () => currentId,
     onRerender: () => renderHeader(getExhibitor(currentId)),
@@ -52,6 +54,33 @@ export function initDrawer({ onFocusMap }) {
     if (meta.keepDrawer) return;
     if (['exhibitors', 'roteiro', 'editorMode', 'query'].some((k) => changed.has(k))) render({ keepScroll: true });
   });
+}
+
+/** Bottom sheet no celular: arrastar o cabeçalho para baixo fecha a gaveta. */
+function enableSwipeToClose(handle, panel) {
+  let start = null;
+  const isSheet = () => window.matchMedia('(max-width: 767px)').matches;
+  handle.addEventListener('pointerdown', (event) => {
+    if (!isSheet() || event.target.closest('button')) return;
+    start = { y: event.clientY, id: event.pointerId, dy: 0 };
+    panel.classList.add('is-dragging');
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', (event) => {
+    if (!start || event.pointerId !== start.id) return;
+    start.dy = Math.max(0, event.clientY - start.y);
+    panel.style.transform = `translateY(${start.dy}px)`;
+  });
+  const end = (event) => {
+    if (!start || event.pointerId !== start.id) return;
+    const { dy } = start;
+    start = null;
+    panel.classList.remove('is-dragging');
+    panel.style.transform = '';
+    if (dy > 110) dialog.close();
+  };
+  handle.addEventListener('pointerup', end);
+  handle.addEventListener('pointercancel', end);
 }
 
 export function openDrawer(id) {
