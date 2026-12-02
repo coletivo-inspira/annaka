@@ -78,6 +78,18 @@
         <select class="select support-select" id="support-stand" name="barraca" required>
           <option value="">Selecione a barraca…</option>
         </select>
+        <p class="support-hint">Sua barraca não aparece? Escolha <strong>Não estou na lista</strong>, no fim da lista.</p>
+        <div class="support-unlisted" id="support-unlisted" hidden>
+          <p class="support-unlisted__note">Sem problema! Escreva os dados da sua barraca. O suporte vai te encontrar e cadastrar você na lista.</p>
+          <label class="field">
+            <span class="field__label">Nome da barraca / expositor <span class="support-optional">(obrigatório)</span></span>
+            <input class="input" id="support-unlisted-name" type="text" maxlength="80" autocomplete="organization" placeholder="Ex.: Pastelaria da Maria" />
+          </label>
+          <label class="field">
+            <span class="field__label">Número do stand <span class="support-optional">(se souber)</span></span>
+            <input class="input" id="support-unlisted-code" type="text" inputmode="numeric" maxlength="6" placeholder="Ex.: 29" />
+          </label>
+        </div>
       </section>
 
       <fieldset class="support-step glass">
