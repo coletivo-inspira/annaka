@@ -9,6 +9,9 @@ import { $, escapeHtml, showToast } from './utils.js';
 import { setupTheme, toggleTheme } from './theme.js';
 
 const STAND_KEY = 'annaka.natal.suporte.barraca.v1';
+const UNLISTED_KEY = 'annaka.natal.suporte.fora-da-lista.v1';
+/** Valor do <select> para "Não estou na lista". */
+const UNLISTED = 'fora-da-lista';
 
 /** `frase(stand)` segue os modelos de mensagem do grupo de expositores. */
 export const TIPOS = [
@@ -71,7 +74,7 @@ export const TIPOS = [
 const getTipo = (id) => TIPOS.find((t) => t.id === id) || null;
 
 export function standLabel(exp) {
-  return `${exp.code} — ${exp.name}`;
+  return exp.code ? `${exp.code} — ${exp.name}` : exp.name;
 }
 
 function formatWhen(date) {
@@ -89,12 +92,13 @@ export function buildMessage({ evento, exp, tipo, detalhes = '', when = new Date
   const extra = detalhes.trim();
   const lines = [
     `*SUPORTE — ${evento?.nomeCurto || 'Espaço ANNAKÁ'}*`,
-    `*Barraca:* ${stand}`,
+    `*Barraca:* ${stand}${exp.unlisted ? ' *(NÃO ESTÁ NA LISTA)*' : ''}`,
     `*Solicitação:* ${tipo.label}`,
     '',
     tipo.frase(stand),
   ];
   if (extra) lines.push('', `*Detalhes:* ${extra}`);
+  if (exp.unlisted) lines.push('', '*Atenção:* expositor não cadastrado na lista do site. Favor cadastrar.');
   lines.push('', `_Enviado pela tela de suporte em ${formatWhen(when)}_`);
   return lines.join('\n');
 }
@@ -133,6 +137,23 @@ function storeStand(id) {
   }
 }
 
+function readStoredUnlisted() {
+  try {
+    const data = JSON.parse(localStorage.getItem(UNLISTED_KEY) || '{}');
+    return { name: String(data.name || ''), code: String(data.code || '') };
+  } catch {
+    return { name: '', code: '' };
+  }
+}
+
+function storeUnlisted() {
+  try {
+    localStorage.setItem(UNLISTED_KEY, JSON.stringify({ name: ui.unlistedName.value.trim(), code: ui.unlistedCode.value.trim() }));
+  } catch {
+    /* sem persistência */
+  }
+}
+
 function standFromQuery() {
   const raw = new URLSearchParams(window.location.search).get('barraca');
   if (!raw) return '';
@@ -143,11 +164,22 @@ function standFromQuery() {
 function renderStands() {
   ui.stand.insertAdjacentHTML('beforeend', exhibitors
     .map((exp) => `<option value="${escapeHtml(exp.id)}">${escapeHtml(standLabel(exp))}</option>`)
+    .concat('<option disabled>──────────</option>', `<option value="${UNLISTED}">Não estou na lista</option>`)
     .join(''));
   const fromQuery = standFromQuery();
   if (fromQuery) storeStand(fromQuery);
   const initial = fromQuery || readStoredStand();
-  if (exhibitors.some((e) => e.id === initial)) ui.stand.value = initial;
+  if (initial === UNLISTED || exhibitors.some((e) => e.id === initial)) ui.stand.value = initial;
+
+  const stored = readStoredUnlisted();
+  ui.unlistedName.value = stored.name;
+  ui.unlistedCode.value = stored.code;
+}
+
+function unlistedExhibitor() {
+  const name = ui.unlistedName.value.trim();
+  const code = ui.unlistedCode.value.trim();
+  return name ? { unlisted: true, name, code } : null;
 }
 
 function renderTypes() {
@@ -162,7 +194,7 @@ function renderTypes() {
 }
 
 function currentSelection() {
-  const exp = exhibitors.find((e) => e.id === ui.stand.value) || null;
+  const exp = ui.stand.value === UNLISTED ? unlistedExhibitor() : exhibitors.find((e) => e.id === ui.stand.value) || null;
   const tipo = getTipo(ui.form.querySelector('input[name="tipo"]:checked')?.value);
   const detalhes = ui.details.value;
   return { exp, tipo, detalhes };
@@ -170,6 +202,7 @@ function currentSelection() {
 
 /** O que falta para enviar, na ordem do formulário. */
 function missingField({ exp, tipo, detalhes }) {
+  if (!exp && ui.stand.value === UNLISTED) return { el: ui.unlistedName, message: 'Escreva o nome da sua barraca para o suporte te encontrar.' };
   if (!exp) return { el: ui.stand, message: 'Selecione a sua barraca.' };
   if (!tipo) return { el: ui.types.querySelector('input'), message: 'Escolha do que você precisa.' };
   if (tipo.required && !detalhes.trim()) return { el: ui.details, message: `${tipo.detailsLabel || 'Detalhes'}: escreva um texto curto antes de enviar.` };
@@ -180,6 +213,7 @@ function update() {
   const sel = currentSelection();
   const { exp, tipo } = sel;
 
+  ui.unlistedBox.hidden = ui.stand.value !== UNLISTED;
   ui.menuHelp.hidden = tipo?.id !== 'cardapio';
   const hint = tipo?.hint || 'Se possível, descreva brevemente o que aconteceu.';
   ui.detailsHint.textContent = hint;
@@ -203,7 +237,7 @@ function update() {
   ui.send.setAttribute('aria-disabled', String(Boolean(missing)));
   if (!missing) hideError();
   else if (!ui.error.hidden) ui.error.textContent = missing.message;
-  if (missing?.el !== ui.details) ui.details.removeAttribute('aria-invalid');
+  [ui.details, ui.unlistedName].forEach((el) => { if (missing?.el !== el) el.removeAttribute('aria-invalid'); });
 }
 
 function showError(message) {
@@ -214,7 +248,7 @@ function showError(message) {
 function hideError() {
   ui.error.hidden = true;
   ui.error.textContent = '';
-  ui.details.removeAttribute('aria-invalid');
+  [ui.details, ui.unlistedName].forEach((el) => el.removeAttribute('aria-invalid'));
 }
 
 function onSendClick(event) {
@@ -223,7 +257,7 @@ function onSendClick(event) {
   if (missing) {
     event.preventDefault();
     showError(missing.message);
-    if (missing.el === ui.details) ui.details.setAttribute('aria-invalid', 'true');
+    if (missing.el === ui.details || missing.el === ui.unlistedName) missing.el.setAttribute('aria-invalid', 'true');
     missing.el.focus();
     missing.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
@@ -239,6 +273,9 @@ async function boot() {
     status: $('#app-status'),
     form: $('#support-form'),
     stand: $('#support-stand'),
+    unlistedBox: $('#support-unlisted'),
+    unlistedName: $('#support-unlisted-name'),
+    unlistedCode: $('#support-unlisted-code'),
     types: $('#support-types'),
     menuHelp: $('#support-menu-help'),
     details: $('#support-details'),
@@ -268,9 +305,13 @@ async function boot() {
   renderStands();
   renderTypes();
 
-  ui.stand.addEventListener('change', () => storeStand(ui.stand.value));
+  ui.stand.addEventListener('change', () => {
+    storeStand(ui.stand.value);
+    if (ui.stand.value === UNLISTED && !ui.unlistedName.value) requestAnimationFrame(() => ui.unlistedName.focus());
+  });
+  [ui.unlistedName, ui.unlistedCode].forEach((el) => el.addEventListener('input', storeUnlisted));
   ui.form.addEventListener('change', update);
-  ui.details.addEventListener('input', update);
+  ui.form.addEventListener('input', update);
   ui.form.addEventListener('submit', (event) => event.preventDefault());
   ui.send.addEventListener('click', onSendClick);
 
