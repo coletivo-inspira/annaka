@@ -86,7 +86,7 @@ Depois acesse http://localhost:8080 (ou http://localhost:8080/?editor=1 para já
 
 O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda:
 
-- em **todo push/merge na `main`**: job `validate` e depois job `deploy`, que publica no Pages;
+- em **todo push/merge na `main`**: job `validate` (valida, monta e envia o pacote) e depois job `deploy`, que publica no Pages;
 - em **Pull Requests para a `main`**: só o `validate`, para pegar erros antes do merge;
 - **manualmente** pela aba *Actions* (`workflow_dispatch`).
 

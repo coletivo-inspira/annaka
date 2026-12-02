@@ -119,19 +119,10 @@ jobs:
             if (missing.length || absolute.length) process.exit(1);
           '
 
-  deploy:
-    name: Publicar no GitHub Pages
-    needs: validate
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout do código
-        uses: actions/checkout@v4
-
+      # O pacote é montado e enviado aqui, após a validação; o deploy roda em outro job
+      # para que o artefato já esteja registrado quando deploy-pages o procurar.
       - name: Configurar GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Montar pacote estático de publicação
@@ -142,10 +133,20 @@ jobs:
           ls -R _site | head -50
 
       - name: Enviar artefato para o GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./_site
 
+  deploy:
+    name: Publicar no GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy para GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
