@@ -120,7 +120,7 @@
   pointer-events: none;
   transform: translate(-50%, calc(-100% - 12px));
 }
-.map-tooltip__code { font-weight: 900; color: var(--gold-500); }
+.map-tooltip__code { font-weight: 900; color: var(--accent); }
 .map-tooltip__sep { margin-inline: 0.3rem; color: rgba(253, 230, 138, 0.55); }
 .map-tooltip__name { font-weight: 700; color: var(--on-dark); }
 

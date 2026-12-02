@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="200" height="64" role="img" aria-label="ANNAKÁ Eventos (arte provisória)">
+  <title>ANNAKÁ Eventos (arte provisória)</title>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7AE36"/><stop offset="1" stop-color="#9A6410"/></linearGradient></defs>
+  <path d="M100 4l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8Z" fill="url(#gold)"/>
+  <text x="100" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="25" font-weight="700" letter-spacing="5" fill="#4E060B">ANNAKÁ</text>
+  <path d="M38 52h38M124 52h38" stroke="url(#gold)" stroke-width="1.4"/>
+  <text x="100" y="56" text-anchor="middle" font-family="'Helvetica Neue', Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="4" fill="#B88116">EVENTOS</text>
+</svg>

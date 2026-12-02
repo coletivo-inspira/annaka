@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="200" height="64" role="img" aria-label="Belotur (arte provisória)">
+  <title>Belotur (arte provisória)</title>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7AE36"/><stop offset="1" stop-color="#9A6410"/></linearGradient></defs>
+  <path d="M22 44 L34 26 L42 36 L50 22 L64 44 Z" fill="url(#gold)"/>
+  <circle cx="56" cy="18" r="5" fill="#E7AE36"/>
+  <path d="M18 47h50" stroke="#4E060B" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="74" y="42" font-family="'Helvetica Neue', Arial, Helvetica, sans-serif" font-size="27" font-weight="800" letter-spacing="-.5" fill="#4E060B">belotur</text>
+</svg>

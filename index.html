@@ -7,6 +7,15 @@
   <meta name="description" content="Mapa interativo, cardápio completo com preços e programação do Espaço ANNAKÁ — Gastronomia no Natal, em frente à Igrejinha da Pampulha (BH). 30/11 a 06/01, entrada gratuita." />
   <meta name="theme-color" content="#3C0408" />
   <meta name="color-scheme" content="dark light" />
+  <script>
+    /* Aplica o tema antes da pintura (evita piscar): escolha salva ou prefers-color-scheme. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('annaka.natal.tema.v1'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha" />
@@ -57,8 +66,8 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--ghost-light header-actions__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">
-          <svg class="cat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+        <a class="btn btn--ghost-light header-actions__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram" aria-label="Instagram oficial @espacoannaka">
+          <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.35" cy="6.65" r="1.25" fill="currentColor"/></svg>
           <span>@espacoannaka</span>
         </a>
 
@@ -66,6 +75,11 @@
           <span aria-hidden="true">❤️</span>
           <span class="roteiro-btn__label">Roteiro</span>
           <span class="roteiro-btn__count" data-roteiro-count aria-label="itens no roteiro">0</span>
+        </button>
+
+        <button type="button" class="btn btn--ghost-light theme-toggle" id="btn-toggle-theme" data-action="toggle-theme" aria-pressed="false" aria-label="Ativar tema claro" title="Alternar tema claro/escuro">
+          <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
         </button>
 
         <button type="button" class="btn btn--ghost-light editor-toggle" id="btn-toggle-editor" data-action="toggle-editor" aria-pressed="false" title="Ativar o Modo Editor para reposicionar barracas e atualizar cardápios">
@@ -96,24 +110,56 @@
         <div class="hero__pills">
           <span class="gold-pill"><span aria-hidden="true">📍</span> Em frente à Igrejinha da Pampulha</span>
           <a class="btn btn--ghost-light hero__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram" aria-label="Seguir @espacoannaka no Instagram">
-            <span aria-hidden="true">📸</span><span class="hero__insta-label">Seguir @espacoannaka</span>
+            <svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.35" cy="6.65" r="1.25" fill="currentColor"/></svg>
           </a>
         </div>
       </div>
 
       <ul class="hero__cards" aria-label="Destaques">
         <li class="hero-card">
-          <span class="hero-card__icon" aria-hidden="true">📅</span>
+          <svg class="hero-card__icon hero-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect x="7" y="10" width="34" height="31" rx="7" fill="#FFF8EC"/>
+            <path d="M7 17a7 7 0 0 1 7-7h20a7 7 0 0 1 7 7v3H7Z" fill="#C81E1E"/>
+            <path d="M9 13.5c1.5-2 3.6-3 6-3h18c2.4 0 4.5 1 6 3" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/>
+            <rect x="15" y="6" width="3.6" height="8" rx="1.8" fill="#B88116"/><rect x="29.4" y="6" width="3.6" height="8" rx="1.8" fill="#B88116"/>
+            <text x="24" y="35.5" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#4E060B">30</text>
+          </svg>
           <span class="hero-card__label">Temporada</span>
           <span class="hero-card__value font-serif">30/11 a 06/01</span>
         </li>
         <li class="hero-card">
-          <span class="hero-card__icon" aria-hidden="true">⏰</span>
+          <svg class="hero-card__icon hero-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <circle cx="24" cy="25" r="16" fill="#FFF8EC" stroke="#E7AE36" stroke-width="3"/>
+            <path d="M12.5 15.5A15 15 0 0 1 24 10" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+            <g stroke="#B88116" stroke-width="1.6" stroke-linecap="round"><path d="M24 12.5v2.4M24 35.1v2.4M11.5 25h2.4M34.1 25h2.4"/></g>
+            <path d="M24 25V17.5" stroke="#4E060B" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="hero-icon__hand" d="M24 25l6.4 3.6" stroke="#C81E1E" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="24" cy="25" r="2" fill="#4E060B"/>
+            <path d="M14 8.5l-4 3.4M34 8.5l4 3.4" stroke="#E7AE36" stroke-width="3" stroke-linecap="round"/>
+          </svg>
           <span class="hero-card__label">Horários</span>
           <span class="hero-card__value hero-card__value--small">Seg–Sex 17h–23h<br />Sáb, Dom e Fer. 10h–23h</span>
         </li>
         <li class="hero-card">
-          <span class="hero-card__icon" aria-hidden="true">🎅</span>
+          <svg class="hero-card__icon santa" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <g class="santa__body">
+              <path class="santa__hat-tip" d="M18 30C19 17 28 10 38 10.5C46 11 51 16 53 23.5C50 22.6 47 23.4 45 25.6C43 20.6 39 18.6 34 19.4C27 20.6 22.4 25 21 30.5Z" fill="#DC2626"/>
+              <path d="M22.5 22.5C27 15.5 34 13.5 40 14.8" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/>
+              <circle class="santa__pompom" cx="52.5" cy="24.5" r="4.6" fill="#fff"/>
+              <circle cx="32" cy="38" r="12.5" fill="#FBD0AE"/>
+              <ellipse cx="25.6" cy="41" rx="2.6" ry="1.8" fill="#F9A8A0" opacity=".75"/>
+              <ellipse cx="38.4" cy="41" rx="2.6" ry="1.8" fill="#F9A8A0" opacity=".75"/>
+              <g class="santa__eyes" fill="#3B0A0A"><ellipse cx="27.6" cy="37.2" rx="1.5" ry="1.9"/><ellipse cx="36.4" cy="37.2" rx="1.5" ry="1.9"/></g>
+              <path d="M17.5 42.5C17.5 54 24.5 60 32 60C39.5 60 46.5 54 46.5 42.5C43.5 48 38.5 50.2 32 48.2C25.5 50.2 20.5 48 17.5 42.5Z" fill="#fff"/>
+              <path d="M22 49.5C25 54.5 29 56.6 32 56.6C35 56.6 39 54.5 42 49.5" fill="none" stroke="#E2E8F0" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M32 44.2C29.2 42 24.6 42 22.4 45.2C25.4 46.6 29.4 46.4 32 44.2ZM32 44.2C34.8 42 39.4 42 41.6 45.2C38.6 46.6 34.6 46.4 32 44.2Z" fill="#fff" stroke="#E2E8F0" stroke-width=".6"/>
+              <circle cx="32" cy="41.6" r="2.4" fill="#F28B82"/>
+              <rect x="16" y="27.5" width="32" height="7.6" rx="3.8" fill="#fff"/>
+              <path d="M18.5 29.4h27" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round"/>
+            </g>
+            <path class="santa__sparkle" d="M9 12l1.2 3 3 1.2-3 1.2L9 20.4l-1.2-3-3-1.2 3-1.2Z" fill="#FDE68A"/>
+            <path class="santa__sparkle santa__sparkle--b" d="M56 4.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z" fill="#FDE68A"/>
+          </svg>
           <span class="hero-card__label">Luzes &amp; Noel</span>
           <span class="hero-card__value font-serif">A partir das 19h</span>
         </li>
@@ -232,13 +278,17 @@
 
             <g id="map-camera">
               <!-- Lagoa da Pampulha -->
+              <rect x="-3000" y="-3000" width="7200" height="7000" fill="#A1D8F3" />
               <rect x="-800" y="-600" width="2800" height="2000" fill="url(#lagoaGrad)" />
               <text x="275" y="135" class="map-label map-label--water" font-size="13" letter-spacing="3.5">LAGOA DA PAMPULHA</text>
               <text x="955" y="175" class="map-label map-label--water" font-size="11" letter-spacing="2" opacity="0.8">ORLA DA PAMPULHA</text>
 
               <!-- Margens: esquerda (Rotatória Cremona) e direita (Orla) -->
-              <path d="M -800 -600 L 145 -600 L 105 90 Q 65 240 25 380 Q -10 510 55 595 Q 115 655 185 635 L 185 1400 L -800 1400 Z" fill="#F1F3F5" stroke="#85C4E3" stroke-width="2.5" />
-              <path d="M 1035 -600 L 2000 -600 L 2000 1400 L 1265 1400 L 1265 950 Q 1165 735 1075 510 Q 980 285 985 90 Q 990 -60 1035 -200 Z" fill="#F1F3F5" stroke="#85C4E3" stroke-width="2.5" />
+              <!-- Preenchimentos vão muito além do viewBox para a borda do desenho nunca aparecer -->
+              <path d="M -3000 -3000 L 160 -3000 L 145 -600 L 105 90 Q 65 240 25 380 Q -10 510 55 595 Q 115 655 185 635 L 185 4000 L -3000 4000 Z" fill="#F2F4F6" />
+              <path d="M 160 -3000 L 145 -600 L 105 90 Q 65 240 25 380 Q -10 510 55 595 Q 115 655 185 635" fill="none" stroke="#85C4E3" stroke-width="2.5" />
+              <path d="M 1060 -3000 L 4200 -3000 L 4200 4000 L 1265 4000 L 1265 950 Q 1165 735 1075 510 Q 980 285 985 90 Q 990 -60 1035 -200 Z" fill="#F2F4F6" />
+              <path d="M 1265 950 Q 1165 735 1075 510 Q 980 285 985 90 Q 990 -60 1035 -200 L 1060 -3000" fill="none" stroke="#85C4E3" stroke-width="2.5" />
               <g fill="#E3E7EC" opacity="0.75" aria-hidden="true">
                 <rect x="1040" y="210" width="46" height="28" rx="3" transform="rotate(-14 1040 210)" />
                 <rect x="1085" y="295" width="54" height="30" rx="3" transform="rotate(-18 1085 295)" />
@@ -248,7 +298,8 @@
               </g>
 
               <!-- Península da Igrejinha -->
-              <path d="M -800 1400 L -120 900 L 85 710 Q 165 635 235 545 Q 325 415 415 268 Q 500 120 600 92 Q 705 78 775 188 Q 845 305 935 485 Q 1005 610 1185 820 L 1280 940 L 1280 1400 Z" fill="#F4F5F7" stroke="#85C4E3" stroke-width="3" />
+              <path d="M -3000 4000 L -3000 900 L 85 710 Q 165 635 235 545 Q 325 415 415 268 Q 500 120 600 92 Q 705 78 775 188 Q 845 305 935 485 Q 1005 610 1185 820 L 1280 940 L 4200 940 L 4200 4000 Z" fill="#F2F4F6" />
+              <path d="M 150 640 Q 190 600 235 545 Q 325 415 415 268 Q 500 120 600 92 Q 705 78 775 188 Q 845 305 935 485 Q 1005 610 1185 820 L 1265 920" fill="none" stroke="#85C4E3" stroke-width="3" stroke-linecap="round" />
 
               <!-- Praça São Francisco de Assis (área verde) -->
               <path d="M 192 622 L 436 276 Q 485 248 565 266 L 788 345 Q 845 368 872 425 L 950 618 Z" fill="url(#plazaGrad)" stroke="#B5E0B9" stroke-width="1.5" />
@@ -285,21 +336,21 @@
 
               <!-- Ruas secundárias -->
               <g stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" fill="none">
-                <path d="M 488 656 L 465 900" />
-                <path d="M 192 678 L 100 900" />
-                <path d="M 482 708 L 820 900" />
+                <path d="M 488 656 L 450 1500" />
+                <path d="M 192 678 L -60 1500" />
+                <path d="M 482 708 L 1400 1500" />
               </g>
               <g stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none">
-                <path d="M 488 656 L 465 900" />
-                <path d="M 192 678 L 100 900" />
-                <path d="M 482 708 L 820 900" />
+                <path d="M 488 656 L 450 1500" />
+                <path d="M 192 678 L -60 1500" />
+                <path d="M 482 708 L 1400 1500" />
               </g>
 
               <!-- Av. Otacílio Negrão de Lima (pista dupla) -->
-              <path d="M -60 600 Q 85 695 215 655 Q 355 628 600 628 Q 845 628 965 642 L 1185 845" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="round" />
-              <path d="M -60 622 Q 95 718 225 676 Q 360 650 600 650 Q 838 650 950 662 L 1155 855" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="round" />
-              <path d="M -60 600 Q 85 695 215 655 Q 355 628 600 628 Q 845 628 965 642 L 1185 845" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
-              <path d="M -60 622 Q 95 718 225 676 Q 360 650 600 650 Q 838 650 950 662 L 1155 855" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+              <path d="M -900 330 L -60 600 Q 85 695 215 655 Q 355 628 600 628 Q 845 628 965 642 L 1185 845 L 1800 1420" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="round" />
+              <path d="M -900 352 L -60 622 Q 95 718 225 676 Q 360 650 600 650 Q 838 650 950 662 L 1155 855 L 1770 1430" fill="none" stroke="#CBD5E1" stroke-width="15" stroke-linecap="round" />
+              <path d="M -900 330 L -60 600 Q 85 695 215 655 Q 355 628 600 628 Q 845 628 965 642 L 1185 845 L 1800 1420" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
+              <path d="M -900 352 L -60 622 Q 95 718 225 676 Q 360 650 600 650 Q 838 650 950 662 L 1155 855 L 1770 1430" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" />
               <text x="585" y="643" text-anchor="middle" class="map-label map-label--road" font-size="9.5" letter-spacing="0.6">Av. Otacílio Negrão de Lima</text>
 
               <g fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1" aria-hidden="true">
@@ -426,8 +477,12 @@
         <div class="footer-frame__grid" id="footer-credits"></div>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha • Belo Horizonte, MG</p>
-        <a href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram">Instagram Oficial: @espacoannaka ↗</a>
+        <a class="footer-insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram" aria-label="Siga @espacoannaka no Instagram (abre em nova aba)">
+          <svg class="ig-icon footer-insta__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.35" cy="6.65" r="1.25" fill="currentColor"/></svg>
+          <span>Siga <strong>@espacoannaka</strong></span>
+        </a>
+        <p class="footer-copy">Feito com <span aria-label="carinho">♥</span> para o Natal mais gostoso de Belo Horizonte</p>
+        <p class="footer-legal">© 2026 <strong>Espaço ANNAKÁ</strong> · Gastronomia no Natal · Circuito Pampulha<br />Praça São Francisco de Assis · Pampulha · Belo Horizonte – MG</p>
       </div>
     </div>
   </footer>

@@ -16,21 +16,55 @@
     "rotuloCurto": "30/11 a 06/01"
   },
   "horarios": [
-    { "dias": "Segunda a Sexta", "horario": "17h às 23h" },
-    { "dias": "Sábados, Domingos e Feriados", "horario": "10h às 23h" },
-    { "dias": "Luzes e visitas do Papai Noel", "horario": "A partir das 19h (até 23/12)" }
+    {
+      "dias": "Segunda a Sexta",
+      "horario": "17h às 23h"
+    },
+    {
+      "dias": "Sábados, Domingos e Feriados",
+      "horario": "10h às 23h"
+    },
+    {
+      "dias": "Luzes e visitas do Papai Noel",
+      "horario": "A partir das 19h (até 23/12)"
+    }
   ],
   "entrada": "Entrada Gratuita",
   "atracoes": [
-    { "icone": "🌟", "titulo": "Árvore de Natal de 16 metros", "descricao": "iluminando a Praça da Igrejinha." },
-    { "icone": "🎅", "titulo": "Casa do Papai Noel", "descricao": "luzes e chegada/visitas do Papai Noel a partir das 19h (até 23/12)." },
-    { "icone": "🎶", "titulo": "Música ao vivo", "descricao": "nos fins de semana. Confira a agenda no @espacoannaka!" },
-    { "icone": "🎠", "titulo": "Espaço Kids", "descricao": "recreação para as crianças." },
-    { "icone": "⛱️", "titulo": "Estrutura completa", "descricao": "área coberta com mesas e cadeiras, banheiros químicos e segurança." }
+    {
+      "icone": "🌟",
+      "titulo": "Árvore de Natal de 16 metros",
+      "descricao": "iluminando a Praça da Igrejinha."
+    },
+    {
+      "icone": "🎅",
+      "titulo": "Casa do Papai Noel",
+      "descricao": "luzes e chegada/visitas do Papai Noel a partir das 19h (até 23/12)."
+    },
+    {
+      "icone": "🎶",
+      "titulo": "Música ao vivo",
+      "descricao": "nos fins de semana. Confira a agenda no @espacoannaka!"
+    },
+    {
+      "icone": "🎠",
+      "titulo": "Espaço Kids",
+      "descricao": "recreação para as crianças."
+    },
+    {
+      "icone": "⛱️",
+      "titulo": "Estrutura completa",
+      "descricao": "área coberta com mesas e cadeiras, banheiros químicos e segurança."
+    }
   ],
   "pagamento": {
     "sistema": "SpotPass",
-    "formas": ["PIX", "Débito", "Crédito", "Dinheiro"],
+    "formas": [
+      "PIX",
+      "Débito",
+      "Crédito",
+      "Dinheiro"
+    ],
     "descricao": "Pagamento facilitado pelo SpotPass: PIX, Cartão de Débito, Crédito e Dinheiro diretamente nas barracas e nos totens de autoatendimento."
   },
   "instagram": {
@@ -39,18 +73,55 @@
   },
   "creditos": {
     "realizacao": [
-      { "nome": "ANNAKÁ", "complemento": "Eventos" }
+      {
+        "nome": "ANNAKÁ",
+        "complemento": "Eventos",
+        "logo": "./assets/img/parceiros/annaka-eventos.svg",
+        "provisorio": true
+      }
     ],
     "apoioCultural": [
-      { "nome": "Belotur" },
-      { "nome": "Belo Horizonte", "complemento": "Prefeitura" }
+      {
+        "nome": "Belotur",
+        "logo": "./assets/img/parceiros/belotur.svg",
+        "provisorio": true
+      },
+      {
+        "nome": "Prefeitura de Belo Horizonte",
+        "logo": "./assets/img/parceiros/pbh-brasao.svg",
+        "legenda": "Prefeitura de Belo Horizonte",
+        "fonte": "Brasão oficial (Wikimedia Commons, CC0)"
+      }
     ],
     "parceiros": [
-      { "nome": "Leonart", "complemento": "Eventos" },
-      { "nome": "M", "complemento": "Produções" },
-      { "nome": "Krug Bier" },
-      { "nome": "SpotPass" },
-      { "nome": "Ampla", "complemento": "Digital" }
+      {
+        "nome": "Leonart",
+        "complemento": "Eventos",
+        "logo": "./assets/img/parceiros/leonart-eventos.svg",
+        "provisorio": true
+      },
+      {
+        "nome": "M",
+        "complemento": "Produções",
+        "logo": "./assets/img/parceiros/m-producoes.svg",
+        "provisorio": true
+      },
+      {
+        "nome": "Krug Bier",
+        "logo": "./assets/img/parceiros/krug-bier.svg",
+        "provisorio": true
+      },
+      {
+        "nome": "SpotPass",
+        "logo": "./assets/img/parceiros/spotpass.svg",
+        "provisorio": true
+      },
+      {
+        "nome": "Ampla",
+        "complemento": "Digital",
+        "logo": "./assets/img/parceiros/ampla-digital.svg",
+        "provisorio": true
+      }
     ]
   },
   "editor": {

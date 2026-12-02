@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="200" height="64" role="img" aria-label="Leonart Eventos (arte provisória)">
+  <title>Leonart Eventos (arte provisória)</title>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7AE36"/><stop offset="1" stop-color="#9A6410"/></linearGradient></defs>
+  <path d="M24 32l10-12 10 12-10 12Z" fill="url(#gold)"/>
+  <path d="M34 24l6 8-6 8-6-8Z" fill="#fff" opacity=".55"/>
+  <text x="54" y="36" font-family="'Helvetica Neue', Arial, Helvetica, sans-serif" font-size="25" font-weight="900" letter-spacing="1.5" fill="#2D0A0C">LEONART</text>
+  <text x="55" y="51" font-family="'Helvetica Neue', Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" letter-spacing="6.4" fill="#B88116">EVENTOS</text>
+</svg>

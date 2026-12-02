@@ -59,25 +59,32 @@ export function renderInfo(evento) {
     </div>`;
 }
 
-function creditName(entry, hero = false) {
-  return `<span class="credit__name ${hero ? 'credit__name--hero' : ''}">${escapeHtml(entry.nome)}${entry.complemento ? `<small>${escapeHtml(entry.complemento)}</small>` : ''}</span>`;
+function creditLogo(entry) {
+  const label = [entry.nome, entry.complemento].filter(Boolean).join(' ');
+  if (!entry.logo) {
+    return `<span class="partner partner--text"><span class="credit__name">${escapeHtml(entry.nome)}${entry.complemento ? `<small>${escapeHtml(entry.complemento)}</small>` : ''}</span></span>`;
+  }
+  return `
+    <figure class="partner${entry.legenda ? ' partner--emblem' : ''}" title="${escapeHtml(label)}">
+      <img src="${escapeHtml(entry.logo)}" alt="${escapeHtml(label)}" loading="lazy" decoding="async" />
+      ${entry.legenda ? `<figcaption class="partner__caption" aria-hidden="true">${escapeHtml(entry.legenda)}</figcaption>` : ''}
+    </figure>`;
 }
 
-function creditGroup(label, entries, hero = false) {
-  const sep = '<span class="credit__sep" aria-hidden="true">•</span>';
+function creditGroup(label, entries, modifier) {
   return `
-    <div class="credit">
+    <div class="credit credit--${modifier}">
       <span class="credit__label">${escapeHtml(label)}</span>
-      <div class="credit__logos">${entries.map((e) => creditName(e, hero)).join(sep)}</div>
+      <div class="credit__logos">${entries.map(creditLogo).join('')}</div>
     </div>`;
 }
 
 export function renderFooter(evento) {
   const { realizacao, apoioCultural, parceiros } = evento.creditos;
   document.getElementById('footer-credits').innerHTML = [
-    creditGroup('Realização', realizacao, true),
-    creditGroup('Apoio Cultural', apoioCultural),
-    creditGroup('Parceiros', parceiros),
+    creditGroup('Realização', realizacao, 'realizacao'),
+    creditGroup('Apoio Cultural', apoioCultural, 'apoio'),
+    creditGroup('Parceiros', parceiros, 'parceiros'),
   ].join('');
 }
 

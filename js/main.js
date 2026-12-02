@@ -15,6 +15,8 @@ import { initRoteiro, openRoteiro } from './views/roteiroView.js';
 
 /** Região inicial da câmera: Igrejinha + faixa das 28 barracas + entrada. */
 const HOME_BOUNDS = { x: 250, y: 120, w: 610, h: 510 };
+/** Área do desenho garantidamente preenchida (lagoa/margens/avenidas); a câmera nunca sai dela. */
+const WORLD_BOUNDS = { x: -250, y: -200, w: 1700, h: 1250 };
 
 let engine = null;
 let tooltip = null;
@@ -26,6 +28,7 @@ async function loadJson(path) {
 }
 
 async function boot() {
+  setupTheme();
   const status = document.getElementById('app-status');
   try {
     const [evento, categorias, expositores] = await Promise.all([
@@ -70,6 +73,51 @@ async function boot() {
   if (state.hasDraft && state.draftOutdated) {
     showToast('⚠️ Há um rascunho local mais antigo que a versão publicada. Use "Restaurar Padrão" para descartá-lo.', 6000);
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Tema claro/escuro (o <head> já aplicou o tema inicial antes da pintura)
+   --------------------------------------------------------------------------- */
+const THEME_KEY = 'annaka.natal.tema.v1';
+const THEME_COLORS = { dark: '#3C0408', light: '#FBF3E6' };
+
+function storedTheme() {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return value === 'light' || value === 'dark' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[theme]);
+  const btn = $('#btn-toggle-theme');
+  if (btn) {
+    const isLight = theme === 'light';
+    btn.setAttribute('aria-pressed', String(isLight));
+    btn.setAttribute('aria-label', isLight ? 'Ativar tema escuro' : 'Ativar tema claro');
+    btn.title = isLight ? 'Tema claro ativo — mudar para escuro' : 'Tema escuro ativo — mudar para claro';
+  }
+}
+
+function setupTheme() {
+  applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+    if (!storedTheme()) applyTheme(event.matches ? 'light' : 'dark');
+  });
+}
+
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    /* sem persistência: o tema vale só nesta visita */
+  }
+  applyTheme(next);
+  showToast(next === 'light' ? '☀️ Tema claro ativado' : '🌙 Tema escuro ativado');
 }
 
 /* ---------------------------------------------------------------------------
@@ -168,7 +216,7 @@ function boundsOf(list) {
 function setupMap() {
   const viewport = $('#map-viewport');
   const layer = $('#map-booths-layer');
-  engine = createMapEngine({ svg: $('#event-map-svg'), camera: $('#map-camera'), viewport, homeBounds: HOME_BOUNDS });
+  engine = createMapEngine({ svg: $('#event-map-svg'), camera: $('#map-camera'), viewport, homeBounds: HOME_BOUNDS, worldBounds: WORLD_BOUNDS });
   tooltip = createTooltip({ frame: $('.map-frame'), tooltip: $('#map-tooltip'), codeEl: $('#tooltip-code'), nameEl: $('#tooltip-name') });
   engine.onChange(() => tooltip.hide());
 
@@ -330,6 +378,9 @@ function setupGlobalActions() {
       case 'clear-filters':
         clearSearch();
         setState({ category: 'all' });
+        break;
+      case 'toggle-theme':
+        toggleTheme();
         break;
       case 'toggle-hero':
         setHeroCollapsed(!state.heroCollapsed);

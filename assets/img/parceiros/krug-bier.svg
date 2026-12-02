@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="200" height="64" role="img" aria-label="Krug Bier (arte provisória)">
+  <title>Krug Bier (arte provisória)</title>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7AE36"/><stop offset="1" stop-color="#9A6410"/></linearGradient></defs>
+  <g fill="url(#gold)"><path d="M30 52V16" stroke="#9A6410" stroke-width="1.6"/><ellipse cx="25.5" cy="22" rx="3.2" ry="5.4" transform="rotate(-28 25.5 22)"/><ellipse cx="34.5" cy="22" rx="3.2" ry="5.4" transform="rotate(28 34.5 22)"/><ellipse cx="25.5" cy="32" rx="3.2" ry="5.4" transform="rotate(-28 25.5 32)"/><ellipse cx="34.5" cy="32" rx="3.2" ry="5.4" transform="rotate(28 34.5 32)"/><ellipse cx="30" cy="13" rx="2.8" ry="4.6"/></g>
+  <text x="46" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="2" fill="#4E060B">KRUG</text>
+  <text x="138" y="38" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" font-weight="700" fill="#B88116">Bier</text>
+  <path d="M47 46h124" stroke="url(#gold)" stroke-width="1.4"/>
+</svg>

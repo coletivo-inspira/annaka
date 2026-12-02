@@ -9,7 +9,12 @@ import { clamp } from '../utils.js';
 
 const MOVE_THRESHOLD_PX = 6;
 
-export function createMapEngine({ svg, camera, viewport, homeBounds, minScale = 0.6, maxScale = 5 }) {
+/**
+ * @param {object} opts
+ * @param {{x:number,y:number,w:number,h:number}} [opts.worldBounds] Região sempre preenchida do desenho:
+ *   a câmera nunca mostra nada fora dela (limita zoom mínimo e pan), então a borda do mapa nunca aparece.
+ */
+export function createMapEngine({ svg, camera, viewport, homeBounds, worldBounds = null, minScale = 0.6, maxScale = 5 }) {
   const cam = { x: 0, y: 0, scale: 1 };
   const pointers = new Map();
   const listeners = new Set();
@@ -19,7 +24,25 @@ export function createMapEngine({ svg, camera, viewport, homeBounds, minScale = 
   let fitted = false;
   let userMoved = false;
 
+  function clampToWorld() {
+    if (!worldBounds) return;
+    const v = visibleRect();
+    if (!v) return;
+    const minFill = Math.max(minScale, v.w / worldBounds.w, v.h / worldBounds.h);
+    if (cam.scale < minFill) {
+      const cx = v.x + v.w / 2;
+      const cy = v.y + v.h / 2;
+      const k = minFill / cam.scale;
+      cam.x = cx - (cx - cam.x) * k;
+      cam.y = cy - (cy - cam.y) * k;
+      cam.scale = minFill;
+    }
+    cam.x = clamp(cam.x, v.x + v.w - (worldBounds.x + worldBounds.w) * cam.scale, v.x - worldBounds.x * cam.scale);
+    cam.y = clamp(cam.y, v.y + v.h - (worldBounds.y + worldBounds.h) * cam.scale, v.y - worldBounds.y * cam.scale);
+  }
+
   function apply() {
+    clampToWorld();
     camera.setAttribute('transform', `translate(${cam.x.toFixed(2)} ${cam.y.toFixed(2)}) scale(${cam.scale.toFixed(4)})`);
     listeners.forEach((fn) => fn(cam));
   }

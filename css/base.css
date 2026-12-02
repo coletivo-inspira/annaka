@@ -13,7 +13,9 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   background: var(--wine-900);
+  color-scheme: dark;
 }
+:root[data-theme="light"] { background: #FBF3E6; }
 
 body {
   position: relative;
@@ -50,6 +52,20 @@ body::before {
     radial-gradient(60% 45% at 20% 72%, rgba(153, 27, 27, 0.55), transparent 72%),
     radial-gradient(70% 40% at 80% 100%, rgba(244, 196, 83, 0.20), transparent 72%),
     linear-gradient(180deg, #3C0408 0%, #5C0912 42%, #43050A 72%, #2D0205 100%);
+}
+
+/* Tema claro: marfim com brilhos dourados e rosados suaves. */
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(2px 2px at 12% 18%, rgba(184, 129, 22, 0.45), transparent),
+    radial-gradient(2.5px 2.5px at 78% 14%, rgba(184, 129, 22, 0.4), transparent),
+    radial-gradient(2px 2px at 88% 58%, rgba(184, 129, 22, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 30% 70%, rgba(153, 27, 27, 0.3), transparent),
+    radial-gradient(55% 40% at 10% 4%, rgba(244, 196, 83, 0.38), transparent 72%),
+    radial-gradient(48% 40% at 96% 26%, rgba(244, 114, 182, 0.18), transparent 70%),
+    radial-gradient(60% 45% at 18% 76%, rgba(220, 38, 38, 0.10), transparent 72%),
+    radial-gradient(70% 40% at 80% 100%, rgba(244, 196, 83, 0.28), transparent 72%),
+    linear-gradient(180deg, #FFF8EE 0%, #FBEFDD 50%, #F8E8D2 100%);
 }
 
 h1, h2, h3, h4, p, ul, ol, figure, address {
@@ -147,6 +163,17 @@ code {
   -webkit-text-fill-color: transparent;
   color: var(--gold-500);
 }
+:root[data-theme="light"] .text-gold-gradient {
+  background: linear-gradient(180deg, #9A5B0E 0%, #7A2E0B 55%, #740B11 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #7A2E0B;
+}
+:root[data-theme="light"] :is(.drawer__header, .modal__header) .text-gold-gradient {
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 
 .muted { color: var(--stone-600); }
 
@@ -172,7 +199,7 @@ code {
 .glass-dark {
   background: var(--sheen-dark), var(--glass-dark);
   color: var(--on-dark);
-  border: 1px solid rgba(255, 228, 170, 0.22);
+  border: 1px solid var(--glass-dark-border);
   box-shadow: var(--edge-dark), var(--glass-shadow);
 }
 
@@ -231,14 +258,14 @@ code {
 .btn--soft:hover { background: var(--sheen), rgba(255, 252, 245, 0.95); }
 
 .btn--ghost-light {
-  background: var(--sheen-dark), rgba(255, 240, 210, 0.12);
+  background: var(--sheen-dark), var(--ghost-bg);
   color: var(--on-dark);
-  border-color: rgba(255, 228, 170, 0.35);
+  border-color: var(--ghost-border);
   box-shadow: var(--edge-dark);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   backdrop-filter: var(--glass-blur-sm);
 }
-.btn--ghost-light:hover { background: var(--sheen-dark), rgba(255, 240, 210, 0.22); }
+.btn--ghost-light:hover { background: var(--sheen-dark), var(--hover-tint), var(--ghost-bg); }
 
 .btn--danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(254, 202, 202, 0.9); }
 .btn--danger:hover { background: #FEE2E2; }
@@ -376,6 +403,27 @@ code {
     --sheen: linear-gradient(transparent, transparent);
     --sheen-dark: linear-gradient(transparent, transparent);
     --stone-600: #3F3A36;
+  }
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  :root[data-theme="light"] {
+    --glass-light: #FFFFFF;
+    --glass-light-strong: #FFFFFF;
+    --glass-dark: #FFF8EE;
+    --glass-dark-strong: #FFF8EE;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="light"] {
+    --glass-light: #FFFFFF;
+    --glass-light-strong: #FFFFFF;
+    --glass-dark: #FFFFFF;
+    --glass-dark-strong: #FFFFFF;
+    --sheen: linear-gradient(transparent, transparent);
+    --sheen-dark: linear-gradient(transparent, transparent);
+    --on-dark-muted: #3F2A2B;
   }
 }
 

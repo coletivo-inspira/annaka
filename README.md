@@ -140,7 +140,18 @@ A interface usa o estilo **Liquid Glass**: superfícies translúcidas com `backd
 - **Celular primeiro:** texto base de 16px, alvos de toque de no mínimo 44px, barra de abas inferior flutuante (Mapa, Cardápio, Barracas, Evento, Roteiro), cardápio da barraca em *bottom sheet* de altura total (arraste para baixo para fechar) e mapa dimensionado para caber entre os filtros e a barra de abas. O toque até 24px de uma barraca também a abre.
 - **Fallbacks:** sem suporte a `backdrop-filter`, as superfícies ficam sólidas. `prefers-reduced-transparency` remove a transparência, `prefers-contrast: more` usa fundos opacos e `prefers-reduced-motion` desliga as animações.
 
-As logos oficiais (Annaká, Belotur, PBH e parceiros) ainda não estão no repositório; o rodapé mostra os nomes em texto. Para usar as artes, coloque os arquivos em `assets/img/` e substitua os nomes em `js/views/infoView.js` (`renderFooter`).
+- **Tema claro/escuro:** o botão ☀️/🌙 do header alterna o tema e salva a escolha no navegador (`localStorage`). Sem escolha salva, o site segue o `prefers-color-scheme` do aparelho. O tema é aplicado no `<head>` antes da pintura, então não pisca.
+
+### Logos do rodapé
+
+As logos ficam em `assets/img/parceiros/` e são configuradas em `data/evento.json` (`creditos`: `logo`, `legenda` e `provisorio`).
+
+| Parceiro | Arquivo | Situação |
+| --- | --- | --- |
+| Prefeitura de Belo Horizonte | `pbh-brasao.svg` | **Oficial:** brasão publicado pela PBH, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bras%C3%A3o-Belo-Horizonte.svg) (CC0) |
+| ANNAKÁ Eventos, Belotur, Leonart Eventos, M Produções, Krug Bier, SpotPass e Ampla Digital | `*.svg` | **Provisório:** arte tipográfica na paleta do evento |
+
+Para trocar uma arte provisória pela oficial, substitua o arquivo SVG/PNG com o mesmo nome (ou ajuste o `logo` no JSON) e remova `"provisorio": true`.
 
 ---
 
