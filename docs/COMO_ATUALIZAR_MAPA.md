@@ -101,9 +101,11 @@ Página só para os expositores, fora da navegação dos visitantes (há apenas 
 https://coletivo-inspira.github.io/annaka/suporte
 ```
 
-O expositor escolhe a **barraca** e o **tipo de solicitação** (Problema na máquina, Cancelar venda, Bobina, Bateria acabando, Alteração de cardápio, Solicitação de produto ou Outros) e toca em **Enviar pelo WhatsApp**. O WhatsApp abre com a mensagem pronta, nos modelos do grupo, para o número do suporte.
+O expositor escolhe a **barraca** e o **tipo de solicitação** (Problema na máquina, Cancelar venda, Bobina, Bateria acabando, Alteração de cardápio, Solicitação de produto, Fechamento de caixa ou Outros) e toca em **Enviar pelo WhatsApp**. O WhatsApp abre com a mensagem pronta, nos modelos do grupo, para o número do suporte.
 
 - **Trocar o número do suporte:** em `data/evento.json`, bloco `"suporte"`, campo `"whatsapp"` (só dígitos, com DDI e DDD, ex.: `5531973603477`) e `"whatsappRotulo"` (como o número aparece na tela).
+- **Solicitação de produto:** o expositor escolhe **Totem**, **Máquina** ou **Pirulito de caixa**. Totem e Máquina mostram o aviso *"Sujeito a autorização prévia da produção do evento"*, que também vai na mensagem. A lista fica em `PRODUTOS`, no início de `js/suporte.js` (`autorizacao: true` liga o aviso).
+- **Fechamento de caixa:** para quando o expositor vai encerrar (ex.: sair mais cedo) e precisa que o suporte vá fechar o caixa.
 - **Expositor fora da lista:** no fim da lista de barracas há a opção **Não estou na lista**. O expositor escreve o nome (e o número do stand, se souber) e a mensagem chega marcada como *NÃO ESTÁ NA LISTA*, com o aviso "Favor cadastrar". Para cadastrar, adicione a barraca em `data/expositores.json` (Modo Editor ou edição direta).
 - **QR Code por barraca:** acrescente `?barraca=07` ao endereço (`.../suporte?barraca=07`) para a barraca já vir selecionada. A última barraca escolhida também fica salva no celular do expositor.
 - **Alteração de cardápio:** o WhatsApp não anexa arquivos pelo link, então a tela lembra o expositor de mandar a foto do cardápio na conversa logo depois. Quando terminar de atualizar, avise para ele tocar em **Atualizar cardápio** na máquina (menu lateral → fim da lista; leva cerca de 1 minuto).

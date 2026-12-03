@@ -13,7 +13,16 @@ const UNLISTED_KEY = 'annaka.natal.suporte.fora-da-lista.v1';
 /** Valor do <select> para "Não estou na lista". */
 const UNLISTED = 'fora-da-lista';
 
-/** `frase(stand)` segue os modelos de mensagem do grupo de expositores. */
+/** Produtos de "Solicitação de produto"; `autorizacao` exige aval prévio da produção. */
+export const PRODUTOS = [
+  { id: 'totem', label: 'Totem', icon: '🖥️', nome: 'um totem', autorizacao: true },
+  { id: 'maquina', label: 'Máquina', icon: '💳', nome: 'uma máquina', autorizacao: true },
+  { id: 'pirulito', label: 'Pirulito de caixa', icon: '🍭', nome: 'um pirulito de caixa', wide: true },
+];
+
+export const AVISO_AUTORIZACAO = 'Sujeito a autorização prévia da produção do evento.';
+
+/** `frase(stand, { produto })` segue os modelos de mensagem do grupo de expositores. */
 export const TIPOS = [
   {
     id: 'falha',
@@ -54,10 +63,16 @@ export const TIPOS = [
     id: 'produto',
     label: 'Solicitação de produto',
     icon: '📦',
-    frase: (s) => `Preciso de um produto/material no stand ${s}.`,
-    hint: 'Diga qual produto e a quantidade.',
-    detailsLabel: 'Qual produto?',
-    required: true,
+    frase: (s, { produto }) => `Preciso de ${produto.nome} no stand ${s}.`,
+    hint: 'Opcional: quantidade ou algum recado para o suporte.',
+    needsProduto: true,
+  },
+  {
+    id: 'fechamento',
+    label: 'Fechamento de caixa',
+    icon: '🔒',
+    frase: (s) => `Vou encerrar as vendas e preciso fazer o fechamento de caixa. Por favor, venha ao stand ${s}.`,
+    hint: 'Opcional: informe o horário em que vai encerrar (ex.: vou sair mais cedo, às 20h).',
   },
   {
     id: 'outros',
@@ -67,9 +82,10 @@ export const TIPOS = [
     hint: 'Escreva o que você precisa.',
     detailsLabel: 'Descreva a solicitação',
     required: true,
-    wide: true,
   },
 ];
+
+const getProduto = (id) => PRODUTOS.find((p) => p.id === id) || null;
 
 const getTipo = (id) => TIPOS.find((t) => t.id === id) || null;
 
@@ -87,16 +103,17 @@ function formatWhen(date) {
  * Texto final da mensagem (formatação do WhatsApp: *negrito*, _itálico_).
  * Sem emojis: o redirecionamento do wa.me os troca por "�".
  */
-export function buildMessage({ evento, exp, tipo, detalhes = '', when = new Date() }) {
+export function buildMessage({ evento, exp, tipo, produto = null, detalhes = '', when = new Date() }) {
   const stand = standLabel(exp);
   const extra = detalhes.trim();
   const lines = [
     `*SUPORTE — ${evento?.nomeCurto || 'Espaço ANNAKÁ'}*`,
     `*Barraca:* ${stand}${exp.unlisted ? ' *(NÃO ESTÁ NA LISTA)*' : ''}`,
-    `*Solicitação:* ${tipo.label}`,
+    `*Solicitação:* ${tipo.label}${tipo.needsProduto ? `: ${produto.label}` : ''}`,
     '',
-    tipo.frase(stand),
+    tipo.frase(stand, { produto }),
   ];
+  if (tipo.needsProduto && produto.autorizacao) lines.push('', `*Importante:* ${AVISO_AUTORIZACAO}`);
   if (extra) lines.push('', `*Detalhes:* ${extra}`);
   if (exp.unlisted) lines.push('', '*Atenção:* expositor não cadastrado na lista do site. Favor cadastrar.');
   lines.push('', `_Enviado pela tela de suporte em ${formatWhen(when)}_`);
@@ -182,10 +199,10 @@ function unlistedExhibitor() {
   return name ? { unlisted: true, name, code } : null;
 }
 
-function renderTypes() {
-  ui.types.innerHTML = TIPOS.map((t) => `
+function optionCards(list, name) {
+  return list.map((t) => `
     <label class="support-type${t.wide ? ' support-type--wide' : ''}">
-      <input class="support-type__input" type="radio" name="tipo" value="${escapeHtml(t.id)}" required />
+      <input class="support-type__input" type="radio" name="${name}" value="${escapeHtml(t.id)}" />
       <span class="support-type__body">
         <span class="support-type__icon" aria-hidden="true">${t.icon}</span>
         <span>${escapeHtml(t.label)}</span>
@@ -193,28 +210,37 @@ function renderTypes() {
     </label>`).join('');
 }
 
+function renderTypes() {
+  ui.types.innerHTML = optionCards(TIPOS, 'tipo');
+  ui.productList.innerHTML = optionCards(PRODUTOS, 'produto');
+}
+
 function currentSelection() {
   const exp = ui.stand.value === UNLISTED ? unlistedExhibitor() : exhibitors.find((e) => e.id === ui.stand.value) || null;
   const tipo = getTipo(ui.form.querySelector('input[name="tipo"]:checked')?.value);
+  const produto = tipo?.needsProduto ? getProduto(ui.form.querySelector('input[name="produto"]:checked')?.value) : null;
   const detalhes = ui.details.value;
-  return { exp, tipo, detalhes };
+  return { exp, tipo, produto, detalhes };
 }
 
 /** O que falta para enviar, na ordem do formulário. */
-function missingField({ exp, tipo, detalhes }) {
+function missingField({ exp, tipo, produto, detalhes }) {
   if (!exp && ui.stand.value === UNLISTED) return { el: ui.unlistedName, message: 'Escreva o nome da sua barraca para o suporte te encontrar.' };
   if (!exp) return { el: ui.stand, message: 'Selecione a sua barraca.' };
   if (!tipo) return { el: ui.types.querySelector('input'), message: 'Escolha do que você precisa.' };
+  if (tipo.needsProduto && !produto) return { el: ui.productList.querySelector('input'), message: 'Escolha qual produto você precisa.' };
   if (tipo.required && !detalhes.trim()) return { el: ui.details, message: `${tipo.detailsLabel || 'Detalhes'}: escreva um texto curto antes de enviar.` };
   return null;
 }
 
 function update() {
   const sel = currentSelection();
-  const { exp, tipo } = sel;
+  const { exp, tipo, produto } = sel;
 
   ui.unlistedBox.hidden = ui.stand.value !== UNLISTED;
   ui.menuHelp.hidden = tipo?.id !== 'cardapio';
+  ui.products.hidden = !tipo?.needsProduto;
+  ui.productAuth.hidden = !produto?.autorizacao;
   const hint = tipo?.hint || 'Se possível, descreva brevemente o que aconteceu.';
   ui.detailsHint.textContent = hint;
   ui.details.placeholder = hint;
@@ -224,13 +250,15 @@ function update() {
     : 'Detalhes <span class="support-optional">(opcional)</span>';
 
   const missing = missingField(sel);
-  if (exp && tipo) {
+  if (exp && tipo && (!tipo.needsProduto || produto)) {
     const text = buildMessage({ evento, ...sel });
     ui.preview.textContent = text;
     ui.preview.classList.remove('support-preview--empty');
     ui.send.href = whatsappUrl(evento.suporte.whatsapp, text);
   } else {
-    ui.preview.textContent = 'Selecione a barraca e o tipo de solicitação para ver a mensagem.';
+    ui.preview.textContent = exp && tipo?.needsProduto
+      ? 'Escolha o produto para ver a mensagem.'
+      : 'Selecione a barraca e o tipo de solicitação para ver a mensagem.';
     ui.preview.classList.add('support-preview--empty');
     ui.send.href = whatsappUrl(evento.suporte.whatsapp, '');
   }
@@ -277,6 +305,9 @@ async function boot() {
     unlistedName: $('#support-unlisted-name'),
     unlistedCode: $('#support-unlisted-code'),
     types: $('#support-types'),
+    products: $('#support-products'),
+    productList: $('#support-products-list'),
+    productAuth: $('#support-products-auth'),
     menuHelp: $('#support-menu-help'),
     details: $('#support-details'),
     detailsLabel: $('#support-details-label'),
