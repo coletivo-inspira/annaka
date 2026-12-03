@@ -152,5 +152,21 @@
   <noscript>
     <div class="noscript">Ative o JavaScript para usar a tela de suporte do Espaço ANNAKÁ.</div>
   </noscript>
+  <script>
+    /* Script clássico, independente dos módulos: se eles nem chegarem a rodar
+       (ex.: arquivos de versões diferentes no cache), oferece recarregar. */
+    setTimeout(function () {
+      var form = document.getElementById('support-form');
+      var status = document.getElementById('app-status');
+      if (!form || !form.hidden || !status || status.className.indexOf('app-status--error') !== -1) return;
+      var url = new URL(window.location.href);
+      url.searchParams.set('atualizar', String(Date.now()));
+      status.className += ' app-status--error';
+      status.innerHTML = 'A tela de suporte não carregou.<br><a></a>';
+      var link = status.querySelector('a');
+      link.href = url.toString();
+      link.textContent = 'Toque aqui para recarregar';
+    }, 8000);
+  </script>
 </body>
 </html>

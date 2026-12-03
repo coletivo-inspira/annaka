@@ -141,6 +141,13 @@ jobs:
           mkdir -p _site
           cp index.html suporte.html .nojekyll _site/
           cp -r css js data assets _site/
+          # Versão em cada CSS/JS e em cada import entre módulos: o navegador nunca
+          # junta arquivos de publicações diferentes (o Pages guarda cache por ~10 min).
+          V="${GITHUB_SHA:-local}"; V="${V:0:8}"
+          sed -i -E "s#((href|src)=\"\./(css|js)/[^\"?]+\.(css|js))\"#\1?v=$V\"#g" _site/index.html _site/suporte.html
+          find _site/js -name '*.js' -exec sed -i -E "s#(from '\.{1,2}/[^'?]+\.js)'#\1?v=$V'#g" {} +
+          grep -c "?v=$V" _site/index.html _site/suporte.html
+          if grep -rnE "from '\.{1,2}/[^']+\.js'" _site/js; then echo "::error::Import sem versão no pacote"; exit 1; fi
           ls -R _site | head -50
 
       - name: Enviar artefato para o GitHub Pages

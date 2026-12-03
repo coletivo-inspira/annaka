@@ -95,6 +95,8 @@ O workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) roda:
 - em **Pull Requests para a `main`**: só o `validate`, para pegar erros antes do merge;
 - **manualmente** pela aba *Actions* (`workflow_dispatch`).
 
+Ao montar o pacote, o workflow acrescenta `?v=<commit>` em cada CSS/JS das páginas e em cada `import` entre módulos, para o navegador nunca misturar arquivos de publicações diferentes (o Pages guarda cache por ~10 min). Se mesmo assim a tela de suporte vier com página e script desencontrados, ela se recarrega sozinha uma vez; se não resolver, mostra um link "Toque aqui para recarregar".
+
 O `validate` confere a sintaxe de todos os `data/*.json`, ids e números de barraca únicos, categorias válidas, preços numéricos, a existência dos arquivos obrigatórios e dos caminhos referenciados no `index.html`, e a sintaxe dos módulos JS. Também avisa (sem bloquear) se duas barracas se sobrepõem no mapa. Um erro de vírgula no cardápio, portanto, **nunca derruba o site em produção**: o deploy simplesmente não acontece e o site anterior continua no ar.
 
 ### Ativar o Pages (uma vez só)
