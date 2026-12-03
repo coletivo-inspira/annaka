@@ -155,6 +155,23 @@
         <p class="support-send__note">Vai para o suporte técnico: <strong id="support-phone">+55 31 97360-3477</strong></p>
       </div>
     </form>
+
+    <details class="support-share glass" id="support-share">
+      <summary class="support-share__toggle">
+        <span aria-hidden="true">📱</span> QR Code e link do suporte
+      </summary>
+      <div class="support-share__body">
+        <p class="support-share__text">Mostre este QR Code para outro expositor: é só apontar a câmera do celular para abrir esta tela.</p>
+        <span class="support-share__qr">
+          <img src="./assets/img/qrcode-suporte.svg" alt="QR Code que abre a tela de suporte: annaka.inspira.dev.br/suporte.html" width="220" height="220" loading="lazy" />
+        </span>
+        <a class="support-share__link" id="support-share-link" href="https://annaka.inspira.dev.br/suporte.html">annaka.inspira.dev.br/suporte.html</a>
+        <div class="support-share__actions">
+          <button type="button" class="btn btn--wine" id="support-share-copy">📋 Copiar link</button>
+          <a class="btn btn--gold" id="support-share-send" href="https://wa.me/?text=" target="_blank" rel="noopener noreferrer">📤 Compartilhar</a>
+        </div>
+      </div>
+    </details>
   </main>
 
   <div class="toast glass-dark" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
