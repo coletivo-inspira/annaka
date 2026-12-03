@@ -96,6 +96,18 @@
 }
 .support-type__body:active { transform: scale(0.98); }
 .support-type__icon { font-size: 1.45rem; line-height: 1; flex-shrink: 0; }
+.support-type__thumb {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 0 0 3px var(--line-strong), 0 2px 6px rgba(20, 0, 2, 0.18);
+}
+.support-type__input:checked + .support-type__body .support-type__thumb {
+  box-shadow: 0 0 0 2px #FFF8E1, 0 0 0 4px rgba(146, 64, 14, 0.6), 0 2px 8px rgba(20, 0, 2, 0.22);
+}
 .support-type__input:checked + .support-type__body {
   background: var(--sheen), var(--glass-gold);
   color: #3A0306;

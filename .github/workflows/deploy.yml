@@ -123,6 +123,10 @@ jobs:
               console.log(`${page}: ${refs.length} referências locais verificadas.`);
               if (missing.length || absolute.length) failed = true;
             }
+            for (const file of fs.readdirSync("js", { recursive: true }).filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)) {
+              const assets = [...fs.readFileSync(file, "utf8").matchAll(/["\x27`](\.\/assets\/[^"\x27`$]+)["\x27`]/g)].map((m) => m[1]);
+              assets.filter((r) => !fs.existsSync(r)).forEach((r) => { failed = true; console.log(`::error file=${file}::Arquivo referenciado não existe: ${r}`); });
+            }
             if (failed) process.exit(1);
           '
 

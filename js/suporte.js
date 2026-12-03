@@ -15,9 +15,9 @@ const UNLISTED = 'fora-da-lista';
 
 /** Produtos de "Solicitação de produto"; `autorizacao` exige aval prévio da produção. */
 export const PRODUTOS = [
-  { id: 'totem', label: 'Totem', icon: '🖥️', nome: 'um totem', autorizacao: true },
-  { id: 'maquina', label: 'Máquina', icon: '💳', nome: 'uma máquina', autorizacao: true },
-  { id: 'pirulito', label: 'Pirulito de caixa', icon: '🍭', nome: 'um pirulito de caixa', wide: true },
+  { id: 'totem', label: 'Totem', foto: './assets/img/produtos/totem.webp', nome: 'um totem', autorizacao: true },
+  { id: 'maquina', label: 'Máquina', foto: './assets/img/produtos/maquina.webp', nome: 'uma máquina', autorizacao: true },
+  { id: 'pirulito', label: 'Pirulito de caixa', foto: './assets/img/produtos/pirulito-de-caixa.webp', nome: 'um pirulito de caixa', wide: true },
 ];
 
 export const AVISO_AUTORIZACAO = 'Sujeito a autorização prévia da produção do evento.';
@@ -204,7 +204,9 @@ function optionCards(list, name) {
     <label class="support-type${t.wide ? ' support-type--wide' : ''}">
       <input class="support-type__input" type="radio" name="${name}" value="${escapeHtml(t.id)}" />
       <span class="support-type__body">
-        <span class="support-type__icon" aria-hidden="true">${t.icon}</span>
+        ${t.foto
+          ? `<img class="support-type__thumb" src="${escapeHtml(t.foto)}" alt="" width="56" height="56" decoding="async" />`
+          : `<span class="support-type__icon" aria-hidden="true">${t.icon}</span>`}
         <span>${escapeHtml(t.label)}</span>
       </span>
     </label>`).join('');
