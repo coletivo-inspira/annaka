@@ -34,7 +34,7 @@ jobs:
 
       - name: Verificar arquivos obrigatórios
         run: |
-          for f in index.html suporte.html .nojekyll data/evento.json data/categorias.json data/expositores.json js/main.js js/suporte.js; do
+          for f in index.html suporte.html .nojekyll manifest.webmanifest sw.js data/evento.json data/categorias.json data/expositores.json js/main.js js/suporte.js js/install-app.js; do
             test -f "$f" || { echo "::error file=$f::Arquivo obrigatório ausente: $f"; exit 1; }
             echo "OK: $f"
           done
@@ -99,6 +99,23 @@ jobs:
             if (failed) process.exit(1);
           '
 
+      - name: Validar manifest do app (atalho na tela de início)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const file = "manifest.webmanifest";
+            let m;
+            try { m = JSON.parse(fs.readFileSync(file, "utf8")); } catch (err) { console.log(`::error file=${file}::JSON inválido: ${err.message}`); process.exit(1); }
+            let failed = false;
+            const fail = (msg) => { failed = true; console.log(`::error file=${file}::${msg}`); };
+            if (m.start_url !== "./suporte.html") fail("\"start_url\" precisa ser ./suporte.html (o atalho abre o suporte).");
+            if (!m.name || !m.short_name) fail("\"name\" e \"short_name\" são obrigatórios.");
+            for (const icon of m.icons || []) if (!fs.existsSync(icon.src)) fail(`Ícone não encontrado: ${icon.src}`);
+            if (!(m.icons || []).some((i) => i.purpose === "maskable")) fail("Falta um ícone \"maskable\" (Android).");
+            if (failed) process.exit(1);
+            console.log(`Manifest OK: ${m.name} → ${m.start_url}, ${m.icons.length} ícones.`);
+          '
+
       - name: Validar sintaxe dos módulos JavaScript
         run: |
           mkdir -p /tmp/js-check
@@ -139,7 +156,7 @@ jobs:
       - name: Montar pacote estático de publicação
         run: |
           mkdir -p _site
-          cp index.html suporte.html .nojekyll _site/
+          cp index.html suporte.html .nojekyll manifest.webmanifest sw.js _site/
           cp -r css js data assets _site/
           ls -R _site | head -50
 
