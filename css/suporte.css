@@ -119,8 +119,70 @@
   outline-offset: 2px;
 }
 
-/* ---------- Produtos (Solicitação de produto) ---------- */
-.support-products {
+.support-type__text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; min-width: 0; }
+.support-type__text .prio { min-width: 2.4rem; justify-content: center; }
+
+/* ---------- Prioridade (P1 = mais urgente) ----------
+   Os cartões são de vidro claro nos dois temas, então os selos usam fundo claro
+   com texto escuro da mesma cor. */
+.prio {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--r-pill);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.prio--1 { background: #FEE2E2; color: #991B1B; }
+.prio--2 { background: #FFEDD5; color: #9A3412; }
+.prio--3 { background: #FEF3C7; color: #854D0E; }
+.prio--4 { background: #E2E8F0; color: #334155; }
+.prio--5 { background: #E7E5E4; color: #44403C; }
+
+.support-priority {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  border-left: 5px solid currentColor;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--stone-700);
+}
+.support-priority strong { display: block; font-size: var(--fs-sm); }
+.prio-strip--1 { background: #FEE2E2; border-color: #B91C1C; }
+.prio-strip--1 strong { color: #991B1B; }
+.prio-strip--2 { background: #FFEDD5; border-color: #C2410C; }
+.prio-strip--2 strong { color: #9A3412; }
+.prio-strip--3 { background: #FEF3C7; border-color: #A16207; }
+.prio-strip--3 strong { color: #854D0E; }
+.prio-strip--4 { background: #E2E8F0; border-color: #475569; }
+.prio-strip--4 strong { color: #334155; }
+.prio-strip--5 { background: #E7E5E4; border-color: #57534E; }
+.prio-strip--5 strong { color: #44403C; }
+
+.support-legend { margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--stone-700); }
+.support-legend__summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  font-weight: 800;
+  color: var(--wine-800);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.support-legend__intro { margin-bottom: var(--sp-2); }
+.support-legend__list { display: flex; flex-direction: column; gap: var(--sp-2); }
+.support-legend__row { display: flex; align-items: flex-start; gap: 0.6rem; }
+.support-legend__row .prio { flex-shrink: 0; min-width: 7.6rem; justify-content: center; }
+.support-legend__row em { color: var(--stone-600); }
+
+/* ---------- Sub-opções da categoria (máquina, equipamentos) ---------- */
+.support-options {
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
@@ -128,7 +190,7 @@
   padding-top: var(--sp-3);
   border-top: 1px solid var(--line-strong);
 }
-.support-products__title { font-weight: 800; font-size: var(--fs-sm); color: var(--wine-800); }
+.support-options__title { font-weight: 800; font-size: var(--fs-sm); color: var(--wine-800); }
 .support-auth {
   padding: var(--sp-3);
   border-radius: var(--r-md);

@@ -101,10 +101,24 @@ Página só para os expositores, fora da navegação dos visitantes (há apenas 
 https://coletivo-inspira.github.io/annaka/suporte
 ```
 
-O expositor escolhe a **barraca** e o **tipo de solicitação** (Problema na máquina, Cancelar venda, Bobina, Bateria acabando, Alteração de cardápio, Solicitação de produto, Fechamento de caixa ou Outros) e toca em **Enviar pelo WhatsApp**. O WhatsApp abre com a mensagem pronta, nos modelos do grupo, para o número do suporte.
+O expositor escolhe a **barraca** e o **tipo de solicitação** e toca em **Enviar pelo WhatsApp**. O WhatsApp abre com a mensagem pronta, nos modelos do grupo, para o número do suporte.
+
+### Prioridades (P1 = mais urgente)
+
+Cada solicitação tem prioridade fixa. Ela aparece no cartão, numa faixa colorida depois da escolha e no **início da mensagem** (`*[P1] SUPORTE — ...*` e a linha `*Prioridade:*`), para você ver na notificação o que atender primeiro.
+
+| Prioridade | Solicitações |
+| --- | --- |
+| **P1 · Crítica** | Máquina e pagamentos → Estorno / cancelamento de venda; Máquina travou / com erro |
+| **P2 · Alta** | Máquina e pagamentos → Bateria acabando |
+| **P3 · Média** | Fechamento de caixa |
+| **P4 · Baixa** | Bobina, Alteração de cardápio, Outros |
+| **P5 · Programada** | Solicitação de equipamento → Totem, Máquina, Pirulito de caixa |
+
+Para mudar a prioridade de um item, edite o campo `prioridade` dele em `CATALOGO`, no início de `js/suporte.js`. Os cartões se reordenam sozinhos (mais urgente primeiro) e a legenda "Como funciona a prioridade" se atualiza. Os rótulos e as descrições de cada nível ficam em `PRIORIDADES`, no mesmo arquivo.
 
 - **Trocar o número do suporte:** em `data/evento.json`, bloco `"suporte"`, campo `"whatsapp"` (só dígitos, com DDI e DDD, ex.: `5531973603477`) e `"whatsappRotulo"` (como o número aparece na tela).
-- **Solicitação de produto:** o expositor escolhe **Totem**, **Máquina** ou **Pirulito de caixa**. Totem e Máquina mostram o aviso *"Sujeito a autorização prévia da produção do evento"*, que também vai na mensagem. A lista fica em `PRODUTOS`, no início de `js/suporte.js` (`autorizacao: true` liga o aviso). As miniaturas são fotos reais em `assets/img/produtos/` (WebP quadrado de 160 px, ~4 KB); para trocar, substitua o arquivo com o mesmo nome.
+- **Solicitação de equipamento:** o expositor escolhe **Totem**, **Máquina** ou **Pirulito de caixa**. Totem e Máquina mostram o aviso *"Sujeito a autorização prévia da produção do evento"*, que também vai na mensagem. A lista fica na categoria `equipamento` de `CATALOGO`, em `js/suporte.js` (`autorizacao: true` liga o aviso). As miniaturas são fotos reais em `assets/img/produtos/` (WebP quadrado de 160 px, ~4 KB); para trocar, substitua o arquivo com o mesmo nome.
 - **Fechamento de caixa:** para quando o expositor vai encerrar (ex.: sair mais cedo) e precisa que o suporte vá fechar o caixa.
 - **Expositor fora da lista:** no fim da lista de barracas há a opção **Não estou na lista**. O expositor escreve o nome (e o número do stand, se souber) e a mensagem chega marcada como *NÃO ESTÁ NA LISTA*, com o aviso "Favor cadastrar". Para cadastrar, adicione a barraca em `data/expositores.json` (Modo Editor ou edição direta).
 - **QR Code por barraca:** acrescente `?barraca=07` ao endereço (`.../suporte?barraca=07`) para a barraca já vir selecionada. A última barraca escolhida também fica salva no celular do expositor.
