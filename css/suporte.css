@@ -107,6 +107,27 @@
   outline-offset: 2px;
 }
 
+/* ---------- Produtos (Solicitação de produto) ---------- */
+.support-products {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line-strong);
+}
+.support-products__title { font-weight: 800; font-size: var(--fs-sm); color: var(--wine-800); }
+.support-auth {
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: rgba(254, 226, 226, 0.92);
+  box-shadow: inset 0 0 0 1.5px rgba(185, 28, 28, 0.55);
+  color: #7F1D1D;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+}
+.support-auth strong { display: block; font-size: var(--fs-sm); color: var(--danger); }
+
 /* ---------- Ajuda do cardápio ---------- */
 .support-help {
   margin-top: var(--sp-3);
