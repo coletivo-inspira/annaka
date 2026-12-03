@@ -13,6 +13,7 @@ import { renderExhibitors } from './views/exhibitorsView.js';
 import { bindStaticLinks, renderFooter, renderInfo } from './views/infoView.js';
 import { initRoteiro, openRoteiro } from './views/roteiroView.js';
 import { setupTheme, toggleTheme } from './theme.js';
+import { registerServiceWorker } from './install-app.js';
 
 /** Região inicial da câmera: Igrejinha + faixa das 28 barracas + entrada. */
 const HOME_BOUNDS = { x: 250, y: 120, w: 610, h: 510 };
@@ -30,6 +31,7 @@ async function loadJson(path) {
 
 async function boot() {
   setupTheme();
+  registerServiceWorker();
   const status = document.getElementById('app-status');
   try {
     const [evento, categorias, expositores] = await Promise.all([
