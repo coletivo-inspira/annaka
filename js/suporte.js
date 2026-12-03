@@ -420,7 +420,6 @@ async function boot() {
     send: $('#support-send'),
     phone: $('#support-phone'),
   });
-  $('#btn-toggle-theme').addEventListener('click', toggleTheme);
 
   try {
     const [ev, data] = await Promise.all([loadJson('./data/evento.json'), loadJson('./data/expositores.json')]);
@@ -428,12 +427,21 @@ async function boot() {
     evento = ev;
     exhibitors = [...(data.expositores || [])].sort((a, b) => String(a.code).localeCompare(String(b.code), 'pt-BR', { numeric: true }));
   } catch (err) {
-    console.error(err);
-    ui.status.classList.add('app-status--error');
-    ui.status.innerHTML = `Não foi possível carregar a tela de suporte.<br><small>${escapeHtml(err.message)}</small>`;
+    showLoadError(err);
     return;
   }
 
+  try {
+    const missing = Object.keys(ui).filter((key) => !ui[key]);
+    if (missing.length) throw new Error(`Elementos ausentes na página: ${missing.join(', ')}`);
+    start();
+  } catch (err) {
+    recoverFromStaleCache(err);
+  }
+}
+
+function start() {
+  $('#btn-toggle-theme').addEventListener('click', toggleTheme);
   ui.status.textContent = '';
   ui.phone.textContent = evento.suporte.whatsappRotulo || `+${evento.suporte.whatsapp}`;
   renderStands();
@@ -451,6 +459,62 @@ async function boot() {
 
   ui.form.hidden = false;
   update();
+  forgetReload();
+}
+
+/* ---------------------------------------------------------------------------
+   Recuperação de cache desencontrado
+   Logo depois de uma publicação, o navegador pode juntar a página de uma versão
+   com o script de outra (o GitHub Pages guarda arquivos por ~10 min). Nesse caso
+   a página se recarrega uma vez com um endereço novo, que força tudo fresco.
+   --------------------------------------------------------------------------- */
+const RELOAD_KEY = 'annaka.natal.suporte.recarregado.v1';
+const RELOAD_PARAM = 'atualizar';
+
+function reloadUrl() {
+  const url = new URL(window.location.href);
+  url.searchParams.set(RELOAD_PARAM, String(Date.now()));
+  return url.toString();
+}
+
+function forgetReload() {
+  try {
+    sessionStorage.removeItem(RELOAD_KEY);
+  } catch {
+    /* sem sessionStorage */
+  }
+  const url = new URL(window.location.href);
+  if (url.searchParams.has(RELOAD_PARAM)) {
+    url.searchParams.delete(RELOAD_PARAM);
+    window.history.replaceState(null, '', url);
+  }
+}
+
+function recoverFromStaleCache(err) {
+  console.error(err);
+  let alreadyReloaded = false;
+  try {
+    alreadyReloaded = sessionStorage.getItem(RELOAD_KEY) === '1';
+    if (!alreadyReloaded) sessionStorage.setItem(RELOAD_KEY, '1');
+  } catch {
+    alreadyReloaded = true;
+  }
+  if (!alreadyReloaded) {
+    if (ui.status) ui.status.textContent = 'Atualizando a tela de suporte…';
+    window.location.replace(reloadUrl());
+    return;
+  }
+  showLoadError(err);
+}
+
+function showLoadError(err) {
+  console.error(err);
+  const status = ui.status || $('#app-status');
+  if (!status) return;
+  status.classList.add('app-status--error');
+  status.innerHTML = `Não foi possível carregar a tela de suporte.
+    <br><a href="${escapeHtml(reloadUrl())}">Toque aqui para recarregar</a>
+    <br><small>${escapeHtml(err.message)}</small>`;
 }
 
 if (typeof document !== 'undefined') boot();
