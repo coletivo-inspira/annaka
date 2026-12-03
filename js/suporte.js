@@ -8,7 +8,7 @@
  *
  * `?barraca=07` na URL pré-seleciona a barraca (útil para QR Code em cada stand).
  */
-import { $, escapeHtml, showToast } from './utils.js';
+import { $, copyText, escapeHtml, showToast } from './utils.js';
 import { setupTheme, toggleTheme } from './theme.js';
 import { bindInstallButton, captureInstallPrompt, registerServiceWorker, scheduleInstallNotice } from './install-app.js';
 
@@ -396,12 +396,32 @@ function onSendClick(event) {
   showToast('Abrindo o WhatsApp… é só tocar em Enviar na conversa.', 4000);
 }
 
+/** QR Code e link da própria tela, para um expositor passar para outro. */
+function setupShare() {
+  const link = $('#support-share-link');
+  const copy = $('#support-share-copy');
+  const send = $('#support-share-send');
+  if (!link || !copy || !send) return;
+  const url = link.href;
+  send.href = `https://wa.me/?text=${encodeURIComponent(`Tela de suporte do Espaço ANNAKÁ para expositores: ${url}`)}`;
+  copy.addEventListener('click', async () => {
+    showToast((await copyText(url)) ? 'Link do suporte copiado!' : 'Não foi possível copiar. Toque e segure no link.');
+  });
+  if (!navigator.share) return;
+  send.addEventListener('click', (event) => {
+    event.preventDefault();
+    navigator.share({ title: 'Suporte ao Expositor — Espaço ANNAKÁ', text: 'Tela de suporte para expositores', url })
+      .catch((err) => { if (err?.name !== 'AbortError') window.open(send.href, '_blank', 'noopener'); });
+  });
+}
+
 async function boot() {
   setupTheme();
   captureInstallPrompt();
   registerServiceWorker();
   bindInstallButton($('#btn-install-app'));
   scheduleInstallNotice();
+  setupShare();
   Object.assign(ui, {
     status: $('#app-status'),
     form: $('#support-form'),
