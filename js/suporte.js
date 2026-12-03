@@ -3,6 +3,9 @@
  * tipo de solicitação, e o botão abre o WhatsApp do suporte (wa.me) com a
  * mensagem pronta, nos mesmos modelos combinados no grupo.
  *
+ * Cada solicitação tem prioridade fixa (P1 a P5), mostrada na tela e no início
+ * da mensagem, para o suporte atender primeiro o que é mais crítico.
+ *
  * `?barraca=07` na URL pré-seleciona a barraca (útil para QR Code em cada stand).
  */
 import { $, escapeHtml, showToast } from './utils.js';
@@ -13,81 +16,131 @@ const UNLISTED_KEY = 'annaka.natal.suporte.fora-da-lista.v1';
 /** Valor do <select> para "Não estou na lista". */
 const UNLISTED = 'fora-da-lista';
 
-/** Produtos de "Solicitação de produto"; `autorizacao` exige aval prévio da produção. */
-export const PRODUTOS = [
-  { id: 'totem', label: 'Totem', foto: './assets/img/produtos/totem.webp', nome: 'um totem', autorizacao: true },
-  { id: 'maquina', label: 'Máquina', foto: './assets/img/produtos/maquina.webp', nome: 'uma máquina', autorizacao: true },
-  { id: 'pirulito', label: 'Pirulito de caixa', foto: './assets/img/produtos/pirulito-de-caixa.webp', nome: 'um pirulito de caixa', wide: true },
-];
+/** P1 é a mais urgente. */
+export const PRIORIDADES = {
+  1: { rotulo: 'Crítica', descricao: 'Atendida antes de todas as outras solicitações.' },
+  2: { rotulo: 'Alta', descricao: 'Atendida logo depois das críticas.' },
+  3: { rotulo: 'Média', descricao: 'Atendida assim que as urgentes forem resolvidas.' },
+  4: { rotulo: 'Baixa', descricao: 'Atendida por ordem de chegada, depois das mais urgentes.' },
+  5: { rotulo: 'Programada', descricao: 'Depende de organização da produção e pode levar mais tempo.' },
+};
 
 export const AVISO_AUTORIZACAO = 'Sujeito a autorização prévia da produção do evento.';
 
-/** `frase(stand, { produto })` segue os modelos de mensagem do grupo de expositores. */
-export const TIPOS = [
+const equipamento = (id, label, foto, nome, extra = {}) => ({
+  id,
+  label,
+  foto,
+  prioridade: 5,
+  autorizacao: true,
+  frase: (s) => `Preciso de ${nome} no stand ${s}.`,
+  hint: 'Opcional: quantidade ou algum recado para o suporte.',
+  ...extra,
+});
+
+/**
+ * Categorias da tela. Uma categoria tem `prioridade` própria ou uma lista de
+ * `opcoes` (cada uma com a sua). `frase(stand)` segue os modelos do grupo.
+ */
+const CATALOGO = [
   {
-    id: 'falha',
-    label: 'Problema na máquina',
-    icon: '🛠️',
-    frase: (s) => `Deu um problema na máquina, por favor venha ao stand ${s}.`,
-    hint: 'Se possível, descreva brevemente o que aconteceu.',
-  },
-  {
-    id: 'cancelamento',
-    label: 'Cancelar venda',
-    icon: '🧾',
-    frase: (s) => `Preciso cancelar uma venda, por favor venha ao stand ${s}.`,
-    hint: 'Se possível, informe o valor e o horário da venda.',
-  },
-  {
-    id: 'bobina',
-    label: 'Bobina',
-    icon: '🧻',
-    frase: (s) => `Estou precisando de bobina, stand ${s}. Por favor, me encontrar.`,
-    hint: 'Opcional: quantas bobinas você precisa.',
-  },
-  {
-    id: 'bateria',
-    label: 'Bateria acabando',
-    icon: '🔋',
-    frase: (s) => `A bateria da máquina está acabando, por favor venha ao stand ${s}.`,
-    hint: 'Opcional: algum recado para o suporte.',
-  },
-  {
-    id: 'cardapio',
-    label: 'Alteração de cardápio',
-    icon: '📋',
-    frase: (s) => `Altere cardápio, barraquinha: ${s}. Vou enviar o cardápio em anexo.`,
-    hint: 'Opcional: descreva as mudanças. Depois de enviar, mande a foto do cardápio na conversa.',
-  },
-  {
-    id: 'produto',
-    label: 'Solicitação de produto',
-    icon: '📦',
-    frase: (s, { produto }) => `Preciso de ${produto.nome} no stand ${s}.`,
-    hint: 'Opcional: quantidade ou algum recado para o suporte.',
-    needsProduto: true,
+    id: 'maquina',
+    label: 'Máquina e pagamentos',
+    icon: '💳',
+    opcoesTitulo: 'O que está acontecendo?',
+    opcoes: [
+      {
+        id: 'estorno',
+        label: 'Estorno / cancelamento de venda',
+        icon: '🧾',
+        prioridade: 1,
+        frase: (s) => `Preciso cancelar/estornar uma venda, por favor venha ao stand ${s}.`,
+        hint: 'Se possível, informe o valor e o horário da venda.',
+      },
+      {
+        id: 'falha',
+        label: 'Máquina travou / com erro',
+        icon: '🛠️',
+        prioridade: 1,
+        frase: (s) => `Deu um problema na máquina, por favor venha ao stand ${s}.`,
+        hint: 'Se possível, descreva brevemente o que aconteceu.',
+      },
+      {
+        id: 'bateria',
+        label: 'Bateria acabando',
+        icon: '🔋',
+        prioridade: 2,
+        frase: (s) => `A bateria da máquina está acabando, por favor venha ao stand ${s}.`,
+        hint: 'Opcional: algum recado para o suporte.',
+        wide: true,
+      },
+    ],
   },
   {
     id: 'fechamento',
     label: 'Fechamento de caixa',
     icon: '🔒',
+    prioridade: 3,
     frase: (s) => `Vou encerrar as vendas e preciso fazer o fechamento de caixa. Por favor, venha ao stand ${s}.`,
     hint: 'Opcional: informe o horário em que vai encerrar (ex.: vou sair mais cedo, às 20h).',
+  },
+  {
+    id: 'bobina',
+    label: 'Bobina',
+    icon: '🧻',
+    prioridade: 4,
+    frase: (s) => `Estou precisando de bobina, stand ${s}. Por favor, me encontrar.`,
+    hint: 'Opcional: quantas bobinas você precisa.',
+  },
+  {
+    id: 'cardapio',
+    label: 'Alteração de cardápio',
+    icon: '📋',
+    prioridade: 4,
+    frase: (s) => `Altere cardápio, barraquinha: ${s}. Vou enviar o cardápio em anexo.`,
+    hint: 'Opcional: descreva as mudanças. Depois de enviar, mande a foto do cardápio na conversa.',
   },
   {
     id: 'outros',
     label: 'Outros',
     icon: '✍️',
+    prioridade: 4,
     frase: (s) => `Solicitação do stand ${s}.`,
     hint: 'Escreva o que você precisa.',
     detailsLabel: 'Descreva a solicitação',
     required: true,
   },
+  {
+    id: 'equipamento',
+    label: 'Solicitação de equipamento',
+    icon: '📦',
+    opcoesTitulo: 'Qual equipamento você precisa?',
+    opcoes: [
+      equipamento('totem', 'Totem', './assets/img/produtos/totem.webp', 'um totem'),
+      equipamento('maquina', 'Máquina', './assets/img/produtos/maquina.webp', 'uma máquina'),
+      equipamento('pirulito', 'Pirulito de caixa', './assets/img/produtos/pirulito-de-caixa.webp', 'um pirulito de caixa', { autorizacao: false, wide: true }),
+    ],
+  },
 ];
 
-const getProduto = (id) => PRODUTOS.find((p) => p.id === id) || null;
+/** [mais urgente, menos urgente] da categoria. */
+export function faixaPrioridade(tipo) {
+  const niveis = tipo.opcoes ? tipo.opcoes.map((o) => o.prioridade) : [tipo.prioridade];
+  return [Math.min(...niveis), Math.max(...niveis)];
+}
+
+/** Categorias da mais urgente para a menos urgente (ordem estável no empate). */
+export const TIPOS = [...CATALOGO].sort((a, b) => faixaPrioridade(a)[0] - faixaPrioridade(b)[0]);
 
 const getTipo = (id) => TIPOS.find((t) => t.id === id) || null;
+
+/** Selo curto do cartão ("P4", "P1–P2"); o nome do nível vai só para leitores de tela. */
+export function seloPrioridade(tipo) {
+  const [min, max] = faixaPrioridade(tipo);
+  return min === max
+    ? { texto: `P${min}`, extenso: ` · ${PRIORIDADES[min].rotulo}` }
+    : { texto: `P${min}–P${max}`, extenso: ` (de ${PRIORIDADES[min].rotulo} a ${PRIORIDADES[max].rotulo})` };
+}
 
 export function standLabel(exp) {
   return exp.code ? `${exp.code} — ${exp.name}` : exp.name;
@@ -103,17 +156,20 @@ function formatWhen(date) {
  * Texto final da mensagem (formatação do WhatsApp: *negrito*, _itálico_).
  * Sem emojis: o redirecionamento do wa.me os troca por "�".
  */
-export function buildMessage({ evento, exp, tipo, produto = null, detalhes = '', when = new Date() }) {
+export function buildMessage({ evento, exp, tipo, opcao = null, detalhes = '', when = new Date() }) {
+  const item = tipo.opcoes ? opcao : tipo;
+  const nivel = item.prioridade;
   const stand = standLabel(exp);
   const extra = detalhes.trim();
   const lines = [
-    `*SUPORTE — ${evento?.nomeCurto || 'Espaço ANNAKÁ'}*`,
+    `*[P${nivel}] SUPORTE — ${evento?.nomeCurto || 'Espaço ANNAKÁ'}*`,
     `*Barraca:* ${stand}${exp.unlisted ? ' *(NÃO ESTÁ NA LISTA)*' : ''}`,
-    `*Solicitação:* ${tipo.label}${tipo.needsProduto ? `: ${produto.label}` : ''}`,
+    `*Solicitação:* ${tipo.opcoes ? `${tipo.label}: ${opcao.label}` : tipo.label}`,
+    `*Prioridade:* P${nivel} — ${PRIORIDADES[nivel].rotulo}`,
     '',
-    tipo.frase(stand, { produto }),
+    item.frase(stand),
   ];
-  if (tipo.needsProduto && produto.autorizacao) lines.push('', `*Importante:* ${AVISO_AUTORIZACAO}`);
+  if (item.autorizacao) lines.push('', `*Importante:* ${AVISO_AUTORIZACAO}`);
   if (extra) lines.push('', `*Detalhes:* ${extra}`);
   if (exp.unlisted) lines.push('', '*Atenção:* expositor não cadastrado na lista do site. Favor cadastrar.');
   lines.push('', `_Enviado pela tela de suporte em ${formatWhen(when)}_`);
@@ -130,6 +186,7 @@ export function whatsappUrl(phone, text) {
 const ui = {};
 let evento = null;
 let exhibitors = [];
+let renderedOptionsFor = null;
 
 async function loadJson(path) {
   const response = await fetch(path, { cache: 'no-cache' });
@@ -200,66 +257,107 @@ function unlistedExhibitor() {
 }
 
 function optionCards(list, name) {
-  return list.map((t) => `
+  return list.map((t) => {
+    const [min] = faixaPrioridade(t);
+    const selo = seloPrioridade(t);
+    return `
     <label class="support-type${t.wide ? ' support-type--wide' : ''}">
       <input class="support-type__input" type="radio" name="${name}" value="${escapeHtml(t.id)}" />
       <span class="support-type__body">
         ${t.foto
           ? `<img class="support-type__thumb" src="${escapeHtml(t.foto)}" alt="" width="56" height="56" decoding="async" />`
           : `<span class="support-type__icon" aria-hidden="true">${t.icon}</span>`}
-        <span>${escapeHtml(t.label)}</span>
+        <span class="support-type__text">
+          <span>${escapeHtml(t.label)}</span>
+          <span class="prio prio--${min}">${escapeHtml(selo.texto)}<span class="sr-only">${escapeHtml(selo.extenso)}</span></span>
+        </span>
       </span>
-    </label>`).join('');
+    </label>`;
+  }).join('');
 }
 
 function renderTypes() {
   ui.types.innerHTML = optionCards(TIPOS, 'tipo');
-  ui.productList.innerHTML = optionCards(PRODUTOS, 'produto');
+  ui.legend.innerHTML = Object.entries(PRIORIDADES).map(([nivel, p]) => {
+    const itens = TIPOS.flatMap((t) => (t.opcoes
+      ? t.opcoes.filter((o) => o.prioridade === Number(nivel)).map((o) => o.label)
+      : t.prioridade === Number(nivel) ? [t.label] : []));
+    return `
+      <li class="support-legend__row">
+        <span class="prio prio--${nivel}">P${nivel} · ${escapeHtml(p.rotulo)}</span>
+        <span>${escapeHtml(p.descricao)}${itens.length ? ` <em>Ex.: ${escapeHtml(itens.join(', '))}.</em>` : ''}</span>
+      </li>`;
+  }).join('');
+}
+
+function renderOptions(tipo) {
+  if (renderedOptionsFor === tipo?.id) return;
+  renderedOptionsFor = tipo?.id || null;
+  ui.options.hidden = !tipo?.opcoes;
+  if (!tipo?.opcoes) return;
+  ui.optionsTitle.textContent = tipo.opcoesTitulo;
+  ui.optionList.innerHTML = optionCards(tipo.opcoes, 'opcao');
 }
 
 function currentSelection() {
   const exp = ui.stand.value === UNLISTED ? unlistedExhibitor() : exhibitors.find((e) => e.id === ui.stand.value) || null;
   const tipo = getTipo(ui.form.querySelector('input[name="tipo"]:checked')?.value);
-  const produto = tipo?.needsProduto ? getProduto(ui.form.querySelector('input[name="produto"]:checked')?.value) : null;
+  const opcaoId = ui.form.querySelector('input[name="opcao"]:checked')?.value;
+  const opcao = tipo?.opcoes?.find((o) => o.id === opcaoId) || null;
   const detalhes = ui.details.value;
-  return { exp, tipo, produto, detalhes };
+  return { exp, tipo, opcao, detalhes };
 }
 
+/** O item com prioridade própria: a opção escolhida ou a própria categoria. */
+const leafOf = ({ tipo, opcao }) => (tipo?.opcoes ? opcao : tipo);
+
 /** O que falta para enviar, na ordem do formulário. */
-function missingField({ exp, tipo, produto, detalhes }) {
+function missingField(sel) {
+  const { exp, tipo, detalhes } = sel;
+  const item = leafOf(sel);
   if (!exp && ui.stand.value === UNLISTED) return { el: ui.unlistedName, message: 'Escreva o nome da sua barraca para o suporte te encontrar.' };
   if (!exp) return { el: ui.stand, message: 'Selecione a sua barraca.' };
   if (!tipo) return { el: ui.types.querySelector('input'), message: 'Escolha do que você precisa.' };
-  if (tipo.needsProduto && !produto) return { el: ui.productList.querySelector('input'), message: 'Escolha qual produto você precisa.' };
-  if (tipo.required && !detalhes.trim()) return { el: ui.details, message: `${tipo.detailsLabel || 'Detalhes'}: escreva um texto curto antes de enviar.` };
+  if (!item) return { el: ui.optionList.querySelector('input'), message: `${tipo.opcoesTitulo} Escolha uma opção.` };
+  if (item.required && !detalhes.trim()) return { el: ui.details, message: `${item.detailsLabel || 'Detalhes'}: escreva um texto curto antes de enviar.` };
   return null;
 }
 
 function update() {
+  // As opções são redesenhadas antes da leitura: trocar de categoria limpa a opção marcada.
+  renderOptions(getTipo(ui.form.querySelector('input[name="tipo"]:checked')?.value));
   const sel = currentSelection();
-  const { exp, tipo, produto } = sel;
+  const { exp, tipo } = sel;
+  const item = leafOf(sel);
 
   ui.unlistedBox.hidden = ui.stand.value !== UNLISTED;
   ui.menuHelp.hidden = tipo?.id !== 'cardapio';
-  ui.products.hidden = !tipo?.needsProduto;
-  ui.productAuth.hidden = !produto?.autorizacao;
-  const hint = tipo?.hint || 'Se possível, descreva brevemente o que aconteceu.';
+  ui.optionAuth.hidden = !item?.autorizacao;
+
+  ui.priority.hidden = !item;
+  if (item) {
+    const p = PRIORIDADES[item.prioridade];
+    ui.priority.className = `support-priority prio-strip--${item.prioridade}`;
+    ui.priority.innerHTML = `<strong>Prioridade P${item.prioridade} · ${escapeHtml(p.rotulo)}</strong> ${escapeHtml(p.descricao)}`;
+  }
+
+  const hint = item?.hint || 'Se possível, descreva brevemente o que aconteceu.';
   ui.detailsHint.textContent = hint;
   ui.details.placeholder = hint;
-  ui.details.required = Boolean(tipo?.required);
-  ui.detailsLabel.innerHTML = tipo?.required
-    ? `${escapeHtml(tipo.detailsLabel || 'Detalhes')} <span class="support-optional">(obrigatório)</span>`
+  ui.details.required = Boolean(item?.required);
+  ui.detailsLabel.innerHTML = item?.required
+    ? `${escapeHtml(item.detailsLabel || 'Detalhes')} <span class="support-optional">(obrigatório)</span>`
     : 'Detalhes <span class="support-optional">(opcional)</span>';
 
   const missing = missingField(sel);
-  if (exp && tipo && (!tipo.needsProduto || produto)) {
+  if (exp && item) {
     const text = buildMessage({ evento, ...sel });
     ui.preview.textContent = text;
     ui.preview.classList.remove('support-preview--empty');
     ui.send.href = whatsappUrl(evento.suporte.whatsapp, text);
   } else {
-    ui.preview.textContent = exp && tipo?.needsProduto
-      ? 'Escolha o produto para ver a mensagem.'
+    ui.preview.textContent = exp && tipo?.opcoes
+      ? 'Escolha uma opção para ver a mensagem.'
       : 'Selecione a barraca e o tipo de solicitação para ver a mensagem.';
     ui.preview.classList.add('support-preview--empty');
     ui.send.href = whatsappUrl(evento.suporte.whatsapp, '');
@@ -307,9 +405,12 @@ async function boot() {
     unlistedName: $('#support-unlisted-name'),
     unlistedCode: $('#support-unlisted-code'),
     types: $('#support-types'),
-    products: $('#support-products'),
-    productList: $('#support-products-list'),
-    productAuth: $('#support-products-auth'),
+    options: $('#support-options'),
+    optionsTitle: $('#support-options-title'),
+    optionList: $('#support-options-list'),
+    optionAuth: $('#support-options-auth'),
+    priority: $('#support-priority'),
+    legend: $('#support-legend-list'),
     menuHelp: $('#support-menu-help'),
     details: $('#support-details'),
     detailsLabel: $('#support-details-label'),
