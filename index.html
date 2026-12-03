@@ -8,6 +8,18 @@
   <meta name="theme-color" content="#3C0408" />
   <meta name="color-scheme" content="dark light" />
   <script>
+    /* O atalho da tela de início é o Suporte: se o app abrir no mapa, vai para o suporte. O "Ver mapa" segue funcionando na mesma sessão. */
+    (function () {
+      var app = navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+      if (!app) return;
+      try {
+        if (sessionStorage.getItem('annaka.app.sessao')) return;
+        sessionStorage.setItem('annaka.app.sessao', '1');
+      } catch (e) {}
+      location.replace('./suporte.html');
+    })();
+  </script>
+  <script>
     /* Aplica o tema antes da pintura (evita piscar): escolha salva ou prefers-color-scheme. */
     (function () {
       var t = null;
@@ -24,6 +36,12 @@
   <meta property="og:image" content="https://coletivo-inspira.github.io/annaka/assets/img/og-annaka.png" />
 
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Suporte Annaká" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

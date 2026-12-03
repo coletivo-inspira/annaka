@@ -10,6 +10,7 @@
  */
 import { $, escapeHtml, showToast } from './utils.js';
 import { setupTheme, toggleTheme } from './theme.js';
+import { bindInstallButton, captureInstallPrompt, registerServiceWorker, scheduleInstallNotice } from './install-app.js';
 
 const STAND_KEY = 'annaka.natal.suporte.barraca.v1';
 const UNLISTED_KEY = 'annaka.natal.suporte.fora-da-lista.v1';
@@ -397,6 +398,10 @@ function onSendClick(event) {
 
 async function boot() {
   setupTheme();
+  captureInstallPrompt();
+  registerServiceWorker();
+  bindInstallButton($('#btn-install-app'));
+  scheduleInstallNotice();
   Object.assign(ui, {
     status: $('#app-status'),
     form: $('#support-form'),
