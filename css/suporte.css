@@ -128,6 +128,7 @@
 .prio {
   display: inline-flex;
   align-items: center;
+  gap: 0.25rem;
   padding: 0.12rem 0.5rem;
   border-radius: var(--r-pill);
   font-size: 0.75rem;
@@ -138,10 +139,10 @@
   box-shadow: inset 0 0 0 1px currentColor;
 }
 .prio--1 { background: #FEE2E2; color: #991B1B; }
-.prio--2 { background: #FFEDD5; color: #9A3412; }
-.prio--3 { background: #FEF3C7; color: #854D0E; }
-.prio--4 { background: #E2E8F0; color: #334155; }
-.prio--5 { background: #E7E5E4; color: #44403C; }
+.prio--2 { background: #FFE4E6; color: #9F1239; }
+.prio--3 { background: #FFEDD5; color: #9A3412; }
+.prio--4 { background: #FEF9C3; color: #854D0E; }
+.prio--5 { background: #DBEAFE; color: #1E40AF; }
 
 .support-priority {
   margin-top: var(--sp-3);
@@ -155,14 +156,14 @@
 .support-priority strong { display: block; font-size: var(--fs-sm); }
 .prio-strip--1 { background: #FEE2E2; border-color: #B91C1C; }
 .prio-strip--1 strong { color: #991B1B; }
-.prio-strip--2 { background: #FFEDD5; border-color: #C2410C; }
-.prio-strip--2 strong { color: #9A3412; }
-.prio-strip--3 { background: #FEF3C7; border-color: #A16207; }
-.prio-strip--3 strong { color: #854D0E; }
-.prio-strip--4 { background: #E2E8F0; border-color: #475569; }
-.prio-strip--4 strong { color: #334155; }
-.prio-strip--5 { background: #E7E5E4; border-color: #57534E; }
-.prio-strip--5 strong { color: #44403C; }
+.prio-strip--2 { background: #FFE4E6; border-color: #BE123C; }
+.prio-strip--2 strong { color: #9F1239; }
+.prio-strip--3 { background: #FFEDD5; border-color: #C2410C; }
+.prio-strip--3 strong { color: #9A3412; }
+.prio-strip--4 { background: #FEF9C3; border-color: #CA8A04; }
+.prio-strip--4 strong { color: #854D0E; }
+.prio-strip--5 { background: #DBEAFE; border-color: #1D4ED8; }
+.prio-strip--5 strong { color: #1E40AF; }
 
 .support-legend { margin-top: var(--sp-3); font-size: var(--fs-xs); color: var(--stone-700); }
 .support-legend__summary {
@@ -178,7 +179,7 @@
 .support-legend__intro { margin-bottom: var(--sp-2); }
 .support-legend__list { display: flex; flex-direction: column; gap: var(--sp-2); }
 .support-legend__row { display: flex; align-items: flex-start; gap: 0.6rem; }
-.support-legend__row .prio { flex-shrink: 0; min-width: 7.6rem; justify-content: center; }
+.support-legend__row .prio { flex-shrink: 0; min-width: 8.8rem; justify-content: center; }
 .support-legend__row em { color: var(--stone-600); }
 
 /* ---------- Sub-opções da categoria (máquina, equipamentos) ---------- */

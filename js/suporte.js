@@ -1,6 +1,6 @@
 /**
  * Tela de Suporte ao Expositor (suporte.html): o expositor escolhe a barraca e o
- * tipo de solicitação, e o botão abre o WhatsApp do suporte (wa.me) com a
+ * tipo de solicitação, e o botão abre o WhatsApp do suporte com a
  * mensagem pronta, nos mesmos modelos combinados no grupo.
  *
  * Cada solicitação tem prioridade fixa (P1 a P5), mostrada na tela e no início
@@ -17,13 +17,13 @@ const UNLISTED_KEY = 'annaka.natal.suporte.fora-da-lista.v1';
 /** Valor do <select> para "Não estou na lista". */
 const UNLISTED = 'fora-da-lista';
 
-/** P1 é a mais urgente. */
+/** P1 é a mais urgente. `bolinha` vai na tela e na mensagem do WhatsApp. */
 export const PRIORIDADES = {
-  1: { rotulo: 'Crítica', descricao: 'Atendida antes de todas as outras solicitações.' },
-  2: { rotulo: 'Alta', descricao: 'Atendida logo depois das críticas.' },
-  3: { rotulo: 'Média', descricao: 'Atendida assim que as urgentes forem resolvidas.' },
-  4: { rotulo: 'Baixa', descricao: 'Atendida por ordem de chegada, depois das mais urgentes.' },
-  5: { rotulo: 'Programada', descricao: 'Depende de organização da produção e pode levar mais tempo.' },
+  1: { rotulo: 'Crítica', bolinha: '🔴', descricao: 'Atendida antes de todas as outras solicitações.' },
+  2: { rotulo: 'Alta', bolinha: '🔴', descricao: 'Atendida logo depois das críticas.' },
+  3: { rotulo: 'Média', bolinha: '🟠', descricao: 'Atendida assim que as urgentes forem resolvidas.' },
+  4: { rotulo: 'Baixa', bolinha: '🟡', descricao: 'Atendida por ordem de chegada, depois das mais urgentes.' },
+  5: { rotulo: 'Programada', bolinha: '🔵', descricao: 'Depende de organização da produção e pode levar mais tempo.' },
 };
 
 export const AVISO_AUTORIZACAO = 'Sujeito a autorização prévia da produção do evento.';
@@ -117,9 +117,9 @@ const CATALOGO = [
     icon: '📦',
     opcoesTitulo: 'Qual equipamento você precisa?',
     opcoes: [
-      equipamento('totem', 'Totem', './assets/img/produtos/totem.webp', 'um totem'),
-      equipamento('maquina', 'Máquina', './assets/img/produtos/maquina.webp', 'uma máquina'),
-      equipamento('pirulito', 'Pirulito de caixa', './assets/img/produtos/pirulito-de-caixa.webp', 'um pirulito de caixa', { autorizacao: false, wide: true }),
+      equipamento('totem', 'Totem', './assets/img/produtos/totem.webp', 'um totem', { icon: '🖥️' }),
+      equipamento('maquina', 'Máquina', './assets/img/produtos/maquina.webp', 'uma máquina', { icon: '💳' }),
+      equipamento('pirulito', 'Pirulito de caixa', './assets/img/produtos/pirulito-de-caixa.webp', 'um pirulito de caixa', { icon: '🍭', autorizacao: false, wide: true }),
     ],
   },
 ];
@@ -153,32 +153,35 @@ function formatWhen(date) {
   return `${dia} às ${hora}`;
 }
 
-/**
- * Texto final da mensagem (formatação do WhatsApp: *negrito*, _itálico_).
- * Sem emojis: o redirecionamento do wa.me os troca por "�".
- */
+/** Texto final da mensagem, em tópicos com ícones (formatação do WhatsApp: *negrito*, _itálico_). */
 export function buildMessage({ evento, exp, tipo, opcao = null, detalhes = '', when = new Date() }) {
   const item = tipo.opcoes ? opcao : tipo;
   const nivel = item.prioridade;
+  const { bolinha, rotulo } = PRIORIDADES[nivel];
   const stand = standLabel(exp);
   const extra = detalhes.trim();
   const lines = [
-    `*[P${nivel}] SUPORTE — ${evento?.nomeCurto || 'Espaço ANNAKÁ'}*`,
-    `*Barraca:* ${stand}${exp.unlisted ? ' *(NÃO ESTÁ NA LISTA)*' : ''}`,
-    `*Solicitação:* ${tipo.opcoes ? `${tipo.label}: ${opcao.label}` : tipo.label}`,
-    `*Prioridade:* P${nivel} — ${PRIORIDADES[nivel].rotulo}`,
+    `${bolinha} *[P${nivel}] SUPORTE — ${evento?.nomeCurto || 'Espaço ANNAKÁ'}*`,
     '',
-    item.frase(stand),
+    `🏪 *Barraca:* ${stand}${exp.unlisted ? ' *(NÃO ESTÁ NA LISTA)*' : ''}`,
+    `${item.icon || tipo.icon} *Solicitação:* ${tipo.opcoes ? `${tipo.label}: ${opcao.label}` : tipo.label}`,
+    `${bolinha} *Prioridade:* P${nivel} — ${rotulo}`,
+    '',
+    `💬 ${item.frase(stand)}`,
   ];
-  if (item.autorizacao) lines.push('', `*Importante:* ${AVISO_AUTORIZACAO}`);
-  if (extra) lines.push('', `*Detalhes:* ${extra}`);
-  if (exp.unlisted) lines.push('', '*Atenção:* expositor não cadastrado na lista do site. Favor cadastrar.');
-  lines.push('', `_Enviado pela tela de suporte em ${formatWhen(when)}_`);
+  if (item.autorizacao) lines.push('', `⚠️ *Importante:* ${AVISO_AUTORIZACAO}`);
+  if (extra) lines.push('', `📝 *Detalhes:* ${extra}`);
+  if (exp.unlisted) lines.push('', '❗ *Atenção:* expositor não cadastrado na lista do site. Favor cadastrar.');
+  lines.push('', `🕒 _Enviado pela tela de suporte em ${formatWhen(when)}_`);
   return lines.join('\n');
 }
 
+/**
+ * Link de conversa com o número do suporte. Usa api.whatsapp.com/send (o mesmo
+ * destino do wa.me) porque o redirecionamento do wa.me troca emojis por "�".
+ */
 export function whatsappUrl(phone, text) {
-  return `https://wa.me/${String(phone).replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+  return `https://api.whatsapp.com/send?phone=${String(phone).replace(/\D/g, '')}&text=${encodeURIComponent(text)}`;
 }
 
 /* ---------------------------------------------------------------------------
@@ -270,7 +273,7 @@ function optionCards(list, name) {
           : `<span class="support-type__icon" aria-hidden="true">${t.icon}</span>`}
         <span class="support-type__text">
           <span>${escapeHtml(t.label)}</span>
-          <span class="prio prio--${min}">${escapeHtml(selo.texto)}<span class="sr-only">${escapeHtml(selo.extenso)}</span></span>
+          <span class="prio prio--${min}"><span aria-hidden="true">${PRIORIDADES[min].bolinha}</span> ${escapeHtml(selo.texto)}<span class="sr-only">${escapeHtml(selo.extenso)}</span></span>
         </span>
       </span>
     </label>`;
@@ -285,7 +288,7 @@ function renderTypes() {
       : t.prioridade === Number(nivel) ? [t.label] : []));
     return `
       <li class="support-legend__row">
-        <span class="prio prio--${nivel}">P${nivel} · ${escapeHtml(p.rotulo)}</span>
+        <span class="prio prio--${nivel}"><span aria-hidden="true">${p.bolinha}</span> P${nivel} · ${escapeHtml(p.rotulo)}</span>
         <span>${escapeHtml(p.descricao)}${itens.length ? ` <em>Ex.: ${escapeHtml(itens.join(', '))}.</em>` : ''}</span>
       </li>`;
   }).join('');
@@ -339,7 +342,7 @@ function update() {
   if (item) {
     const p = PRIORIDADES[item.prioridade];
     ui.priority.className = `support-priority prio-strip--${item.prioridade}`;
-    ui.priority.innerHTML = `<strong>Prioridade P${item.prioridade} · ${escapeHtml(p.rotulo)}</strong> ${escapeHtml(p.descricao)}`;
+    ui.priority.innerHTML = `<strong><span aria-hidden="true">${p.bolinha}</span> Prioridade P${item.prioridade} · ${escapeHtml(p.rotulo)}</strong> ${escapeHtml(p.descricao)}`;
   }
 
   const hint = item?.hint || 'Se possível, descreva brevemente o que aconteceu.';
@@ -403,7 +406,7 @@ function setupShare() {
   const send = $('#support-share-send');
   if (!link || !copy || !send) return;
   const url = link.href;
-  send.href = `https://wa.me/?text=${encodeURIComponent(`Tela de suporte do Espaço ANNAKÁ para expositores: ${url}`)}`;
+  send.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Tela de suporte do Espaço ANNAKÁ para expositores: ${url}`)}`;
   copy.addEventListener('click', async () => {
     showToast((await copyText(url)) ? 'Link do suporte copiado!' : 'Não foi possível copiar. Toque e segure no link.');
   });

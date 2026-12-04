@@ -105,15 +105,15 @@ O expositor escolhe a **barraca** e o **tipo de solicitação** e toca em **Envi
 
 ### Prioridades (P1 = mais urgente)
 
-Cada solicitação tem prioridade fixa. Ela aparece no cartão, numa faixa colorida depois da escolha e no **início da mensagem** (`*[P1] SUPORTE — ...*` e a linha `*Prioridade:*`), para você ver na notificação o que atender primeiro.
+Cada solicitação tem prioridade fixa, com uma bolinha de cor (🔴 P1 e P2, 🟠 P3, 🟡 P4, 🔵 P5). Ela aparece no cartão, numa faixa colorida depois da escolha e no **início da mensagem** (`🔴 *[P1] SUPORTE — ...*` e a linha `*Prioridade:*`), para você ver na notificação o que atender primeiro. A mensagem vem em tópicos com ícones (🏪 barraca, ícone da solicitação, 💬 descrição, 📝 detalhes). O link usa `api.whatsapp.com/send`, porque o `wa.me` troca os emojis por "�".
 
 | Prioridade | Solicitações |
 | --- | --- |
-| **P1 · Crítica** | Máquina e pagamentos → Estorno / cancelamento de venda; Máquina travou / com erro |
-| **P2 · Alta** | Máquina e pagamentos → Bateria acabando |
-| **P3 · Média** | Fechamento de caixa |
-| **P4 · Baixa** | Bobina, Alteração de cardápio, Outros |
-| **P5 · Programada** | Solicitação de equipamento → Totem, Máquina, Pirulito de caixa |
+| 🔴 **P1 · Crítica** | Máquina e pagamentos → Estorno / cancelamento de venda; Máquina travou / com erro |
+| 🔴 **P2 · Alta** | Máquina e pagamentos → Bateria acabando |
+| 🟠 **P3 · Média** | Fechamento de caixa |
+| 🟡 **P4 · Baixa** | Bobina, Alteração de cardápio, Outros |
+| 🔵 **P5 · Programada** | Solicitação de equipamento → Totem, Máquina, Pirulito de caixa |
 
 Para mudar a prioridade de um item, edite o campo `prioridade` dele em `CATALOGO`, no início de `js/suporte.js`. Os cartões se reordenam sozinhos (mais urgente primeiro) e a legenda "Como funciona a prioridade" se atualiza. Os rótulos e as descrições de cada nível ficam em `PRIORIDADES`, no mesmo arquivo.
 
