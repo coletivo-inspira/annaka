@@ -1,5 +1,5 @@
 import { escapeHtml, downloadFile } from './utils.js';
-import { safeImage, productKind, setupProductMedia } from './productMedia.js';
+import { safeImage, productImageFallback, setupProductMedia } from './productMedia.js';
 const $=id=>document.getElementById(id), key='annaka.admin.rascunho.v1';
 let catalog, eventData, originalCatalog, originalEvent, activeId;
 const status=message=>{$('admin-status').textContent=message;};
@@ -11,7 +11,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify({catalog,eventData})
 function renderProducts(){
  const e=current();if(!e)return;const q=$('product-search').value.toLowerCase();
  $('product-list').innerHTML=e.items.map((p,i)=>({p,i})).filter(({p})=>(p.name+' '+p.cat).toLowerCase().includes(q)).map(({p,i})=>{
- const fallback='./assets/img/produtos/ilustracao-'+productKind(p,e)+'.svg';return `<article class="admin-card" data-index="${i}"><div><img src="${escapeHtml(safeImage(p.image)||fallback)}" data-product-fallback="${fallback}" alt="Prévia do produto"><small>${p.image?'Foto cadastrada':'Ilustração de referência'}</small></div><div>${label('Nome','name',p.name)}${label('Categoria','cat',p.cat)}${label('Preço (R$)','price',p.price,'number')}${label('URL da foto (HTTPS ou caminho local)','image',p.image||'')}<label>Enviar foto (JPEG, PNG ou WebP)<input type="file" accept="image/jpeg,image/png,image/webp" data-upload></label><button type="button" class="btn btn--soft" data-remove-image>Remover foto</button> <button type="button" class="btn btn--danger" data-remove>Excluir produto</button></div></article>`;}).join('')||'<p>Nenhum produto encontrado.</p>';
+ const fallback=productImageFallback(p,e);return `<article class="admin-card" data-index="${i}"><div><img src="${escapeHtml(safeImage(p.image)||fallback)}" data-product-fallback="${fallback}" alt="Prévia do produto"><small>${p.image?'Foto cadastrada':'Ilustração de referência'}</small></div><div>${label('Nome','name',p.name)}${label('Categoria','cat',p.cat)}${label('Preço (R$)','price',p.price,'number')}${label('URL da foto (HTTPS ou caminho local)','image',p.image||'')}<label>Enviar foto (JPEG, PNG ou WebP)<input type="file" accept="image/jpeg,image/png,image/webp" data-upload></label><button type="button" class="btn btn--soft" data-remove-image>Remover foto</button> <button type="button" class="btn btn--danger" data-remove>Excluir produto</button></div></article>`;}).join('')||'<p>Nenhum produto encontrado.</p>';
 }
 function renderEvents(){
  $('event-name').value=eventData.nome;$('event-description').value=eventData.descricao;
