@@ -1,4 +1,5 @@
 import { escapeHtml, downloadFile } from './utils.js';
+import { adminSession, signIn, signOut, isConfigured, monitorSession } from './adminAuth.js';
 import { safeImage, productImageFallback, setupProductMedia } from './productMedia.js';
 const $=id=>document.getElementById(id), key='annaka.admin.rascunho.v1';
 let catalog, eventData, originalCatalog, originalEvent, activeId;
@@ -35,4 +36,16 @@ async function init(){
  $('save-draft').onclick=save;$('reset-draft').onclick=()=>{if(confirm('Descartar as alterações locais?')){localStorage.removeItem(key);location.reload();}};
  $('export-products').onclick=()=>{catalog.atualizadoEm=new Date().toISOString().slice(0,10);exportJson('expositores.json',catalog);};$('export-events').onclick=()=>{if(!eventData.nome.trim()||(eventData.programacao||[]).some(a=>!a.titulo||!a.data||!a.horario)){status('Preencha nome do evento e título, data e horário de todas as atrações.');return;}exportJson('evento.json',eventData);};
 }
-init();
+async function start(){
+ $('admin-login').hidden=true;$('admin-notice').hidden=false;$('admin-status').hidden=false;
+ $('admin-logout').onclick=async()=>{await signOut();location.reload();};
+ monitorSession(()=>location.reload());
+ await init();
+}
+async function boot(){
+ if(!isConfigured()){$('login-status').textContent='Autenticação ainda não configurada.';$('login-submit').disabled=true;return;}
+ if(await adminSession()){await start();return;}
+ $('login-form').onsubmit=async e=>{e.preventDefault();$('login-submit').disabled=true;$('login-status').textContent='Validando acesso…';try{await signIn($('login-user').value,$('login-password').value);$('login-password').value='';await start();}catch{$('login-password').value='';$('login-status').textContent='Usuário ou senha inválidos, ou serviço indisponível.';}finally{$('login-submit').disabled=false;}};
+}
+boot();
+

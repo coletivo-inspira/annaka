@@ -15,6 +15,8 @@ import { initRoteiro, openRoteiro } from './views/roteiroView.js';
 import { setupTheme, toggleTheme } from './theme.js';
 import { registerServiceWorker } from './install-app.js';
 import { setupProductMedia } from './productMedia.js';
+import { adminSession, monitorSession } from './adminAuth.js';
+let editorAuthorized=false;
 
 /** Região inicial da câmera: Igrejinha + faixa das 28 barracas + entrada. */
 const HOME_BOUNDS = { x: 250, y: 120, w: 610, h: 510 };
@@ -65,8 +67,10 @@ async function boot() {
   subscribe(onStateChange);
 
   const params = new URLSearchParams(window.location.search);
-  const editorAllowed = !state.evento.editor?.somenteComQueryString || params.has('editor');
-  $('#btn-toggle-editor').hidden = !editorAllowed;
+  editorAuthorized = params.has('editor') && !!(await adminSession());
+  if (params.has('editor') && !editorAuthorized) { location.replace('./admin.html'); return; }
+  $('#btn-toggle-editor').hidden = !editorAuthorized;
+  if(editorAuthorized) monitorSession(()=>location.replace('./admin.html'));
 
   renderChips();
   applyHero();
@@ -74,7 +78,7 @@ async function boot() {
   setTab(tabFromHash(), { force: true });
   window.addEventListener('hashchange', () => setTab(tabFromHash()));
 
-  if (params.get('editor') === '1') setState({ editorMode: true });
+  if (editorAuthorized && params.get('editor') === '1') setState({ editorMode: true });
   if (state.hasDraft && state.draftOutdated) {
     showToast('⚠️ Há um rascunho local mais antigo que a versão publicada. Use "Restaurar Padrão" para descartá-lo.', 6000);
   }
@@ -355,6 +359,7 @@ function setupGlobalActions() {
         requestAnimationFrame(() => $(state.heroCollapsed ? '#hero-collapsed-bar button' : '#hero-banner .hero__collapse')?.focus());
         break;
       case 'toggle-editor':
+        if (!editorAuthorized) break;
         setState({ editorMode: !state.editorMode });
         showToast(state.editorMode ? '✏️ Modo Editor ativado! Arraste as barracas ou clique para editar.' : 'Modo Visitante ativado.');
         break;
