@@ -34,7 +34,7 @@ jobs:
 
       - name: Verificar arquivos obrigatórios
         run: |
-          for f in index.html suporte.html .nojekyll manifest.webmanifest sw.js data/evento.json data/categorias.json data/expositores.json data/informativos.json js/main.js js/suporte.js js/install-app.js js/informativos.js; do
+          for f in index.html suporte.html .nojekyll manifest.webmanifest sw.js data/evento.json data/categorias.json data/expositores.json data/informativos.json js/main.js js/suporte.js js/suporte-triagem.js js/install-app.js js/informativos.js; do
             test -f "$f" || { echo "::error file=$f::Arquivo obrigatório ausente: $f"; exit 1; }
             echo "OK: $f"
           done

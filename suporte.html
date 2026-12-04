@@ -83,15 +83,25 @@
 
     <div class="support-panel" id="painel-suporte" role="tabpanel" aria-labelledby="tab-suporte">
       <p class="support-intro__text support-panel__intro">
-        Escolha sua barraca e o que você precisa. Ao enviar, o WhatsApp abre com a mensagem pronta para o suporte. É só tocar em <strong>Enviar</strong> na conversa.
+        Escolha sua barraca, diga do que precisa e responda algumas perguntas rápidas. No fim, o WhatsApp abre com a mensagem pronta para o suporte. É só tocar em <strong>Enviar</strong> na conversa.
         <br><a class="support-panel__link" href="#informativos">Antes, veja se dá para resolver sozinho nos <strong>Informativos</strong>.</a>
       </p>
 
       <div class="app-status" id="app-status" role="status">Carregando barracas…</div>
 
       <form class="support-form" id="support-form" novalidate hidden>
-        <section class="support-step glass" aria-labelledby="support-step-stand">
-          <h2 class="support-step__title" id="support-step-stand"><span class="support-step__num" aria-hidden="true">1</span> Sua barraca</h2>
+        <div class="support-progress" id="support-progress">
+          <p class="support-progress__label" id="support-progress-label" aria-live="polite">Passo 1 de 4 · Sua barraca</p>
+          <ol class="support-progress__bar" aria-hidden="true">
+            <li class="support-progress__seg"></li>
+            <li class="support-progress__seg"></li>
+            <li class="support-progress__seg"></li>
+            <li class="support-progress__seg"></li>
+          </ol>
+        </div>
+
+        <section class="support-step glass" data-step="1" aria-labelledby="support-step-stand">
+          <h2 class="support-step__title" id="support-step-stand" tabindex="-1"><span class="support-step__num" aria-hidden="true">1</span> Qual é a sua barraca?</h2>
           <label class="sr-only" for="support-stand">Selecione sua barraca</label>
           <select class="select support-select" id="support-stand" name="barraca" required>
             <option value="">Selecione a barraca…</option>
@@ -110,57 +120,53 @@
           </div>
         </section>
 
-        <fieldset class="support-step glass">
-          <legend class="support-step__title"><span class="support-step__num" aria-hidden="true">2</span> Do que você precisa?</legend>
+        <fieldset class="support-step glass" data-step="2" hidden>
+          <legend class="support-step__title" id="support-step-types" tabindex="-1"><span class="support-step__num" aria-hidden="true">2</span> Do que você precisa?</legend>
+          <p class="support-hint support-step__lead">Pode marcar mais de uma opção.</p>
           <div class="support-types" id="support-types"></div>
-          <div class="support-options" id="support-options" role="group" aria-labelledby="support-options-title" hidden>
-            <p class="support-options__title" id="support-options-title"></p>
-            <div class="support-types" id="support-options-list"></div>
-            <p class="support-auth" id="support-options-auth" role="note" hidden>
-              <strong><span aria-hidden="true">⚠️</span> Sujeito a autorização prévia da produção do evento.</strong>
-              O suporte vai confirmar com a produção antes de levar.
-            </p>
-          </div>
-          <p class="support-priority" id="support-priority" role="status" hidden></p>
-          <details class="support-legend">
-            <summary class="support-legend__summary">Como funciona a prioridade</summary>
-            <p class="support-legend__intro">Cada solicitação tem uma prioridade fixa. O suporte atende primeiro as de P1 e por último as de P5.</p>
-            <ul class="support-legend__list" id="support-legend-list"></ul>
-          </details>
-          <div class="support-help" id="support-menu-help" hidden>
-            <p class="support-help__title">📋 Depois que o suporte avisar que o cardápio foi atualizado:</p>
-            <ol class="support-help__steps">
-              <li>Abra o menu lateral da máquina.</li>
-              <li>Role até o fim e toque em <strong>Atualizar cardápio</strong>.</li>
-              <li>Aguarde cerca de 1 minuto para concluir.</li>
-            </ol>
-            <p class="support-help__note">O WhatsApp não anexa arquivos automaticamente: depois de enviar a mensagem, mande a foto do cardápio na mesma conversa.</p>
-          </div>
+          <div id="support-suboptions"></div>
         </fieldset>
 
-        <section class="support-step glass" aria-labelledby="support-step-details">
-          <h2 class="support-step__title" id="support-step-details">
-            <span class="support-step__num" aria-hidden="true">3</span>
-            <label for="support-details" id="support-details-label">Detalhes <span class="support-optional">(opcional)</span></label>
-          </h2>
-          <textarea class="textarea support-details" id="support-details" name="detalhes" rows="3" maxlength="500"
-            aria-describedby="support-details-hint" placeholder="Se possível, descreva brevemente o que aconteceu."></textarea>
-          <p class="support-hint" id="support-details-hint">Se possível, descreva brevemente o que aconteceu.</p>
+        <section class="support-step glass" data-step="3" aria-labelledby="support-step-questions" hidden>
+          <h2 class="support-step__title" id="support-step-questions" tabindex="-1"><span class="support-step__num" aria-hidden="true">3</span> Algumas perguntas</h2>
+          <p class="support-hint support-step__lead">Responda rapidinho: assim o suporte sabe o que atender primeiro.</p>
+          <div class="support-questions" id="support-questions"></div>
         </section>
 
-        <section class="support-step glass" aria-labelledby="support-preview-title">
-          <h2 class="support-step__title" id="support-preview-title"><span aria-hidden="true">💬</span> Prévia da mensagem</h2>
+        <section class="support-step glass" data-step="4" aria-labelledby="support-step-review" hidden>
+          <h2 class="support-step__title" id="support-step-review" tabindex="-1"><span class="support-step__num" aria-hidden="true">4</span> Revisar e enviar</h2>
+          <label class="field">
+            <span class="field__label">Algum recado a mais? <span class="support-optional">(opcional)</span></span>
+            <textarea class="textarea support-details" id="support-details" name="detalhes" rows="2" maxlength="500" placeholder="Ex.: estou no fundo da barraca"></textarea>
+          </label>
+          <p class="support-review__title"><span aria-hidden="true">💬</span> Resumo do que vai para o suporte</p>
           <pre class="support-preview" id="support-preview" aria-live="polite"></pre>
+          <div class="support-sent" id="support-sent" role="status" hidden>
+            <p class="support-sent__title"><span aria-hidden="true">✅</span> Mensagem pronta no WhatsApp. É só tocar em <strong>Enviar</strong> na conversa.</p>
+            <p class="support-sent__photos" id="support-sent-photos" hidden></p>
+            <div class="support-help" id="support-menu-help" hidden>
+              <p class="support-help__title"><span aria-hidden="true">📋</span> Depois que o suporte avisar que o cardápio foi atualizado:</p>
+              <ol class="support-help__steps">
+                <li>Abra o menu lateral da máquina.</li>
+                <li>Role até o fim e toque em <strong>Atualizar cardápio</strong>.</li>
+                <li>Aguarde cerca de 1 minuto para concluir.</li>
+              </ol>
+            </div>
+            <button type="button" class="btn btn--wine support-sent__again" id="support-again"><span aria-hidden="true">➕</span> Fazer outro chamado</button>
+          </div>
         </section>
-
-        <p class="form-error support-error" id="support-error" role="alert" hidden></p>
 
         <div class="support-send glass-dark">
-          <a class="btn btn--gold btn--lg btn--block support-send__btn" id="support-send" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" aria-disabled="true">
-            <svg class="support-send__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.8 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></svg>
-            Enviar pelo WhatsApp
-          </a>
-          <p class="support-send__note">Vai para o suporte técnico: <strong id="support-phone">+55 31 97360-3477</strong></p>
+          <p class="form-error support-error" id="support-error" role="alert" hidden></p>
+          <div class="support-nav">
+            <button type="button" class="btn btn--ghost-light btn--lg support-nav__back" id="support-back" hidden><span aria-hidden="true">←</span> Voltar</button>
+            <button type="button" class="btn btn--gold btn--lg support-nav__next" id="support-next">Avançar <span aria-hidden="true">→</span></button>
+            <a class="btn btn--gold btn--lg support-send__btn" id="support-send" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" hidden>
+              <svg class="support-send__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.8 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></svg>
+              Enviar pelo WhatsApp
+            </a>
+          </div>
+          <p class="support-send__note" id="support-send-note" hidden>Vai para o suporte técnico: <strong id="support-phone">+55 31 97360-3477</strong></p>
         </div>
       </form>
     </div>
