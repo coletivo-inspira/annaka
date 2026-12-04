@@ -154,7 +154,7 @@ jobs:
           node -e '
             const fs = require("fs");
             let failed = false;
-            for (const page of ["index.html", "suporte.html"]) {
+            for (const page of ["index.html", "suporte.html", "admin.html"]) {
               const html = fs.readFileSync(page, "utf8");
               const refs = [...html.matchAll(/(?:src|href)="(\.\/[^"#?]+)"/g)].map((m) => m[1]);
               const missing = refs.filter((r) => !fs.existsSync(r));
@@ -180,14 +180,14 @@ jobs:
       - name: Montar pacote estático de publicação
         run: |
           mkdir -p _site
-          cp index.html suporte.html .nojekyll manifest.webmanifest sw.js _site/
+          cp index.html suporte.html admin.html .nojekyll manifest.webmanifest sw.js _site/
           cp -r css js data assets _site/
           # Versão em cada CSS/JS e em cada import entre módulos: o navegador nunca
           # junta arquivos de publicações diferentes (o Pages guarda cache por ~10 min).
           V="${GITHUB_SHA:-local}"; V="${V:0:8}"
-          sed -i -E "s#((href|src)=\"\./(css|js)/[^\"?]+\.(css|js))\"#\1?v=$V\"#g" _site/index.html _site/suporte.html
+          sed -i -E "s#((href|src)=\"\./(css|js)/[^\"?]+\.(css|js))\"#\1?v=$V\"#g" _site/index.html _site/suporte.html _site/admin.html
           find _site/js -name '*.js' -exec sed -i -E "s#(from '\.{1,2}/[^'?]+\.js)'#\1?v=$V'#g" {} +
-          grep -c "?v=$V" _site/index.html _site/suporte.html
+          grep -c "?v=$V" _site/index.html _site/suporte.html _site/admin.html
           if grep -rnE "from '\.{1,2}/[^']+\.js'" _site/js; then echo "::error::Import sem versão no pacote"; exit 1; fi
           ls -R _site | head -50
 
