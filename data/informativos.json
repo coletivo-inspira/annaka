@@ -3,6 +3,186 @@
   "atualizadoEm": "2026-12-04",
   "secoes": [
     {
+      "id": "nutricionista",
+      "titulo": "Nutricionista • Boas práticas alimentares",
+      "icone": "🥗",
+      "intro": "Orientações da nutricionista Ana Paula Oliveira — CRN9-25022, reforçadas no grupo de expositores em 04/12/2026 após as visitas às barracas em 03/12. Leitura e adequação solicitadas a todos os expositores.",
+      "itens": [
+        {
+          "id": "nutri-adequacoes",
+          "titulo": "Atenção: adequações obrigatórias em todas as barracas",
+          "icone": "⚠️",
+          "aberto": true,
+          "texto": "Confira as orientações específicas do evento enviadas pela nutricionista em 04/12.",
+          "topicos": [
+            "Lixeira dentro da barraca **com tampa, pedal e saco de lixo**.",
+            "Identificar todos os alimentos e bebidas com **nome, data de fabricação ou abertura e data de validade**. A orientação da nutricionista para o evento é validade de **1 dia**; não ultrapasse prazo menor do fabricante ou de segurança.",
+            "Não realizar pré-preparo na barraca. Cebola, tomate, cebolinha, batata, vinagrete e demais ingredientes devem chegar higienizados e picados, quando aplicável, de uma área de produção adequada.",
+            "Não deixar alimentos expostos à temperatura ambiente. Quentes na estufa ou banho-maria; refrigerados na geladeira; congelados no freezer.",
+            "Manter todos os alimentos protegidos em recipientes com tampa ou sacos plásticos próprios para alimentos."
+          ],
+          "atencao": "As orientações específicas do evento prevalecem sobre os prazos gerais ilustrados nos informativos. Em caso de dúvida, consulte a nutricionista."
+        },
+        {
+          "id": "nutri-pias",
+          "titulo": "Pias, materiais de limpeza e higiene das mãos",
+          "icone": "🧼",
+          "topicos": [
+            "Todas as pias devem ter detergente, bucha dupla face e sabonete líquido antisséptico sem cheiro.",
+            "A pia de higienização das mãos deve ser exclusiva para essa finalidade, conforme o treinamento.",
+            "Lave as mãos ao chegar, antes de manipular alimentos prontos, após tocar em crus, usar o sanitário, tossir, mexer no cabelo, recolher lixo ou tocar em dinheiro e telefone."
+          ],
+          "atencao": "Foi identificada uma pia sem torneira. A produção informou que vai resolver; a instalação não foi confirmada. Comunique problemas de estrutura à produção."
+        },
+        {
+          "id": "nutri-etiquetas",
+          "titulo": "Etiquetas de identificação • validade de 1 dia",
+          "icone": "🏷️",
+          "texto": "Todos os expositores precisam ter rolo de etiquetas de identificação, vendido em lojas de produtos descartáveis.",
+          "topicos": [
+            "**Produto:** nome do alimento ou bebida.",
+            "**Fab./abertura:** data de fabricação ou abertura.",
+            "**Val.:** data de validade, observando o limite de 1 dia orientado para o evento e prazos menores aplicáveis.",
+            "O modelo de etiqueta indicado também tem campos de peso e preço (R$)."
+          ],
+          "atencao": "Não use os prazos gerais de 3 ou 5 dias dos materiais de referência como autorização para manter produtos por esse período durante o evento."
+        },
+        {
+          "id": "nutri-manipuladores",
+          "titulo": "Apresentação pessoal dos manipuladores",
+          "icone": "👩‍🍳",
+          "topicos": [
+            "Cabelo preso e totalmente protegido com **touca descartável**.",
+            "Proibidos maquiagem, relógios, anéis, alianças, brincos, pulseiras, colares, piercings e esmalte.",
+            "Unhas curtas e limpas; sem barba, conforme orientação específica da nutricionista para o evento.",
+            "Uniforme limpo e calçado fechado e antiderrapante.",
+            "Não fumar, comer, beber ou usar celular na área de preparação. Não tossir ou espirrar sobre alimentos.",
+            "Afastar da manipulação direta quem apresentar sintomas de infecção ou feridas abertas, conforme o treinamento; procurar orientação da nutricionista."
+          ]
+        },
+        {
+          "id": "nutri-temperatura",
+          "titulo": "Temperatura, armazenamento e finalização",
+          "icone": "🌡️",
+          "topicos": [
+            "Refrigerados: geralmente entre 0 °C e 5 °C. Congelação: entre −18 °C e −22 °C, conforme treinamento.",
+            "Quentes: manter acima de 60 °C. Frios: conservar preferencialmente abaixo de 5 °C, seguindo as orientações do evento.",
+            "Não colocar alimentos, bebidas, embalagens e utensílios diretamente no chão; use estrados ou prateleiras laváveis.",
+            "Conservar embalagens originais intactas ou recipientes limpos, fechados, próprios para alimentos e identificados.",
+            "Somente finalização na barraca: aquecer, montar, porcionar preparações prontas ou servir. Sem lavar, cortar, descascar ou temperar alimentos crus no local."
+          ],
+          "atencao": "Não confunda finalização com pré-preparo. A regra de validade de 1 dia e a proibição de exposição à temperatura ambiente são específicas deste evento."
+        },
+        {
+          "id": "nutri-treinamento",
+          "titulo": "Treinamento de boas práticas alimentares • resumo dos 22 slides",
+          "icone": "📚",
+          "texto": "Material elaborado por **Ana Paula Oliveira — CRN9-25022**. O objetivo é proteger a saúde do consumidor e prevenir doenças transmitidas por alimentos. Leia o resumo e consulte a apresentação original disponibilizada pela nutricionista no grupo de expositores.",
+          "topicos": [
+            "**Segurança dos alimentos (slides 2–9):** perigos biológicos, químicos, físicos e alérgenos; infecções e intoxicações alimentares; prevenção com limpeza, separação de crus e prontos, cocção e refrigeração.",
+            "**Higiene pessoal (slides 10–12):** lavagem frequente das mãos, vestuário e conduta, restrições a adornos, afastamento de manipuladores com sintomas.",
+            "**Temperatura e conservação (slides 13–15):** controle térmico, armazenamento fora do chão, proteção e identificação das embalagens.",
+            "**Procedência (slides 16–17):** selos SIF, SIE, SIM e SISBI, rastreabilidade e combate ao abate clandestino.",
+            "**Fluxo de produção (slide 18):** pré-preparo na área adequada e apenas finalização no local do evento.",
+            "**Documentação (slides 19–21):** o treinamento aborda ALF, licença sanitária, AVCB, ART, PGR, PCMSO, ASO, controle de EPIs, treinamentos e documentação trabalhista. Confirme com a produção quais documentos se aplicam à sua barraca.",
+            "**Compromisso (slide 22):** segurança alimentar é responsabilidade diária de toda a equipe."
+          ]
+        },
+        {
+          "id": "nutri-contato",
+          "titulo": "Dúvidas com a nutricionista e produção",
+          "icone": "💬",
+          "texto": "Ana Paula Oliveira — CRN9-25022. Para dúvidas sobre as adequações, procure a nutricionista pelo grupo oficial de expositores ou no privado, conforme orientação dela. Para estrutura, torneiras e documentação, procure a produção. O suporte técnico deste site continua dedicado às maquininhas."
+        }
+      ]
+    },
+    {
+      "id": "programacao",
+      "titulo": "Programação do evento",
+      "icone": "🎄",
+      "intro": "Atrações divulgadas pela produção. Confira também os horários gerais na seção Avisos do evento.",
+      "itens": [
+        {
+          "id": "patrulha-canina-0512",
+          "titulo": "Sábado, 05/12 • 14h — Patrulha Canina com Mister Love",
+          "icone": "🎤",
+          "aberto": true,
+          "texto": "Atração infantil do Espaço ANNAKÁ — Gastronomia no Natal, Circuito Pampulha.",
+          "topicos": [
+            "**Data:** sábado, 5 de dezembro de 2026, às 14h.",
+            "**Local:** em frente à Igrejinha da Pampulha.",
+            "A produção pediu aos expositores que ajudem na divulgação da atração."
+          ]
+        },
+        {
+          "id": "agenda-natal",
+          "titulo": "Horários gerais e atrações recorrentes",
+          "icone": "🎅",
+          "horariosDoEvento": true,
+          "texto": "Música ao vivo nos fins de semana. Acompanhe novas atrações nos canais oficiais do Espaço ANNAKÁ (@espacoannaka)."
+        }
+      ]
+    },
+    {
+      "id": "transito",
+      "titulo": "Acesso e trânsito • 05 e 06/12",
+      "icone": "🚧",
+      "intro": "Comunicado de 04/12/2026 compartilhado pela produção: a Volta Internacional da Pampulha terá interdições desde sábado. A corrida acontece no domingo, 06/12, com percurso de 18,5 km e largadas a partir das 6h.",
+      "itens": [
+        {
+          "id": "transito-0512",
+          "titulo": "Sábado, 05/12 — início das interdições",
+          "icone": "📅",
+          "aberto": true,
+          "topicos": [
+            "**9h:** bloqueio parcial da Av. Antônio Abrahão Caram, no sentido Antônio Carlos.",
+            "**16h:** fechamento do anel externo do cruzamento da Av. Coronel Oscar Paschoal com a Av. Antônio Abrahão Caram."
+          ]
+        },
+        {
+          "id": "transito-0612",
+          "titulo": "Domingo, 06/12 — fechamento da orla",
+          "icone": "⚠️",
+          "aberto": true,
+          "topicos": [
+            "**0h01:** interdição da Av. Antônio Abrahão Caram, entre a Av. das Palmeiras e a Av. Coronel Oscar Paschoal.",
+            "**4h:** fechamento de toda a extensão da Av. Otacílio Negrão de Lima.",
+            "**6h:** ocupação de duas faixas da Barragem da Pampulha.",
+            "Alterações também nas avenidas Rei Pelé e Presidente Carlos Luz (Catalão), Rua Rebelo Horta e Alameda das Palmeiras.",
+            "A orla será liberada gradualmente após a passagem dos corredores."
+          ],
+          "atencao": "Planeje sua chegada e descarga com antecedência. Não há horário de liberação confirmado no comunicado. Confirme acessos e horários de descarga com a produção antes de sair."
+        },
+        {
+          "id": "transito-descarga",
+          "titulo": "Orientações para chegada e descarga",
+          "icone": "🚚",
+          "texto": "A produção reforçou o alerta para domingo. Há uma sugestão de acesso pela Rua Parque, por trás do evento, feita por um expositor no grupo, mas essa rota não foi confirmada pela organização.",
+          "atencao": "Não trate essa alternativa como rota liberada. Respeite os bloqueios e a regra do evento de não circular com veículos quando estiver aberto."
+        },
+        {
+          "id": "transito-onibus",
+          "titulo": "12 linhas de ônibus afetadas",
+          "icone": "🚌",
+          "topicos": [
+            "30 — Estação Diamante/Zoológico",
+            "535 — Xangrilá/Via Itamaraty/Shopping Del Rey",
+            "639 — Braúnas/Shopping Del Rey",
+            "510 — Xangrilá/Via Garças",
+            "3302A — Nova Pampulha/Via Itamarati",
+            "5401 — Dom Cabral/São Luiz",
+            "615 — Estação Pampulha/Céu Azul",
+            "646 — Estação Vilarinho/Zoológico/Via Estação Venda Nova",
+            "5106 — Bandeirantes/Savassi",
+            "8550 — Estação São Gabriel/Zoológico",
+            "2820 — Tijuca/Belo Horizonte",
+            "S54A — Dom Bosco/Shopping Del Rey"
+          ],
+          "atencao": "Os itinerários e pontos de embarque e desembarque poderão mudar. Consulte os canais oficiais da PBH para informações atualizadas."
+        }
+      ]
+    },
+    {
       "id": "evento",
       "titulo": "Avisos do evento",
       "icone": "📢",
@@ -19,7 +199,10 @@
             "Deixe a máquina ligada, com bateria e à mão quando o suporte chegar.",
             "Vai encerrar **antes das 21h30**? Peça o fechamento pela aba **Chamar suporte** e informe o horário."
           ],
-          "chamarSuporte": { "tipo": "fechamento", "rotulo": "Vou encerrar mais cedo" }
+          "chamarSuporte": {
+            "tipo": "fechamento",
+            "rotulo": "Vou encerrar mais cedo"
+          }
         },
         {
           "id": "horarios",
@@ -61,7 +244,11 @@
             "Abra o aplicativo de vendas de novo e tente a venda."
           ],
           "atencao": "Não passe o cartão de novo sem ter certeza de que a primeira tentativa foi recusada. Isso evita cobrança em dobro.",
-          "chamarSuporte": { "tipo": "maquina", "opcao": "falha", "rotulo": "Não resolveu? Chamar suporte" }
+          "chamarSuporte": {
+            "tipo": "maquina",
+            "opcao": "falha",
+            "rotulo": "Não resolveu? Chamar suporte"
+          }
         },
         {
           "id": "venda-duvida",
@@ -73,7 +260,11 @@
             "Deu erro no meio da venda? Confira se ela aparece nas vendas da máquina **antes** de cobrar de novo.",
             "Cobrou o valor errado ou duas vezes? Não tente desfazer sozinho: peça o **estorno** ao suporte."
           ],
-          "chamarSuporte": { "tipo": "maquina", "opcao": "estorno", "rotulo": "Preciso de estorno / cancelamento" }
+          "chamarSuporte": {
+            "tipo": "maquina",
+            "opcao": "estorno",
+            "rotulo": "Preciso de estorno / cancelamento"
+          }
         },
         {
           "id": "travou",
@@ -84,7 +275,11 @@
             "Espere alguns segundos e ligue de novo.",
             "Abra o aplicativo de vendas e confira se a última venda foi concluída antes de continuar."
           ],
-          "chamarSuporte": { "tipo": "maquina", "opcao": "falha", "rotulo": "Não resolveu? Chamar suporte" }
+          "chamarSuporte": {
+            "tipo": "maquina",
+            "opcao": "falha",
+            "rotulo": "Não resolveu? Chamar suporte"
+          }
         },
         {
           "id": "bateria",
@@ -95,7 +290,11 @@
             "Aproveite os momentos de pouco movimento para deixar a máquina no carregador.",
             "Abaixo de **20%**, peça uma bateria ao suporte. Não deixe a máquina desligar no meio de uma venda."
           ],
-          "chamarSuporte": { "tipo": "maquina", "opcao": "bateria", "rotulo": "Pedir bateria" }
+          "chamarSuporte": {
+            "tipo": "maquina",
+            "opcao": "bateria",
+            "rotulo": "Pedir bateria"
+          }
         },
         {
           "id": "bobina",
@@ -108,7 +307,10 @@
             "Tenha sempre **uma bobina reserva** na barraca e peça mais antes de acabar."
           ],
           "atencao": "Impressão fraca, falhada ou uma faixa colorida no papel indicam que a bobina está no fim.",
-          "chamarSuporte": { "tipo": "bobina", "rotulo": "Pedir bobina" }
+          "chamarSuporte": {
+            "tipo": "bobina",
+            "rotulo": "Pedir bobina"
+          }
         },
         {
           "id": "cardapio",
@@ -120,7 +322,10 @@
             "Aguarde cerca de **1 minuto** para concluir."
           ],
           "atencao": "Precisa mudar itens ou preços? Peça a alteração ao suporte e mande a foto do cardápio na mesma conversa do WhatsApp.",
-          "chamarSuporte": { "tipo": "cardapio", "rotulo": "Pedir alteração de cardápio" }
+          "chamarSuporte": {
+            "tipo": "cardapio",
+            "rotulo": "Pedir alteração de cardápio"
+          }
         }
       ]
     },
@@ -141,12 +346,13 @@
             "Lave as mãos ao chegar, depois do banheiro, do lixo, de alimentos crus e de **dinheiro**.",
             "Quem **recebe pagamento** não manipula alimento pronto.",
             "Alimento quente **acima de 60 °C**. Alimento frio **abaixo de 5 °C**.",
-            "Alimentos **tampados, protegidos e etiquetados** (nome, data de manipulação, validade e responsável).",
+            "Alimentos **tampados, protegidos e etiquetados** (nome, data de fabricação ou abertura, validade e responsável). Siga o limite de 1 dia orientado para o evento.",
             "Crus separados dos prontos: tábuas e utensílios diferentes para cada tipo de alimento.",
             "Gelo e água **potáveis**. Gelo manipulado com utensílio limpo.",
-            "Lixeira **com tampa e saco**. Óleo de fritura nunca no ralo.",
+            "Lixeira **com tampa, pedal e saco**, dentro da barraca. Óleo de fritura nunca no ralo.",
             "Celular, cigarro e comida longe da área de preparo."
-          ]
+          ],
+          "atencao": "Veja também as adequações específicas da nutricionista de 04/12, incluindo a proibição de pré-preparo na barraca."
         },
         {
           "id": "oficio-500",
@@ -163,77 +369,115 @@
             "**Lixo e pragas:** recolha o lixo com frequência, em recipientes com tampa, longe dos alimentos.",
             "**Falta de energia ou defeito na geladeira:** avalie os alimentos afetados e não venda o que não for seguro. Aparência, cheiro e sabor normais não garantem que o alimento está bom."
           ],
-          "pdf": { "href": "./assets/docs/oficio-500-2026-pbh.pdf", "rotulo": "Ver ofício completo (PDF)" }
+          "pdf": {
+            "href": "./assets/docs/oficio-500-2026-pbh.pdf",
+            "rotulo": "Ver ofício completo (PDF)"
+          }
         },
         {
           "id": "adornos",
           "titulo": "Adornos, unhas, maquiagem, cabelo e celular",
           "icone": "💍",
           "texto": "Anéis, pulseiras, esmaltes, maquiagem, cabelo solto e celular podem contaminar os alimentos. Cabelo sempre preso e protegido com touca.",
-          "imagem": { "src": "./assets/img/informativos/adornos.webp", "alt": "Infográfico Segurança alimentar começa em você: por que não usar adornos, esmaltes, maquiagem, cabelo solto e celular na manipulação de alimentos" }
+          "imagem": {
+            "src": "./assets/img/informativos/adornos.webp",
+            "alt": "Infográfico Segurança alimentar começa em você: por que não usar adornos, esmaltes, maquiagem, cabelo solto e celular na manipulação de alimentos"
+          }
         },
         {
           "id": "luvas",
           "titulo": "Luvas descartáveis",
           "icone": "🧤",
           "texto": "Luva não substitui a higiene das mãos. Use para alimentos prontos e troque ao mudar de tarefa, tocar em dinheiro, celular, lixo ou rosto, e a cada 2 horas de uso.",
-          "imagem": { "src": "./assets/img/informativos/luvas-descartaveis.webp", "alt": "Infográfico Luvas descartáveis: quando usar, como não usar, como colocar e retirar corretamente e quando trocar" }
+          "imagem": {
+            "src": "./assets/img/informativos/luvas-descartaveis.webp",
+            "alt": "Infográfico Luvas descartáveis: quando usar, como não usar, como colocar e retirar corretamente e quando trocar"
+          }
         },
         {
           "id": "epis",
           "titulo": "Uso correto de EPIs",
           "icone": "🦺",
           "texto": "Touca, máscara, avental, uniforme claro, calça e calçado fechado. Troque quando estiver sujo, molhado ou rasgado e depois de usar o banheiro.",
-          "imagem": { "src": "./assets/img/informativos/uso-correto-epis.webp", "alt": "Infográfico Uso correto de EPIs: touca, máscara, avental, calçado fechado, luvas, uniforme, calça e unhas, o que não fazer e quando trocar" }
+          "imagem": {
+            "src": "./assets/img/informativos/uso-correto-epis.webp",
+            "alt": "Infográfico Uso correto de EPIs: touca, máscara, avental, calçado fechado, luvas, uniforme, calça e unhas, o que não fazer e quando trocar"
+          }
         },
         {
           "id": "maos",
           "titulo": "Higiene das mãos",
           "icone": "🙌",
           "texto": "Molhe, aplique sabonete, esfregue por 20 segundos (palmas, dorso, entre os dedos e unhas), enxágue e seque com papel toalha descartável.",
-          "imagem": { "src": "./assets/img/informativos/higiene-das-maos.webp", "alt": "Infográfico Protocolo de higienização das mãos em 6 passos, quando higienizar e o que evitar" }
+          "imagem": {
+            "src": "./assets/img/informativos/higiene-das-maos.webp",
+            "alt": "Infográfico Protocolo de higienização das mãos em 6 passos, quando higienizar e o que evitar"
+          }
         },
         {
           "id": "temperatura",
           "titulo": "Controle de temperatura",
           "icone": "🌡️",
           "texto": "Quente acima de 65 °C: até 6 horas. Entre 10 °C e 60 °C: consumir em até 1 hora. Frio até 10 °C: até 4 horas. Entre 10 °C e 21 °C: até 2 horas.",
-          "imagem": { "src": "./assets/img/informativos/controle-de-temperatura.webp", "alt": "Infográfico Controle de temperatura na distribuição de alimentos quentes e frios, monitoramento e erros críticos" }
+          "imagem": {
+            "src": "./assets/img/informativos/controle-de-temperatura.webp",
+            "alt": "Infográfico Controle de temperatura na distribuição de alimentos quentes e frios, monitoramento e erros críticos"
+          },
+          "atencao": "Material geral de referência. No evento, mantenha os alimentos na temperatura adequada e não os deixe expostos à temperatura ambiente."
         },
         {
           "id": "validade-refrigeracao",
           "titulo": "Validade sob refrigeração (0 °C a 5 °C)",
           "icone": "❄️",
           "texto": "Pescados crus, carnes após preparo, hortifruti higienizado e polpas e sucos: até 3 dias. Laticínios e sobremesas com leite e cremes: até 5 dias.",
-          "imagem": { "src": "./assets/img/informativos/validade-refrigeracao.webp", "alt": "Infográfico Guia rápido de validade sob refrigeração por tipo de alimento" }
+          "imagem": {
+            "src": "./assets/img/informativos/validade-refrigeracao.webp",
+            "alt": "Infográfico Guia rápido de validade sob refrigeração por tipo de alimento"
+          },
+          "atencao": "Material geral de referência. No evento, siga a validade de 1 dia comunicada pela nutricionista em 04/12, respeitando prazos menores aplicáveis."
         },
         {
           "id": "etiquetas",
           "titulo": "Validade e etiquetas",
           "icone": "🏷️",
           "texto": "Etiquete fracionados, manipulados, embalagens abertas e preparações prontas com nome, data de manipulação, validade e responsável. Use o PEPS: primeiro que entra, primeiro que sai.",
-          "imagem": { "src": "./assets/img/informativos/validade-etiquetas.webp", "alt": "Infográfico Controle de validade e etiquetagem de alimentos: quando etiquetar, o que deve conter e prazos orientativos" }
+          "imagem": {
+            "src": "./assets/img/informativos/validade-etiquetas.webp",
+            "alt": "Infográfico Controle de validade e etiquetagem de alimentos: quando etiquetar, o que deve conter e prazos orientativos"
+          },
+          "atencao": "Material geral de referência. No evento, siga a validade de 1 dia comunicada pela nutricionista em 04/12, respeitando prazos menores aplicáveis."
         },
         {
           "id": "contaminacao-cruzada",
           "titulo": "Contaminação cruzada",
           "icone": "🔀",
           "texto": "Separe crus de prontos, use utensílios diferentes para cada tipo de alimento, higienize bancadas e lave as mãos entre um processo e outro.",
-          "imagem": { "src": "./assets/img/informativos/contaminacao-cruzada.webp", "alt": "Infográfico Prevenção de contaminação cruzada: certo e errado e principais fontes de contaminação" }
+          "imagem": {
+            "src": "./assets/img/informativos/contaminacao-cruzada.webp",
+            "alt": "Infográfico Prevenção de contaminação cruzada: certo e errado e principais fontes de contaminação"
+          }
         },
         {
           "id": "tabuas",
           "titulo": "Cores das tábuas de corte",
           "icone": "🔪",
           "texto": "Vermelha: carnes vermelhas. Amarela: aves. Azul: peixes. Verde: frutas, legumes e verduras. Branca: laticínios, pães e prontos. Marrom: cozidos e embutidos.",
-          "imagem": { "src": "./assets/img/informativos/tabuas-de-corte.webp", "alt": "Infográfico Padrão de cores para tábuas de corte e erros graves a evitar" }
+          "imagem": {
+            "src": "./assets/img/informativos/tabuas-de-corte.webp",
+            "alt": "Infográfico Padrão de cores para tábuas de corte e erros graves a evitar"
+          },
+          "atencao": "Material geral de referência. O pré-preparo e a higienização de ingredientes devem ocorrer fora da barraca, em área de produção adequada."
         },
         {
           "id": "hortalicas",
           "titulo": "Higiene de hortaliças e frutas",
           "icone": "🥬",
           "texto": "Retire partes estragadas, lave folha por folha em água corrente, deixe de molho em solução clorada (200 ppm) pelo tempo do rótulo, enxágue com água potável e deixe secar.",
-          "imagem": { "src": "./assets/img/informativos/higiene-das-hortalicas.webp", "alt": "Infográfico Higienização de hortifruti em 5 etapas" }
+          "imagem": {
+            "src": "./assets/img/informativos/higiene-das-hortalicas.webp",
+            "alt": "Infográfico Higienização de hortifruti em 5 etapas"
+          },
+          "atencao": "Material geral de referência. O pré-preparo e a higienização de ingredientes devem ocorrer fora da barraca, em área de produção adequada."
         },
         {
           "id": "cartilha",
@@ -244,7 +488,10 @@
             "Documentos que a Vigilância costuma pedir incluem o **Alvará de Autorização Sanitária** e o **Certificado de Curso de Manipulador de Alimentos**.",
             "Dúvidas sobre a Vigilância em BH: **156** ou pbh.gov.br/sac."
           ],
-          "pdf": { "href": "./assets/docs/cartilha-vigilancia-pbh.pdf", "rotulo": "Abrir a cartilha (PDF)" }
+          "pdf": {
+            "href": "./assets/docs/cartilha-vigilancia-pbh.pdf",
+            "rotulo": "Abrir a cartilha (PDF)"
+          }
         }
       ]
     }
