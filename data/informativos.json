@@ -97,33 +97,6 @@
       ]
     },
     {
-      "id": "programacao",
-      "titulo": "Programação do evento",
-      "icone": "🎄",
-      "intro": "Atrações divulgadas pela produção. Confira também os horários gerais na seção Avisos do evento.",
-      "itens": [
-        {
-          "id": "patrulha-canina-0512",
-          "titulo": "Sábado, 05/12 • 14h — Patrulha Canina com Mister Love",
-          "icone": "🎤",
-          "aberto": true,
-          "texto": "Atração infantil do Espaço ANNAKÁ — Gastronomia no Natal, Circuito Pampulha.",
-          "topicos": [
-            "**Data:** sábado, 5 de dezembro de 2026, às 14h.",
-            "**Local:** em frente à Igrejinha da Pampulha.",
-            "A produção pediu aos expositores que ajudem na divulgação da atração."
-          ]
-        },
-        {
-          "id": "agenda-natal",
-          "titulo": "Horários gerais e atrações recorrentes",
-          "icone": "🎅",
-          "horariosDoEvento": true,
-          "texto": "Música ao vivo nos fins de semana. Acompanhe novas atrações nos canais oficiais do Espaço ANNAKÁ (@espacoannaka)."
-        }
-      ]
-    },
-    {
       "id": "transito",
       "titulo": "Acesso e trânsito • 05 e 06/12",
       "icone": "🚧",

@@ -1,0 +1,28 @@
+/* Identidade natalina da área pública, sem alterar o suporte ou o mapa. */
+.natal-hero { isolation:isolate; border:1px solid rgba(244,196,83,.55); background:radial-gradient(ellipse at 86% 15%,rgba(244,196,83,.20),transparent 45%),linear-gradient(125deg,#45080d,#74141b 52%,#203c2c); --on-dark:#fff8ea; --on-dark-muted:#f7e3cd; --on-dark-gold:#fde68a; --ghost-bg:rgba(255,255,255,.10); --ghost-border:rgba(255,231,181,.45); --card-tint:rgba(0,0,0,.22); }
+.natal-hero::before { content:""; position:absolute; z-index:-1; inset:0 0 auto; height:9px; background:repeating-linear-gradient(115deg,#dba947 0 10px,#f6e2ac 10px 15px,#376b4c 15px 26px,#922530 26px 38px); opacity:.85; }
+.natal-hero .hero__title-main { color:#f9df90; background:linear-gradient(#fff5cf,#f4c453); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.natal-hero__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; margin-top:1rem; }
+.natal-hero__actions .btn { white-space:normal; text-align:center; }
+.natal-hero .hero-card { border:1px solid rgba(244,196,83,.28); }
+.natal-agenda { padding:clamp(1rem,3vw,2rem); border:1px solid #b88a40; border-radius:var(--r-xl); background:radial-gradient(ellipse at 90% 0%,#31543b,transparent 70%),#173323; color:#fff8ea; box-shadow:var(--shadow-lg); margin-bottom:var(--sp-4); }
+.natal-agenda__heading { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.natal-agenda__eyebrow { color:#f4c453; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; font-weight:800; margin-bottom:.4rem; }
+.natal-agenda h3 { font:800 clamp(1.65rem,4vw,2.7rem)/1.13 var(--font-serif); color:#f9df90; margin:0 0 .5rem; }
+.natal-agenda__heading p:not(.natal-agenda__eyebrow) { color:#e7e7d8; }
+.natal-agenda__free { background:#f5e3aa; color:#233d2b; border-radius:999px; padding:.4rem .8rem; font-weight:800; font-size:.8rem; }
+.natal-agenda__group { margin:1.4rem 0 .75rem; font-size:1rem; color:#fff8ea; }
+.natal-agenda__card { display:grid; grid-template-columns:76px minmax(0,1fr) auto; gap:1rem; align-items:center; background:#fff8ec; color:#2d0a0c; border:1px solid #e5c57c; border-radius:18px; padding:1rem; margin:.65rem 0; }
+.natal-agenda__date { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:98px; border-radius:12px; background:#71151c; color:#fff0c3; font-size:.72rem; font-weight:700; text-transform:uppercase; text-align:center; padding:.4rem .2rem; }
+.natal-agenda__date strong { font:800 2.25rem/1.2 var(--font-serif); color:#f8d97f; }
+.natal-agenda__body h4 { font:800 clamp(1.12rem,2.5vw,1.65rem)/1.22 var(--font-serif); margin:.3rem 0 .45rem; overflow-wrap:anywhere; }
+.natal-agenda__body p { font-size:.9rem; color:#57393b; }
+.natal-agenda__body .natal-agenda__meta { font-weight:800; color:#30603d; text-transform:uppercase; letter-spacing:.045em; font-size:.76rem; }
+.natal-agenda__body .natal-agenda__place { margin-top:.5rem; font-size:.8rem; }
+.natal-agenda__symbol { font-size:2rem; }
+.natal-agenda__note,.natal-agenda__empty { color:#e7e7d8; font-size:.88rem; margin-top:1rem; }
+.natal-agenda__note a { color:#ffe59b; text-decoration:underline; }
+.natal-agenda__past { margin-top:1rem; border-top:1px solid #b6aa72; padding-top:.8rem; }
+.natal-agenda__past summary { cursor:pointer; font-weight:700; color:#fff1bc; }
+@media(min-width:1240px) { .natal-hero__actions { justify-content:flex-start; } }
+@media(max-width:560px) { .natal-agenda__card { grid-template-columns:64px minmax(0,1fr); gap:.7rem; padding:.75rem; } .natal-agenda__symbol { display:none; } .natal-hero__actions .btn { flex:1 1 110px; font-size:.83rem; padding-inline:.5rem; } .natal-hero .hero__copy { padding-inline:.5rem; } .natal-hero .hero__pills { margin-inline:0; flex-wrap:wrap; } .natal-hero .hero__title-main { font-size:1.7rem; } .natal-hero .hero__title-sub { font-size:1.05rem; } }

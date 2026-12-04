@@ -31,7 +31,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="Espaço ANNAKÁ — Gastronomia no Natal | Circuito Pampulha" />
-  <meta property="og:description" content="Mapa das 28 barracas, cardápio com preços e horários. Em frente à Igrejinha da Pampulha • Entrada gratuita." />
+  <meta property="og:description" content="Programação natalina, mapa das barracas, cardápio com preços e horários. Em frente à Igrejinha da Pampulha • Entrada gratuita." />
   <meta property="og:url" content="https://coletivo-inspira.github.io/annaka/" />
   <meta property="og:image" content="https://coletivo-inspira.github.io/annaka/assets/img/og-annaka.png" />
 
@@ -51,6 +51,7 @@
   <link rel="stylesheet" href="./css/base.css" />
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/map.css" />
+  <link rel="stylesheet" href="./css/natal-publico.css" />
 
   <script type="module" src="./js/main.js"></script>
 </head>
@@ -62,7 +63,7 @@
        =================================================================== -->
   <header class="site-header glass-dark" id="site-header">
     <div class="container site-header__bar">
-      <a class="brand" href="#mapa" data-action="tab" data-tab="mapa" aria-label="Espaço ANNAKÁ — Gastronomia no Natal, Circuito Pampulha. Ir para o mapa">
+      <a class="brand" href="#evento" data-action="tab" data-tab="evento" aria-label="Espaço ANNAKÁ — Gastronomia no Natal, Circuito Pampulha. Ir para o evento">
         <span class="annaka-badge" aria-hidden="true">
           <span class="annaka-badge__top">Espaço</span>
           <span class="annaka-badge__main">ANNAKÁ</span>
@@ -77,10 +78,10 @@
       </a>
 
       <nav class="main-nav" aria-label="Seções">
+        <a class="main-nav__link" href="#evento" data-action="tab" data-tab="evento">✨ Evento e Programação</a>
         <a class="main-nav__link" href="#mapa" data-action="tab" data-tab="mapa">🗺️ Mapa Interativo</a>
         <a class="main-nav__link" href="#cardapio" data-action="tab" data-tab="cardapio">🍽️ Cardápio Geral</a>
         <a class="main-nav__link" href="#expositores" data-action="tab" data-tab="expositores">🏪 Expositores (<span data-bind="total-expositores">28</span>)</a>
-        <a class="main-nav__link" href="#evento" data-action="tab" data-tab="evento">✨ Evento &amp; Horários</a>
       </nav>
 
       <div class="header-actions">
@@ -114,17 +115,21 @@
        =================================================================== -->
   <section class="hero" id="hero-banner" aria-labelledby="hero-title">
     <div class="container">
-     <div class="hero__inner glass-dark">
+     <div class="hero__inner glass-dark natal-hero">
       <div class="hero__copy">
         <p class="hero__kicker"><span aria-hidden="true">✨</span> Entrada Gratuita<span class="hero__kicker-more"> • 30 de Novembro a 06 de Janeiro</span></p>
         <h1 class="hero__title" id="hero-title">
-          <span class="font-serif text-gold-gradient hero__title-main">Ho, ho, ho!</span>
-          <span class="font-serif hero__title-sub">O Natal chegou na Pampulha</span>
+          <span class="font-serif text-gold-gradient hero__title-main">Viva a magia do Natal!</span>
+          <span class="font-serif hero__title-sub">Gastronomia, encontros e encanto na Pampulha</span>
         </h1>
         <p class="hero__text">
           Explore o <strong>mapa interativo das barracas</strong> em frente à Igrejinha da Pampulha, confira o
           <strong>cardápio completo com preços</strong> de todos os expositores e aproveite a Árvore de 16m, a Casa do Papai Noel e música ao vivo!
         </p>
+        <div class="natal-hero__actions">
+          <a class="btn btn--gold" href="#evento" data-action="tab" data-tab="evento">🎄 Ver programação</a>
+          <a class="btn btn--ghost-light" href="#mapa" data-action="tab" data-tab="mapa">🗺️ Explorar mapa</a>
+        </div>
         <div class="hero__pills">
           <span class="gold-pill"><span aria-hidden="true">📍</span> Em frente à Igrejinha da Pampulha</span>
           <a class="btn btn--ghost-light hero__insta" href="https://www.instagram.com/espacoannaka/" target="_blank" rel="noopener noreferrer" data-bind-href="instagram" aria-label="Seguir @espacoannaka no Instagram">
@@ -511,6 +516,10 @@
        BARRA DE ABAS INFERIOR (celular/tablet) — navegação ao alcance do polegar
        =================================================================== -->
   <nav class="tabbar glass-dark" aria-label="Navegação principal">
+    <a class="tabbar__item" href="#evento" data-action="tab" data-tab="evento">
+      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg>
+      <span>Evento</span>
+    </a>
     <a class="tabbar__item" href="#mapa" data-action="tab" data-tab="mapa">
       <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z"/><path d="M9 4v13M15 6.5v13"/></svg>
       <span>Mapa</span>
@@ -522,10 +531,6 @@
     <a class="tabbar__item" href="#expositores" data-action="tab" data-tab="expositores">
       <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10 5 4h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0Z"/><path d="M10 20v-5h4v5"/></svg>
       <span>Barracas</span>
-    </a>
-    <a class="tabbar__item" href="#evento" data-action="tab" data-tab="evento">
-      <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7L12 3Z"/></svg>
-      <span>Evento</span>
     </a>
     <button type="button" class="tabbar__item" data-action="open-roteiro" aria-haspopup="dialog" aria-controls="roteiro-modal">
       <svg class="tabbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-9-9.4C2 7.3 4.2 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.8 1.1-1.7 2.7-2.8 4.7-2.8 3.1 0 5.3 2.8 4.3 6.1-1.5 4.8-9 9.4-9 9.4Z"/></svg>

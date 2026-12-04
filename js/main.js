@@ -114,7 +114,7 @@ function applyEditorChrome() {
    --------------------------------------------------------------------------- */
 function tabFromHash() {
   const hash = window.location.hash.replace('#', '');
-  return TABS.includes(hash) ? hash : 'mapa';
+  return TABS.includes(hash) ? hash : (new URLSearchParams(window.location.search).has('editor') ? 'mapa' : 'evento');
 }
 
 function setTab(tab, { force = false } = {}) {

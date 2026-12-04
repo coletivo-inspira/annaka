@@ -131,5 +131,17 @@
     "titulo": "Suporte ao Expositor",
     "whatsapp": "5531973603477",
     "whatsappRotulo": "+55 31 97360-3477"
-  }
+  },
+  "programacao": [
+    {
+      "id": "patrulha-canina-0512",
+      "data": "2026-12-05",
+      "horario": "14h",
+      "titulo": "Patrulha Canina com Mister Love",
+      "categoria": "Infantil",
+      "descricao": "Uma atração para as crianças e toda a família no Espaço ANNAKÁ.",
+      "local": "Em frente à Igrejinha da Pampulha",
+      "icone": "🎤"
+    }
+  ]
 }
