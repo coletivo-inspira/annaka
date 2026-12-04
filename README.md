@@ -21,7 +21,7 @@ Feita com **HTML5, CSS3 e JavaScript puro (ES Modules)**: sem frameworks e sem e
 | **Expositores** | Diretório dos 28 expositores com preço "a partir de", **Ver no Mapa** e **Cardápio**. |
 | **Evento & Horários** | Datas, horários, atrações, endereço, pagamento SpotPass, rota no Google Maps e Instagram (@espacoannaka). |
 | **Meu Roteiro ❤️** | O visitante favorita pratos e bebidas. A lista fica salva no navegador (localStorage), com total estimado, atalho para o mapa e **Copiar Roteiro (WhatsApp)**. |
-| **Suporte ao Expositor** (`suporte.html`) | Página separada, só para expositores (link discreto no rodapé, `noindex`). O expositor escolhe a barraca e a solicitação (Máquina e pagamentos — estorno/cancelamento, máquina com erro ou bateria —, Fechamento de caixa, Bobina, Alteração de cardápio, Outros com texto livre ou Solicitação de equipamento — Totem, Máquina ou Pirulito de caixa, com aviso de autorização prévia para Totem e Máquina) e o botão abre o WhatsApp do suporte (`api.whatsapp.com/send`, que preserva os emojis; o `wa.me` os troca por "�") com a mensagem pronta, em tópicos com ícones. Cada solicitação tem **prioridade fixa de P1 (crítica) a P5 (programada)**, mostrada nos cartões e no início da mensagem; a escala está em `docs/COMO_ATUALIZAR_MAPA.md`. Número em `data/evento.json` → `suporte.whatsapp`; `?barraca=07` pré-seleciona a barraca. A opção **Não estou na lista** permite escrever o nome da barraca, e a mensagem chega marcada para cadastro. |
+| **Suporte ao Expositor** (`suporte.html`) | Página separada, só para expositores (link discreto no rodapé, `noindex`). O expositor escolhe a barraca e a solicitação (Máquina e pagamentos — estorno/cancelamento, máquina com erro ou bateria —, Fechamento de caixa, Bobina, Alteração de cardápio, Outros com texto livre ou Solicitação de equipamento — Totem, Máquina ou Pirulito de caixa, com aviso de autorização prévia para Totem e Máquina) e o botão abre o WhatsApp do suporte (`api.whatsapp.com/send`, que preserva os emojis; o `wa.me` os troca por "�") com a mensagem pronta, em tópicos com ícones. Cada solicitação tem **prioridade fixa de P1 (crítica) a P5 (programada)**, mostrada nos cartões e no início da mensagem; a escala está em `docs/COMO_ATUALIZAR_MAPA.md`. Número em `data/evento.json` → `suporte.whatsapp`; `?barraca=07` pré-seleciona a barraca. A opção **Não estou na lista** permite escrever o nome da barraca, e a mensagem chega marcada para cadastro. A aba **Informativos** (`suporte.html#informativos`) traz os avisos do evento (horários e fechamento de caixa por volta das 21h30), guias "resolva sozinho" da maquininha com botão que já marca a solicitação no formulário, e as orientações da Vigilância Sanitária (ofício PBH 500/2026, cartilha e infográficos), tudo em `data/informativos.json`. |
 | **Modo Editor** | Arrastar barracas; editar nome, subtítulo, categoria, zona, X/Y, largura, altura e rotação; **trocar de lugar** com outra barraca; adicionar, editar e remover itens; **Baixar `expositores.json`**, Copiar/Importar JSON e Restaurar Padrão. |
 
 Acessibilidade: HTML semântico, rótulos ARIA, navegação por teclado (inclusive nas barracas do mapa), foco preso em gaveta e modais (`Esc` fecha), `prefers-reduced-motion` e layout mobile-first (pensado para quem chega pelo QR Code). Não há `alert()`/`confirm()` nativos: o site usa modais próprios e toasts.
@@ -35,7 +35,8 @@ Acessibilidade: HTML semântico, rótulos ARIA, navegação por teclado (inclusi
 ├── .github/workflows/deploy.yml   # CI/CD: valida dados e publica no GitHub Pages
 ├── assets/
 │   ├── icons/                     # favicon + ícones SVG das 6 categorias
-│   └── img/                       # imagem de compartilhamento (Open Graph) e futuras logos oficiais
+│   ├── img/                       # imagem de compartilhamento (Open Graph), logos e infográficos (img/informativos/)
+│   └── docs/                      # PDFs dos informativos (ofício e cartilha da Vigilância Sanitária)
 ├── css/
 │   ├── tokens.css                 # Variáveis (:root): cores, fontes, sombras, espaçamentos
 │   ├── base.css                   # Reset, tipografia, utilitários, botões e formulários
@@ -45,10 +46,12 @@ Acessibilidade: HTML semântico, rótulos ARIA, navegação por teclado (inclusi
 ├── data/
 │   ├── evento.json                # Metadados, horários, atrações, pagamento e créditos do rodapé
 │   ├── categorias.json            # 6 categorias: cores, ícone (arquivo) e glyph vetorial do mapa
-│   └── expositores.json           # 28 barracas: posição, zona, categoria e cardápio
+│   ├── expositores.json           # 28 barracas: posição, zona, categoria e cardápio
+│   └── informativos.json          # Aba Informativos do suporte: avisos, maquininha e Vigilância Sanitária
 ├── js/
 │   ├── main.js                    # Entrada: carrega os JSONs e conecta tudo
 │   ├── suporte.js                 # Entrada da Tela de Suporte: formulário + mensagem para o WhatsApp
+│   ├── informativos.js            # Aba Informativos da Tela de Suporte (abas, guias e infográficos)
 │   ├── theme.js                   # Tema claro/escuro (compartilhado pelas duas páginas)
 │   ├── state.js                   # Estado global + localStorage (roteiro, rascunho do editor, hero)
 │   ├── utils.js                   # BRL, escape XSS, busca sem acentos, toast, diálogos, download

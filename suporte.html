@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Suporte ao Expositor — Espaço ANNAKÁ</title>
-  <meta name="description" content="Área do expositor do Espaço ANNAKÁ: peça bobina, bateria, alteração de cardápio ou ajuda com a máquina direto pelo WhatsApp do suporte técnico." />
+  <meta name="description" content="Área do expositor do Espaço ANNAKÁ: peça bobina, bateria, alteração de cardápio ou ajuda com a máquina direto pelo WhatsApp do suporte técnico, e veja os informativos do evento, da maquininha e da Vigilância Sanitária." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#3C0408" />
   <meta name="color-scheme" content="dark light" />
@@ -73,88 +73,102 @@
     <section class="support-intro" aria-labelledby="support-title">
       <p class="hero__kicker"><span aria-hidden="true">🛠️</span> Suporte técnico das maquininhas</p>
       <h1 class="support-intro__title font-serif text-gold-gradient" id="support-title">Suporte ao Expositor</h1>
-      <p class="support-intro__text">
-        Escolha sua barraca e o que você precisa. Ao enviar, o WhatsApp abre com a mensagem pronta para o suporte. É só tocar em <strong>Enviar</strong> na conversa.
-      </p>
       <button type="button" class="btn btn--ghost-light support-install" id="btn-install-app" hidden><span aria-hidden="true">📲</span> Instalar na tela de início</button>
     </section>
 
-    <div class="app-status" id="app-status" role="status">Carregando barracas…</div>
+    <div class="support-tabs glass-dark" id="support-tabs" role="tablist" aria-label="Seções da área do expositor">
+      <button type="button" class="support-tab" role="tab" id="tab-suporte" aria-controls="painel-suporte" aria-selected="true"><span aria-hidden="true">🛠️</span> Chamar suporte</button>
+      <button type="button" class="support-tab" role="tab" id="tab-informativos" aria-controls="painel-informativos" aria-selected="false" tabindex="-1"><span aria-hidden="true">📚</span> Informativos</button>
+    </div>
 
-    <form class="support-form" id="support-form" novalidate hidden>
-      <section class="support-step glass" aria-labelledby="support-step-stand">
-        <h2 class="support-step__title" id="support-step-stand"><span class="support-step__num" aria-hidden="true">1</span> Sua barraca</h2>
-        <label class="sr-only" for="support-stand">Selecione sua barraca</label>
-        <select class="select support-select" id="support-stand" name="barraca" required>
-          <option value="">Selecione a barraca…</option>
-        </select>
-        <p class="support-hint">Sua barraca não aparece? Escolha <strong>Não estou na lista</strong>, no fim da lista.</p>
-        <div class="support-unlisted" id="support-unlisted" hidden>
-          <p class="support-unlisted__note">Sem problema! Escreva os dados da sua barraca. O suporte vai te encontrar e cadastrar você na lista.</p>
-          <label class="field">
-            <span class="field__label">Nome da barraca / expositor <span class="support-optional">(obrigatório)</span></span>
-            <input class="input" id="support-unlisted-name" type="text" maxlength="80" autocomplete="organization" placeholder="Ex.: Pastelaria da Maria" />
-          </label>
-          <label class="field">
-            <span class="field__label">Número do stand <span class="support-optional">(se souber)</span></span>
-            <input class="input" id="support-unlisted-code" type="text" inputmode="numeric" maxlength="6" placeholder="Ex.: 29" />
-          </label>
+    <div class="support-panel" id="painel-suporte" role="tabpanel" aria-labelledby="tab-suporte">
+      <p class="support-intro__text support-panel__intro">
+        Escolha sua barraca e o que você precisa. Ao enviar, o WhatsApp abre com a mensagem pronta para o suporte. É só tocar em <strong>Enviar</strong> na conversa.
+        <br><a class="support-panel__link" href="#informativos">Antes, veja se dá para resolver sozinho nos <strong>Informativos</strong>.</a>
+      </p>
+
+      <div class="app-status" id="app-status" role="status">Carregando barracas…</div>
+
+      <form class="support-form" id="support-form" novalidate hidden>
+        <section class="support-step glass" aria-labelledby="support-step-stand">
+          <h2 class="support-step__title" id="support-step-stand"><span class="support-step__num" aria-hidden="true">1</span> Sua barraca</h2>
+          <label class="sr-only" for="support-stand">Selecione sua barraca</label>
+          <select class="select support-select" id="support-stand" name="barraca" required>
+            <option value="">Selecione a barraca…</option>
+          </select>
+          <p class="support-hint">Sua barraca não aparece? Escolha <strong>Não estou na lista</strong>, no fim da lista.</p>
+          <div class="support-unlisted" id="support-unlisted" hidden>
+            <p class="support-unlisted__note">Sem problema! Escreva os dados da sua barraca. O suporte vai te encontrar e cadastrar você na lista.</p>
+            <label class="field">
+              <span class="field__label">Nome da barraca / expositor <span class="support-optional">(obrigatório)</span></span>
+              <input class="input" id="support-unlisted-name" type="text" maxlength="80" autocomplete="organization" placeholder="Ex.: Pastelaria da Maria" />
+            </label>
+            <label class="field">
+              <span class="field__label">Número do stand <span class="support-optional">(se souber)</span></span>
+              <input class="input" id="support-unlisted-code" type="text" inputmode="numeric" maxlength="6" placeholder="Ex.: 29" />
+            </label>
+          </div>
+        </section>
+
+        <fieldset class="support-step glass">
+          <legend class="support-step__title"><span class="support-step__num" aria-hidden="true">2</span> Do que você precisa?</legend>
+          <div class="support-types" id="support-types"></div>
+          <div class="support-options" id="support-options" role="group" aria-labelledby="support-options-title" hidden>
+            <p class="support-options__title" id="support-options-title"></p>
+            <div class="support-types" id="support-options-list"></div>
+            <p class="support-auth" id="support-options-auth" role="note" hidden>
+              <strong><span aria-hidden="true">⚠️</span> Sujeito a autorização prévia da produção do evento.</strong>
+              O suporte vai confirmar com a produção antes de levar.
+            </p>
+          </div>
+          <p class="support-priority" id="support-priority" role="status" hidden></p>
+          <details class="support-legend">
+            <summary class="support-legend__summary">Como funciona a prioridade</summary>
+            <p class="support-legend__intro">Cada solicitação tem uma prioridade fixa. O suporte atende primeiro as de P1 e por último as de P5.</p>
+            <ul class="support-legend__list" id="support-legend-list"></ul>
+          </details>
+          <div class="support-help" id="support-menu-help" hidden>
+            <p class="support-help__title">📋 Depois que o suporte avisar que o cardápio foi atualizado:</p>
+            <ol class="support-help__steps">
+              <li>Abra o menu lateral da máquina.</li>
+              <li>Role até o fim e toque em <strong>Atualizar cardápio</strong>.</li>
+              <li>Aguarde cerca de 1 minuto para concluir.</li>
+            </ol>
+            <p class="support-help__note">O WhatsApp não anexa arquivos automaticamente: depois de enviar a mensagem, mande a foto do cardápio na mesma conversa.</p>
+          </div>
+        </fieldset>
+
+        <section class="support-step glass" aria-labelledby="support-step-details">
+          <h2 class="support-step__title" id="support-step-details">
+            <span class="support-step__num" aria-hidden="true">3</span>
+            <label for="support-details" id="support-details-label">Detalhes <span class="support-optional">(opcional)</span></label>
+          </h2>
+          <textarea class="textarea support-details" id="support-details" name="detalhes" rows="3" maxlength="500"
+            aria-describedby="support-details-hint" placeholder="Se possível, descreva brevemente o que aconteceu."></textarea>
+          <p class="support-hint" id="support-details-hint">Se possível, descreva brevemente o que aconteceu.</p>
+        </section>
+
+        <section class="support-step glass" aria-labelledby="support-preview-title">
+          <h2 class="support-step__title" id="support-preview-title"><span aria-hidden="true">💬</span> Prévia da mensagem</h2>
+          <pre class="support-preview" id="support-preview" aria-live="polite"></pre>
+        </section>
+
+        <p class="form-error support-error" id="support-error" role="alert" hidden></p>
+
+        <div class="support-send glass-dark">
+          <a class="btn btn--gold btn--lg btn--block support-send__btn" id="support-send" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+            <svg class="support-send__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.8 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></svg>
+            Enviar pelo WhatsApp
+          </a>
+          <p class="support-send__note">Vai para o suporte técnico: <strong id="support-phone">+55 31 97360-3477</strong></p>
         </div>
-      </section>
+      </form>
+    </div>
 
-      <fieldset class="support-step glass">
-        <legend class="support-step__title"><span class="support-step__num" aria-hidden="true">2</span> Do que você precisa?</legend>
-        <div class="support-types" id="support-types"></div>
-        <div class="support-options" id="support-options" role="group" aria-labelledby="support-options-title" hidden>
-          <p class="support-options__title" id="support-options-title"></p>
-          <div class="support-types" id="support-options-list"></div>
-          <p class="support-auth" id="support-options-auth" role="note" hidden>
-            <strong><span aria-hidden="true">⚠️</span> Sujeito a autorização prévia da produção do evento.</strong>
-            O suporte vai confirmar com a produção antes de levar.
-          </p>
-        </div>
-        <p class="support-priority" id="support-priority" role="status" hidden></p>
-        <details class="support-legend">
-          <summary class="support-legend__summary">Como funciona a prioridade</summary>
-          <p class="support-legend__intro">Cada solicitação tem uma prioridade fixa. O suporte atende primeiro as de P1 e por último as de P5.</p>
-          <ul class="support-legend__list" id="support-legend-list"></ul>
-        </details>
-        <div class="support-help" id="support-menu-help" hidden>
-          <p class="support-help__title">📋 Depois que o suporte avisar que o cardápio foi atualizado:</p>
-          <ol class="support-help__steps">
-            <li>Abra o menu lateral da máquina.</li>
-            <li>Role até o fim e toque em <strong>Atualizar cardápio</strong>.</li>
-            <li>Aguarde cerca de 1 minuto para concluir.</li>
-          </ol>
-          <p class="support-help__note">O WhatsApp não anexa arquivos automaticamente: depois de enviar a mensagem, mande a foto do cardápio na mesma conversa.</p>
-        </div>
-      </fieldset>
-
-      <section class="support-step glass" aria-labelledby="support-step-details">
-        <h2 class="support-step__title" id="support-step-details">
-          <span class="support-step__num" aria-hidden="true">3</span>
-          <label for="support-details" id="support-details-label">Detalhes <span class="support-optional">(opcional)</span></label>
-        </h2>
-        <textarea class="textarea support-details" id="support-details" name="detalhes" rows="3" maxlength="500"
-          aria-describedby="support-details-hint" placeholder="Se possível, descreva brevemente o que aconteceu."></textarea>
-        <p class="support-hint" id="support-details-hint">Se possível, descreva brevemente o que aconteceu.</p>
-      </section>
-
-      <section class="support-step glass" aria-labelledby="support-preview-title">
-        <h2 class="support-step__title" id="support-preview-title"><span aria-hidden="true">💬</span> Prévia da mensagem</h2>
-        <pre class="support-preview" id="support-preview" aria-live="polite"></pre>
-      </section>
-
-      <p class="form-error support-error" id="support-error" role="alert" hidden></p>
-
-      <div class="support-send glass-dark">
-        <a class="btn btn--gold btn--lg btn--block support-send__btn" id="support-send" href="https://api.whatsapp.com/send" target="_blank" rel="noopener noreferrer" aria-disabled="true">
-          <svg class="support-send__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.8 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.2-.2-.5-.3Z"/></svg>
-          Enviar pelo WhatsApp
-        </a>
-        <p class="support-send__note">Vai para o suporte técnico: <strong id="support-phone">+55 31 97360-3477</strong></p>
-      </div>
-    </form>
+    <div class="support-panel info" id="painel-informativos" role="tabpanel" aria-labelledby="tab-informativos" hidden>
+      <div class="app-status" id="informativos-status" role="status">Carregando informativos…</div>
+      <div id="informativos-conteudo"></div>
+    </div>
 
     <details class="support-share glass" id="support-share">
       <summary class="support-share__toggle">

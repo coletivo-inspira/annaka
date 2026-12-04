@@ -124,3 +124,26 @@ Para mudar a prioridade de um item, edite o campo `prioridade` dele em `CATALOGO
 - **QR Code da tela:** no fim da página há o botão **QR Code e link do suporte** (recolhido por padrão). Ao tocar, aparece o QR Code de `https://annaka.inspira.dev.br/suporte.html`, o link e os botões **Copiar link** e **Compartilhar** (compartilhamento do celular ou WhatsApp). O QR fica em `assets/img/qrcode-suporte.svg`; se o endereço mudar, gere um novo QR com o mesmo nome e atualize o link em `suporte.html`.
 - **QR Code por barraca:** acrescente `?barraca=07` ao endereço (`.../suporte?barraca=07`) para a barraca já vir selecionada. A última barraca escolhida também fica salva no celular do expositor.
 - **Alteração de cardápio:** o WhatsApp não anexa arquivos pelo link, então a tela lembra o expositor de mandar a foto do cardápio na conversa logo depois. Quando terminar de atualizar, avise para ele tocar em **Atualizar cardápio** na máquina (menu lateral → fim da lista; leva cerca de 1 minuto).
+
+### Aba Informativos
+
+A tela de suporte tem duas abas: **Chamar suporte** (o formulário) e **Informativos**. Para abrir direto nos informativos, use `https://annaka.inspira.dev.br/suporte.html#informativos`. Para abrir já num assunto, use `#info-` seguido do `id` dele (ex.: `suporte.html#info-bobina`, `suporte.html#info-fechamento`).
+
+Todo o conteúdo fica em `data/informativos.json`, dividido em `secoes` (Avisos do evento, Maquininha, Vigilância Sanitária). Cada item de `itens` aceita:
+
+| Campo | Para quê |
+| --- | --- |
+| `id` | Identificador único, minúsculo e sem acento (ex.: `troca-de-bobina`). Também é o link `#info-<id>`. |
+| `titulo`, `icone` | Título e emoji do item. |
+| `texto` | Parágrafo de abertura. `**assim**` vira negrito. |
+| `topicos` / `passos` | Lista com marcadores / lista numerada (passo a passo). |
+| `atencao` | Caixa amarela de aviso. |
+| `aberto: true` | O item já aparece aberto. |
+| `horariosDoEvento: true` | Mostra os horários de `data/evento.json`. |
+| `imagem` | `{ "src": "./assets/img/informativos/arquivo.webp", "alt": "descrição" }`. Toque na imagem abre em tamanho grande. |
+| `pdf` | `{ "href": "./assets/docs/arquivo.pdf", "rotulo": "Texto do botão" }`. |
+| `chamarSuporte` | Botão que volta ao formulário com a solicitação marcada: `{ "tipo": "maquina", "opcao": "falha", "rotulo": "Não resolveu? Chamar suporte" }`. Tipos: `maquina` (opções `estorno`, `falha`, `bateria`), `fechamento`, `bobina`, `cardapio`, `outros`, `equipamento`. |
+
+- **Horário do fechamento de caixa:** item `fechamento`, na seção `evento`.
+- **Infográficos novos:** salve como WebP com até 1000 px de largura (cerca de 150 KB) em `assets/img/informativos/`. Evite subir PDFs de imagem de vários MB: converta para WebP.
+- O deploy confere se todo arquivo citado em `imagem` e `pdf` existe e se os `id` são únicos. Se algo estiver errado, o site antigo continua no ar.

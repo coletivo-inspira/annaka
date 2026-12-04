@@ -34,7 +34,7 @@ jobs:
 
       - name: Verificar arquivos obrigatórios
         run: |
-          for f in index.html suporte.html .nojekyll manifest.webmanifest sw.js data/evento.json data/categorias.json data/expositores.json js/main.js js/suporte.js js/install-app.js; do
+          for f in index.html suporte.html .nojekyll manifest.webmanifest sw.js data/evento.json data/categorias.json data/expositores.json data/informativos.json js/main.js js/suporte.js js/install-app.js js/informativos.js; do
             test -f "$f" || { echo "::error file=$f::Arquivo obrigatório ausente: $f"; exit 1; }
             echo "OK: $f"
           done
@@ -96,6 +96,30 @@ jobs:
               if (A.x0 < B.x1 && B.x0 < A.x1 && A.y0 < B.y1 && B.y0 < A.y1) warn(file, `Barracas ${list[a].code} e ${list[b].code} se sobrepõem no mapa.`);
             }
             console.log(`Expositores: ${list.length} barracas, ${items} itens de cardápio.`);
+
+            // Informativos da tela de suporte: ids únicos, títulos, arquivos e atalhos para o formulário.
+            const infoFile = "data/informativos.json";
+            const secoes = data[infoFile].secoes;
+            if (!Array.isArray(secoes) || !secoes.length) fail(infoFile, "\"secoes\" precisa ser uma lista não vazia.");
+            const tiposSuporte = new Set(["maquina", "fechamento", "bobina", "cardapio", "outros", "equipamento"]);
+            const infoIds = new Set();
+            let infoItens = 0;
+            for (const s of secoes || []) {
+              if (!s.id || !s.titulo) fail(infoFile, `Seção sem "id" ou "titulo": ${JSON.stringify(s).slice(0, 60)}`);
+              for (const item of s.itens || []) {
+                infoItens++;
+                const tag = `Informativo "${item.id}" (${s.id})`;
+                if (!item.id || !/^[a-z0-9-]+$/.test(item.id)) fail(infoFile, `${tag}: "id" precisa ser minúsculo, sem acento nem espaço (ex.: troca-de-bobina).`);
+                if (infoIds.has(item.id)) fail(infoFile, `${tag}: id repetido.`);
+                infoIds.add(item.id);
+                if (!item.titulo) fail(infoFile, `${tag}: "titulo" ausente.`);
+                for (const ref of [item.imagem?.src, item.pdf?.href].filter(Boolean)) {
+                  if (!fs.existsSync(ref)) fail(infoFile, `${tag}: arquivo não encontrado: ${ref}`);
+                }
+                if (item.chamarSuporte && !tiposSuporte.has(item.chamarSuporte.tipo)) fail(infoFile, `${tag}: "chamarSuporte.tipo" desconhecido "${item.chamarSuporte.tipo}".`);
+              }
+            }
+            console.log(`Informativos: ${(secoes || []).length} seções, ${infoItens} itens.`);
             if (failed) process.exit(1);
           '
 

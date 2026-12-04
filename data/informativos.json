@@ -1,0 +1,252 @@
+{
+  "versao": 1,
+  "atualizadoEm": "2026-12-04",
+  "secoes": [
+    {
+      "id": "evento",
+      "titulo": "Avisos do evento",
+      "icone": "📢",
+      "intro": "Horários, fechamento de caixa e combinados da produção com os expositores.",
+      "itens": [
+        {
+          "id": "fechamento",
+          "titulo": "Fechamento de caixa por volta das 21h30",
+          "icone": "🔒",
+          "aberto": true,
+          "texto": "Por volta das **21h30** o suporte começa a fazer o fechamento dos caixas, passando de barraca em barraca. O caixa já fica fechado e pronto para o próximo dia.",
+          "topicos": [
+            "Não precisa chamar: o suporte passa no seu stand.",
+            "Deixe a máquina ligada, com bateria e à mão quando o suporte chegar.",
+            "Vai encerrar **antes das 21h30**? Peça o fechamento pela aba **Chamar suporte** e informe o horário."
+          ],
+          "chamarSuporte": { "tipo": "fechamento", "rotulo": "Vou encerrar mais cedo" }
+        },
+        {
+          "id": "horarios",
+          "titulo": "Horários do evento",
+          "icone": "🕔",
+          "horariosDoEvento": true,
+          "texto": "Mantenha a barraca aberta e funcionando em todo o horário do evento."
+        },
+        {
+          "id": "combinados",
+          "titulo": "Combinados da produção",
+          "icone": "🤝",
+          "topicos": [
+            "Com o evento aberto, **nenhum carro entra** na área do evento.",
+            "Cada expositor precisa **proteger o chão** da sua barraca.",
+            "A **saia da barraca** é obrigatória (3 m x 0,90 m, cobrindo os dois lados de atendimento).",
+            "**Gelo:** a liberação é somente com a **Bruna** (produção).",
+            "O evento tem **câmara fria** disponível para os expositores.",
+            "Energia, estrutura, gelo e documentação são com a **produção**. O suporte deste site cuida das **maquininhas** (pagamentos, bobina, bateria, cardápio e fechamento)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maquininha",
+      "titulo": "Maquininha: resolva sozinho",
+      "icone": "💳",
+      "intro": "Antes de chamar o suporte, tente estes passos. Muitos problemas se resolvem em menos de 1 minuto. Se não resolver, toque em Chamar suporte no fim do guia.",
+      "itens": [
+        {
+          "id": "sem-comunicacao",
+          "titulo": "Sem comunicação / pagamento não passa",
+          "icone": "📶",
+          "passos": [
+            "Olhe o topo da tela: precisa aparecer o sinal de **4G** ou de **Wi-Fi**.",
+            "Afaste a máquina de freezers, geladeiras, chapas e superfícies de metal. Tente mais perto da frente da barraca.",
+            "Deslize o dedo do topo da tela para baixo, ative o **Modo avião**, espere 10 segundos e desative.",
+            "Ainda não passou? **Reinicie a máquina**: segure o botão de ligar e toque em **Reiniciar**.",
+            "Abra o aplicativo de vendas de novo e tente a venda."
+          ],
+          "atencao": "Não passe o cartão de novo sem ter certeza de que a primeira tentativa foi recusada. Isso evita cobrança em dobro.",
+          "chamarSuporte": { "tipo": "maquina", "opcao": "falha", "rotulo": "Não resolveu? Chamar suporte" }
+        },
+        {
+          "id": "venda-duvida",
+          "titulo": "Venda não aprovada ou em dúvida",
+          "icone": "🧾",
+          "passos": [
+            "Só entregue o pedido com **Aprovado** na tela da máquina ou com o comprovante impresso.",
+            "**Pix:** espere a máquina confirmar o pagamento. O comprovante no celular do cliente não basta.",
+            "Deu erro no meio da venda? Confira se ela aparece nas vendas da máquina **antes** de cobrar de novo.",
+            "Cobrou o valor errado ou duas vezes? Não tente desfazer sozinho: peça o **estorno** ao suporte."
+          ],
+          "chamarSuporte": { "tipo": "maquina", "opcao": "estorno", "rotulo": "Preciso de estorno / cancelamento" }
+        },
+        {
+          "id": "travou",
+          "titulo": "Máquina travou ou tela congelada",
+          "icone": "🛠️",
+          "passos": [
+            "Segure o **botão de ligar** por cerca de **10 segundos**, até a máquina desligar.",
+            "Espere alguns segundos e ligue de novo.",
+            "Abra o aplicativo de vendas e confira se a última venda foi concluída antes de continuar."
+          ],
+          "chamarSuporte": { "tipo": "maquina", "opcao": "falha", "rotulo": "Não resolveu? Chamar suporte" }
+        },
+        {
+          "id": "bateria",
+          "titulo": "Bateria",
+          "icone": "🔋",
+          "passos": [
+            "Confira o nível da bateria no topo da tela.",
+            "Aproveite os momentos de pouco movimento para deixar a máquina no carregador.",
+            "Abaixo de **20%**, peça uma bateria ao suporte. Não deixe a máquina desligar no meio de uma venda."
+          ],
+          "chamarSuporte": { "tipo": "maquina", "opcao": "bateria", "rotulo": "Pedir bateria" }
+        },
+        {
+          "id": "bobina",
+          "titulo": "Bobina (papel) acabando ou trocar a bobina",
+          "icone": "🧻",
+          "passos": [
+            "Abra a tampa da impressora da máquina.",
+            "Tire o tubo vazio e coloque o rolo novo no mesmo sentido do anterior, com o lado mais liso (o que imprime) virado para fora.",
+            "Puxe um pedaço do papel para fora e feche a tampa até ouvir o clique.",
+            "Tenha sempre **uma bobina reserva** na barraca e peça mais antes de acabar."
+          ],
+          "atencao": "Impressão fraca, falhada ou uma faixa colorida no papel indicam que a bobina está no fim.",
+          "chamarSuporte": { "tipo": "bobina", "rotulo": "Pedir bobina" }
+        },
+        {
+          "id": "cardapio",
+          "titulo": "Cardápio desatualizado na máquina",
+          "icone": "📋",
+          "passos": [
+            "Abra o **menu lateral** da máquina.",
+            "Role até o fim e toque em **Atualizar cardápio**.",
+            "Aguarde cerca de **1 minuto** para concluir."
+          ],
+          "atencao": "Precisa mudar itens ou preços? Peça a alteração ao suporte e mande a foto do cardápio na mesma conversa do WhatsApp.",
+          "chamarSuporte": { "tipo": "cardapio", "rotulo": "Pedir alteração de cardápio" }
+        }
+      ]
+    },
+    {
+      "id": "vigilancia",
+      "titulo": "Vigilância Sanitária",
+      "icone": "🧼",
+      "intro": "A Vigilância Sanitária esteve no evento e pediu ajustes. Siga estas orientações na sua barraca para evitar problemas.",
+      "itens": [
+        {
+          "id": "checklist",
+          "titulo": "Checklist rápido da barraca",
+          "icone": "✅",
+          "aberto": true,
+          "topicos": [
+            "Cabelo preso e protegido com **touca**. Avental ou uniforme limpo e **calçado fechado**.",
+            "**Sem adornos:** anéis, alianças, pulseiras, relógios e brincos. Unhas **curtas, limpas e sem esmalte**. Sem maquiagem.",
+            "Lave as mãos ao chegar, depois do banheiro, do lixo, de alimentos crus e de **dinheiro**.",
+            "Quem **recebe pagamento** não manipula alimento pronto.",
+            "Alimento quente **acima de 60 °C**. Alimento frio **abaixo de 5 °C**.",
+            "Alimentos **tampados, protegidos e etiquetados** (nome, data de manipulação, validade e responsável).",
+            "Crus separados dos prontos: tábuas e utensílios diferentes para cada tipo de alimento.",
+            "Gelo e água **potáveis**. Gelo manipulado com utensílio limpo.",
+            "Lixeira **com tampa e saco**. Óleo de fritura nunca no ralo.",
+            "Celular, cigarro e comida longe da área de preparo."
+          ]
+        },
+        {
+          "id": "oficio-500",
+          "titulo": "Ofício PBH nº 500/2026: calor intenso",
+          "icone": "🌡️",
+          "texto": "Nota orientativa da Vigilância Sanitária de Belo Horizonte (03/11/2026) sobre cuidados com os alimentos nos períodos de calor intenso.",
+          "topicos": [
+            "**Recebimento:** confira embalagem, validade e temperatura. Guarde refrigerados e congelados imediatamente.",
+            "**Tempo e temperatura:** quente acima de 60 °C, refrigerado abaixo de 5 °C. Monitore geladeiras, freezers e estufas.",
+            "**Equipamentos:** limpos e funcionando. Abra as portas o mínimo possível e não sobrecarregue.",
+            "**Manipulação:** não descongele em temperatura ambiente. Separe crus de prontos. Mãos e bancadas higienizadas.",
+            "**Exposição:** alimentos protegidos de poeira, insetos e do contato dos clientes. Nada perecível no sol.",
+            "**Água e gelo:** sempre potáveis, com utensílios exclusivos e limpos.",
+            "**Lixo e pragas:** recolha o lixo com frequência, em recipientes com tampa, longe dos alimentos.",
+            "**Falta de energia ou defeito na geladeira:** avalie os alimentos afetados e não venda o que não for seguro. Aparência, cheiro e sabor normais não garantem que o alimento está bom."
+          ],
+          "pdf": { "href": "./assets/docs/oficio-500-2026-pbh.pdf", "rotulo": "Ver ofício completo (PDF)" }
+        },
+        {
+          "id": "adornos",
+          "titulo": "Adornos, unhas, maquiagem, cabelo e celular",
+          "icone": "💍",
+          "texto": "Anéis, pulseiras, esmaltes, maquiagem, cabelo solto e celular podem contaminar os alimentos. Cabelo sempre preso e protegido com touca.",
+          "imagem": { "src": "./assets/img/informativos/adornos.webp", "alt": "Infográfico Segurança alimentar começa em você: por que não usar adornos, esmaltes, maquiagem, cabelo solto e celular na manipulação de alimentos" }
+        },
+        {
+          "id": "luvas",
+          "titulo": "Luvas descartáveis",
+          "icone": "🧤",
+          "texto": "Luva não substitui a higiene das mãos. Use para alimentos prontos e troque ao mudar de tarefa, tocar em dinheiro, celular, lixo ou rosto, e a cada 2 horas de uso.",
+          "imagem": { "src": "./assets/img/informativos/luvas-descartaveis.webp", "alt": "Infográfico Luvas descartáveis: quando usar, como não usar, como colocar e retirar corretamente e quando trocar" }
+        },
+        {
+          "id": "epis",
+          "titulo": "Uso correto de EPIs",
+          "icone": "🦺",
+          "texto": "Touca, máscara, avental, uniforme claro, calça e calçado fechado. Troque quando estiver sujo, molhado ou rasgado e depois de usar o banheiro.",
+          "imagem": { "src": "./assets/img/informativos/uso-correto-epis.webp", "alt": "Infográfico Uso correto de EPIs: touca, máscara, avental, calçado fechado, luvas, uniforme, calça e unhas, o que não fazer e quando trocar" }
+        },
+        {
+          "id": "maos",
+          "titulo": "Higiene das mãos",
+          "icone": "🙌",
+          "texto": "Molhe, aplique sabonete, esfregue por 20 segundos (palmas, dorso, entre os dedos e unhas), enxágue e seque com papel toalha descartável.",
+          "imagem": { "src": "./assets/img/informativos/higiene-das-maos.webp", "alt": "Infográfico Protocolo de higienização das mãos em 6 passos, quando higienizar e o que evitar" }
+        },
+        {
+          "id": "temperatura",
+          "titulo": "Controle de temperatura",
+          "icone": "🌡️",
+          "texto": "Quente acima de 65 °C: até 6 horas. Entre 10 °C e 60 °C: consumir em até 1 hora. Frio até 10 °C: até 4 horas. Entre 10 °C e 21 °C: até 2 horas.",
+          "imagem": { "src": "./assets/img/informativos/controle-de-temperatura.webp", "alt": "Infográfico Controle de temperatura na distribuição de alimentos quentes e frios, monitoramento e erros críticos" }
+        },
+        {
+          "id": "validade-refrigeracao",
+          "titulo": "Validade sob refrigeração (0 °C a 5 °C)",
+          "icone": "❄️",
+          "texto": "Pescados crus, carnes após preparo, hortifruti higienizado e polpas e sucos: até 3 dias. Laticínios e sobremesas com leite e cremes: até 5 dias.",
+          "imagem": { "src": "./assets/img/informativos/validade-refrigeracao.webp", "alt": "Infográfico Guia rápido de validade sob refrigeração por tipo de alimento" }
+        },
+        {
+          "id": "etiquetas",
+          "titulo": "Validade e etiquetas",
+          "icone": "🏷️",
+          "texto": "Etiquete fracionados, manipulados, embalagens abertas e preparações prontas com nome, data de manipulação, validade e responsável. Use o PEPS: primeiro que entra, primeiro que sai.",
+          "imagem": { "src": "./assets/img/informativos/validade-etiquetas.webp", "alt": "Infográfico Controle de validade e etiquetagem de alimentos: quando etiquetar, o que deve conter e prazos orientativos" }
+        },
+        {
+          "id": "contaminacao-cruzada",
+          "titulo": "Contaminação cruzada",
+          "icone": "🔀",
+          "texto": "Separe crus de prontos, use utensílios diferentes para cada tipo de alimento, higienize bancadas e lave as mãos entre um processo e outro.",
+          "imagem": { "src": "./assets/img/informativos/contaminacao-cruzada.webp", "alt": "Infográfico Prevenção de contaminação cruzada: certo e errado e principais fontes de contaminação" }
+        },
+        {
+          "id": "tabuas",
+          "titulo": "Cores das tábuas de corte",
+          "icone": "🔪",
+          "texto": "Vermelha: carnes vermelhas. Amarela: aves. Azul: peixes. Verde: frutas, legumes e verduras. Branca: laticínios, pães e prontos. Marrom: cozidos e embutidos.",
+          "imagem": { "src": "./assets/img/informativos/tabuas-de-corte.webp", "alt": "Infográfico Padrão de cores para tábuas de corte e erros graves a evitar" }
+        },
+        {
+          "id": "hortalicas",
+          "titulo": "Higiene de hortaliças e frutas",
+          "icone": "🥬",
+          "texto": "Retire partes estragadas, lave folha por folha em água corrente, deixe de molho em solução clorada (200 ppm) pelo tempo do rótulo, enxágue com água potável e deixe secar.",
+          "imagem": { "src": "./assets/img/informativos/higiene-das-hortalicas.webp", "alt": "Infográfico Higienização de hortifruti em 5 etapas" }
+        },
+        {
+          "id": "cartilha",
+          "titulo": "Cartilha da Vigilância Sanitária (PBH)",
+          "icone": "📘",
+          "texto": "Orientações completas da Prefeitura de Belo Horizonte para estabelecimentos de alimentação. Se a produção pedir documentos para a liberação da Vigilância, envie para ela no privado.",
+          "topicos": [
+            "Documentos que a Vigilância costuma pedir incluem o **Alvará de Autorização Sanitária** e o **Certificado de Curso de Manipulador de Alimentos**.",
+            "Dúvidas sobre a Vigilância em BH: **156** ou pbh.gov.br/sac."
+          ],
+          "pdf": { "href": "./assets/docs/cartilha-vigilancia-pbh.pdf", "rotulo": "Abrir a cartilha (PDF)" }
+        }
+      ]
+    }
+  ]
+}
