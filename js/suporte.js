@@ -11,6 +11,7 @@
 import { $, copyText, escapeHtml, showToast } from './utils.js';
 import { setupTheme, toggleTheme } from './theme.js';
 import { bindInstallButton, captureInstallPrompt, registerServiceWorker, scheduleInstallNotice } from './install-app.js';
+import { setupInformativos } from './informativos.js';
 
 const STAND_KEY = 'annaka.natal.suporte.barraca.v1';
 const UNLISTED_KEY = 'annaka.natal.suporte.fora-da-lista.v1';
@@ -399,6 +400,28 @@ function onSendClick(event) {
   showToast('Abrindo o WhatsApp… é só tocar em Enviar na conversa.', 4000);
 }
 
+/**
+ * Marca a solicitação pedida por um guia dos Informativos e leva o expositor ao
+ * próximo campo que falta (barraca, detalhes) ou ao botão de envio.
+ */
+export function selecionarSolicitacao(tipoId, opcaoId = null) {
+  if (!ui.form || ui.form.hidden) return;
+  const tipoInput = ui.types.querySelector(`input[name="tipo"][value="${CSS.escape(tipoId)}"]`);
+  if (!tipoInput) return;
+  tipoInput.checked = true;
+  update();
+  if (opcaoId) {
+    const opcaoInput = ui.optionList.querySelector(`input[name="opcao"][value="${CSS.escape(opcaoId)}"]`);
+    if (opcaoInput) opcaoInput.checked = true;
+    update();
+  }
+  const missing = missingField(currentSelection());
+  const target = missing && missing.el !== ui.details ? missing.el : tipoInput.closest('.support-step');
+  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (missing?.el === ui.stand || missing?.el === ui.unlistedName) missing.el.focus({ preventScroll: true });
+  showToast(missing?.el === ui.stand ? 'Solicitação marcada! Agora escolha a sua barraca.' : 'Solicitação marcada! Confira e toque em Enviar pelo WhatsApp.', 3500);
+}
+
 /** QR Code e link da própria tela, para um expositor passar para outro. */
 function setupShare() {
   const link = $('#support-share-link');
@@ -449,8 +472,11 @@ async function boot() {
     phone: $('#support-phone'),
   });
 
+  const eventoPromise = loadJson('./data/evento.json');
+  setupInformativos({ evento: eventoPromise, onChamarSuporte: selecionarSolicitacao });
+
   try {
-    const [ev, data] = await Promise.all([loadJson('./data/evento.json'), loadJson('./data/expositores.json')]);
+    const [ev, data] = await Promise.all([eventoPromise, loadJson('./data/expositores.json')]);
     if (!ev.suporte?.whatsapp) throw new Error('data/evento.json: "suporte.whatsapp" não configurado');
     evento = ev;
     exhibitors = [...(data.expositores || [])].sort((a, b) => String(a.code).localeCompare(String(b.code), 'pt-BR', { numeric: true }));
