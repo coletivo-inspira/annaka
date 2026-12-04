@@ -6,6 +6,8 @@ import { $, createDialog, escapeHtml, formatBRL, itemNameMatches } from '../util
 import { getCategory, getExhibitor, isInRoteiro, setState, state, subscribe } from '../state.js';
 import { bindEditorPanel, renderEditorPanel } from '../map/mapEditor.js';
 
+import { renderProductMedia } from '../productMedia.js';
+
 let dialog = null;
 let currentId = null;
 const el = {};
@@ -155,7 +157,7 @@ function renderMenu(exp) {
           const match = itemNameMatches(item, state.query);
           return `
             <li class="menu-row ${match ? 'is-match' : ''}">
-              <span class="menu-row__name">${escapeHtml(item.name)}</span>
+              <span class="menu-row__product">${renderProductMedia(item, exp, { compact: true })}<span class="menu-row__name">${escapeHtml(item.name)}</span></span>
               <span class="menu-row__end">
                 <span class="menu-row__price">${formatBRL(item.price)}</span>
                 <button type="button" class="heart-btn" data-action="toggle-roteiro" data-exp="${escapeHtml(exp.id)}" data-idx="${idx}"

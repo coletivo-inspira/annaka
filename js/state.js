@@ -125,6 +125,7 @@ export function sanitizeExhibitors(input, categoryIds) {
           cat: String(item.cat ?? 'Cardápio').trim() || 'Cardápio',
           name: String(item.name).trim(),
           price: Math.max(0, num(item.price, 0)),
+          ...(typeof item.image === 'string' && item.image.trim() ? { image: item.image.trim() } : {}),
         })),
     };
   }).filter(Boolean);

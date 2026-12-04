@@ -14,7 +14,7 @@ const MOVE_THRESHOLD_PX = 6;
  * @param {{x:number,y:number,w:number,h:number}} [opts.worldBounds] Região sempre preenchida do desenho:
  *   a câmera nunca mostra nada fora dela (limita zoom mínimo e pan), então a borda do mapa nunca aparece.
  */
-export function createMapEngine({ svg, camera, viewport, homeBounds, worldBounds = null, minScale = 0.6, maxScale = 5 }) {
+export function createMapEngine({ svg, camera, viewport, homeBounds, worldBounds = null, minScale = 0.22, maxScale = 5 }) {
   const cam = { x: 0, y: 0, scale: 1 };
   const pointers = new Map();
   const listeners = new Set();
@@ -28,17 +28,12 @@ export function createMapEngine({ svg, camera, viewport, homeBounds, worldBounds
     if (!worldBounds) return;
     const v = visibleRect();
     if (!v) return;
-    const minFill = Math.max(minScale, v.w / worldBounds.w, v.h / worldBounds.h);
-    if (cam.scale < minFill) {
-      const cx = v.x + v.w / 2;
-      const cy = v.y + v.h / 2;
-      const k = minFill / cam.scale;
-      cam.x = cx - (cx - cam.x) * k;
-      cam.y = cy - (cy - cam.y) * k;
-      cam.scale = minFill;
-    }
-    cam.x = clamp(cam.x, v.x + v.w - (worldBounds.x + worldBounds.w) * cam.scale, v.x - worldBounds.x * cam.scale);
-    cam.y = clamp(cam.y, v.y + v.h - (worldBounds.y + worldBounds.h) * cam.scale, v.y - worldBounds.y * cam.scale);
+    const bound = (pos,start,size,worldStart,worldSize) => {
+      const lo=start+size-(worldStart+worldSize)*cam.scale, hi=start-worldStart*cam.scale;
+      return lo>hi ? (lo+hi)/2 : clamp(pos,lo,hi);
+    };
+    cam.x=bound(cam.x,v.x,v.w,worldBounds.x,worldBounds.w);
+    cam.y=bound(cam.y,v.y,v.h,worldBounds.y,worldBounds.h);
   }
 
   function apply() {
@@ -199,6 +194,7 @@ export function createMapEngine({ svg, camera, viewport, homeBounds, worldBounds
   }
 
   function onWheel(event) {
+    if (!event.ctrlKey && document.activeElement !== viewport) return;
     event.preventDefault();
     const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
     const factor = Math.exp(clamp(-delta, -120, 120) * 0.0022);

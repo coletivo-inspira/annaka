@@ -5,6 +5,8 @@
 import { escapeHtml, formatBRL, itemMatchesQuery } from '../utils.js';
 import { getCategory, isInRoteiro, state } from '../state.js';
 
+import { renderProductMedia } from '../productMedia.js';
+
 const SORTERS = {
   'price-asc': (a, b) => a.item.price - b.item.price || a.item.name.localeCompare(b.item.name, 'pt-BR'),
   'price-desc': (a, b) => b.item.price - a.item.price || a.item.name.localeCompare(b.item.name, 'pt-BR'),
@@ -48,7 +50,8 @@ export function renderMenu() {
     const category = getCategory(exp.category);
     const saved = isInRoteiro(exp.id, item.name);
     return `
-      <article class="card">
+      <article class="card product-card">
+        ${renderProductMedia(item, exp)}
         <div>
           <div class="card__top">
             <span class="tag" style="background:${escapeHtml(category.corSuave)};color:${escapeHtml(category.corTextoSuave)}">${escapeHtml(item.cat)}</span>

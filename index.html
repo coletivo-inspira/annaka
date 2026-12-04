@@ -52,6 +52,7 @@
   <link rel="stylesheet" href="./css/layout.css" />
   <link rel="stylesheet" href="./css/map.css" />
   <link rel="stylesheet" href="./css/natal-publico.css" />
+  <link rel="stylesheet" href="./css/catalogo.css" />
 
   <script type="module" src="./js/main.js"></script>
 </head>
@@ -257,6 +258,7 @@
         <p class="counter-pill glass" id="map-match-counter" aria-live="polite">28 barracas no mapa</p>
       </div>
 
+      <div class="map-quick glass"><label for="map-booth-picker">Encontre sua barraca</label><div class="map-quick__row"><select class="select" id="map-booth-picker"><option value="">Carregando…</option></select><button class="btn btn--wine" type="button" id="map-open-menu" disabled>Ver cardápio</button></div><p>Arraste o mapa, use dois dedos para aproximar ou selecione uma barraca. Toque em ⌖ para voltar à visão geral.</p></div>
       <div class="map-frame glass">
         <div class="map-tooltip glass-dark" id="map-tooltip" hidden>
           <span class="map-tooltip__code" id="tooltip-code">Barraca 01</span>
@@ -506,7 +508,7 @@
         </a>
         <p class="footer-copy">Feito com <span aria-label="carinho">♥</span> para o Natal mais gostoso de Belo Horizonte</p>
         <p class="footer-legal">© 2026 <strong>Espaço ANNAKÁ</strong> · Gastronomia no Natal · Circuito Pampulha<br />Praça São Francisco de Assis · Pampulha · Belo Horizonte – MG</p>
-        <a class="footer-support" href="./suporte.html">🛠️ Suporte ao expositor</a>
+        <a class="footer-support" href="./suporte.html">🛠️ Suporte ao expositor</a> <a class="footer-support" href="./admin.html">Administração</a>
       </div>
     </div>
   </footer>

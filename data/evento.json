@@ -125,7 +125,7 @@
     ]
   },
   "editor": {
-    "somenteComQueryString": false
+    "somenteComQueryString": true
   },
   "suporte": {
     "titulo": "Suporte ao Expositor",

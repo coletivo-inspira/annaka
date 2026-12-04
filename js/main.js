@@ -14,6 +14,7 @@ import { bindStaticLinks, renderFooter, renderInfo } from './views/infoView.js';
 import { initRoteiro, openRoteiro } from './views/roteiroView.js';
 import { setupTheme, toggleTheme } from './theme.js';
 import { registerServiceWorker } from './install-app.js';
+import { setupProductMedia } from './productMedia.js';
 
 /** Região inicial da câmera: Igrejinha + faixa das 28 barracas + entrada. */
 const HOME_BOUNDS = { x: 250, y: 120, w: 610, h: 510 };
@@ -55,6 +56,7 @@ async function boot() {
   renderLegends([$('#map-legend'), $('#map-legend-mobile')], state.categorias);
   $$('[data-bind="total-expositores"]').forEach((el) => { el.textContent = state.exhibitors.length; });
 
+  setupProductMedia();
   setupMap();
   initDrawer({ onFocusMap: focusBoothOnMap });
   initRoteiro({ onFocusMap: focusBoothOnMap });
@@ -174,6 +176,12 @@ function boundsOf(list) {
 function setupMap() {
   const viewport = $('#map-viewport');
   const layer = $('#map-booths-layer');
+  const picker = $('#map-booth-picker');
+  const refreshPicker = () => { const old = picker.value; picker.innerHTML = '<option value="">Escolha uma barraca…</option>' + [...state.exhibitors].sort((a,b)=>a.code.localeCompare(b.code,'pt-BR',{numeric:true})).map(e=>`<option value="${escapeHtml(e.id)}">${escapeHtml(e.code+' · '+e.name)}</option>`).join(''); picker.value=old; };
+  refreshPicker();
+  subscribe(changed=>{if(changed.has('exhibitors'))refreshPicker();});
+  picker.addEventListener('change',()=>{if(picker.value)focusBoothOnMap(picker.value); $('#map-open-menu').disabled=!picker.value;});
+  $('#map-open-menu').addEventListener('click',()=>{if(picker.value)openDrawer(picker.value);});
   engine = createMapEngine({ svg: $('#event-map-svg'), camera: $('#map-camera'), viewport, homeBounds: HOME_BOUNDS, worldBounds: WORLD_BOUNDS });
   tooltip = createTooltip({ frame: $('.map-frame'), tooltip: $('#map-tooltip'), codeEl: $('#tooltip-code'), nameEl: $('#tooltip-name') });
   engine.onChange(() => tooltip.hide());
@@ -249,9 +257,11 @@ function focusBoothOnMap(id) {
   if (window.location.hash !== '#mapa') window.history.pushState(null, '', '#mapa');
   setTab('mapa');
   setState({ selectedId: exp.id });
+  $('#map-booth-picker').value=exp.id;
+  $('#map-open-menu').disabled=false;
   requestAnimationFrame(() => {
     engine.ensureFitted();
-    engine.centerOn(exp.x, exp.y, 2.4);
+    engine.centerOn(exp.x, exp.y, window.matchMedia('(max-width: 700px)').matches ? 3.2 : 2.4);
     $('.map-frame').scrollIntoView({ behavior: 'smooth', block: 'center' });
     $(`#map-booths-layer .booth[data-id="${CSS.escape(exp.id)}"]`)?.focus({ preventScroll: true });
   });
@@ -373,6 +383,8 @@ function setupGlobalActions() {
         break;
       case 'zoom-reset':
         setState({ selectedId: null });
+        $('#map-booth-picker').value='';
+        $('#map-open-menu').disabled=true;
         engine.reset();
         break;
       case 'editor-download':

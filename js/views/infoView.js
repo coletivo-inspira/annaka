@@ -43,7 +43,7 @@ export function renderInfo(evento) {
       <p class="info-hero__text">${escapeHtml(evento.descricao)}</p>
       <div class="info-hero__actions">
         <a class="btn btn--gold btn--pill btn--lg" href="${escapeHtml(ig.url)}" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">📸</span> Acompanhar ${escapeHtml(ig.usuario)} no Instagram</a>
+          <span aria-hidden="true">📸</span> Seguir ${escapeHtml(ig.usuario)}</a>
         <a class="btn btn--ghost-light btn--pill btn--lg" href="${escapeHtml(evento.local.rotaUrl)}" target="_blank" rel="noopener noreferrer">
           <span aria-hidden="true">📍</span> Abrir Rota no Google Maps</a>
       </div>

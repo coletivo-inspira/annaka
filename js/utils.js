@@ -98,7 +98,7 @@ export function formatExhibitorsJson(exhibitors, { atualizadoEm = new Date().toI
     const lines = EXHIBITOR_KEYS
       .filter((key) => exp[key] !== undefined && exp[key] !== null && exp[key] !== '')
       .map((key) => `      ${JSON.stringify(key)}: ${JSON.stringify(exp[key])}`);
-    const items = (exp.items || []).map((item) => `        ${JSON.stringify({ cat: item.cat, name: item.name, price: item.price })}`);
+    const items = (exp.items || []).map((item) => `        ${JSON.stringify({ cat: item.cat, name: item.name, price: item.price, ...(item.image ? { image: item.image } : {}) })}`);
     lines.push(items.length ? `      "items": [\n${items.join(',\n')}\n      ]` : '      "items": []');
     return `    {\n${lines.join(',\n')}\n    }`;
   });
